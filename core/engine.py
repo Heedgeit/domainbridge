@@ -293,7 +293,11 @@ class Engine:
         elif kind == "disc":
             qid, i = rest.rsplit(":", 1)
             d = self._disc(s)
-            d.answer(qid, int(i))
+            p = s.pending or {}
+            index = int(i)
+            labels = p.get("labels") or []
+            answer_label = labels[index] if 0 <= index < len(labels) else None
+            d.answer(qid, index, p.get("text"), answer_label)
             s.disc_state = d.to_dict()
             self._next_disc(s, out)
         elif kind == "more" and not rest:
@@ -514,7 +518,10 @@ class Engine:
     def _start_guided_discovery(self, s, out):
         s.mode = "discover"
         s.pending = None
-        out.say("Sure—we can use guided prompts. They describe everyday activities, not technical skills, and you can skip any question or answer in your own words.")
+        if s.story_text.strip():
+            out.say("Sure. I'll carry forward what you've told me and tailor the guided prompts, rather than start the conversation over. You can skip any question or answer in your own words.")
+        else:
+            out.say("Sure—we can use guided prompts about everyday activities, not technical skills. You can skip any question or answer in your own words.")
         self._next_disc(s, out)
 
     def _next_disc(self, s, out):
@@ -523,8 +530,11 @@ class Engine:
         s.disc_state = d.to_dict()
         if q is None:
             return self._show_recs(s, out)
-        s.pending = {"kind": "disc", "qid": q["id"]}
-        out.say(self.provider.phrase(q["text"]))
+        context = s.story_text.strip() or "\n".join(s.raw_texts[-6:])
+        card = self.provider.discovery_card(q, context, d.guided_answers)
+        labels = card.get("options") or [label for label, _ in q["options"]]
+        s.pending = {"kind": "disc", "qid": q["id"], "text": card.get("text", q["text"]), "labels": labels}
+        out.say(s.pending["text"])
 
     def _show_recs(self, s, out):
         d = self._disc(s)
@@ -975,17 +985,18 @@ class Engine:
         if out.choices:
             pass
         elif kind == "story":
-            out.choices = [Choice("discover:cards", "Use guided interest questions instead")]
+            out.choices = [Choice("discover:cards", "Continue with guided prompts")]
         elif kind == "discover_chat":
             out.choices = ([Choice("discover:continue", "Continue")]
                            if p.get("stage") == "permission" else [])
-            out.choices.append(Choice("discover:cards", "Use guided questions instead"))
+            out.choices.append(Choice("discover:cards", "Continue with guided prompts"))
         elif kind == "plan":
             d = lib.get(p["dim"])
             out.choices = [Choice(f"ans:{p['dim']}:{i}", l) for i, (_, l) in enumerate(d.options)] + [Choice("skip", "Skip this question")]
         elif kind == "disc":
             q = question_by_id(p["qid"])
-            out.choices = [Choice(f"disc:{p['qid']}:{i}", lab) for i, (lab, _) in enumerate(q["options"])]
+            labels = p.get("labels") or [lab for lab, _ in q["options"]]
+            out.choices = [Choice(f"disc:{p['qid']}:{i}", lab) for i, lab in enumerate(labels)]
         elif kind == "conflict":
             out.choices = [Choice("cf:old", f"Keep: {lib.label_for(p['dim'], p['old'])}"[:60]), Choice("cf:new", f"Use: {lib.label_for(p['dim'], p['new'])}"[:60])]
         elif kind == "roles":

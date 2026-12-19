@@ -5,7 +5,7 @@ and how they actually learn. A standard browser frontend (with the original Stre
 
 ## What it does
 
-- **Goal discovery** for people who don't know what they want: friendly questions, then 2-3 matching careers with reasons.
+- **Goal discovery** for people who don't know what they want: a warm conversation first, then optional guided cards that build on what they already shared, followed by 2-3 possible directions with reasons.
 - **10 domains**: data analytics, data science, AI engineering, web frontend, web backend (Python or JavaScript), UI/UX design, graphic design, cybersecurity (defence and offence), DevOps/cloud, digital marketing.
 - **A feasible plan**: skills in order, a rhythm that fits the person (5-25 minute bites for short-burst learners, long blocks for others), real resources with links, and clear reasons for every choice. Concept-first or practice-first learners get steps that start the way they prefer.
 - **More sources**: live YouTube videos (links checked), curated courses, social "quick explainer" search links (TikTok, Instagram, X, Facebook, DEV), and curated creators.

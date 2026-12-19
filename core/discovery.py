@@ -90,13 +90,16 @@ class Discovery:
         self.asked = []
         self.pending = None
         self.keep_going = False        # learner asked for more questions
+        self.guided_answers = []
 
     def to_dict(self):
-        return {"profile": self.profile, "asked": self.asked, "pending": self.pending, "keep_going": self.keep_going}
+        return {"profile": self.profile, "asked": self.asked, "pending": self.pending, "keep_going": self.keep_going,
+                "guided_answers": self.guided_answers}
 
     def load(self, d):
         self.profile.update(d.get("profile", {}))
         self.asked, self.pending, self.keep_going = d.get("asked", []), d.get("pending"), d.get("keep_going", False)
+        self.guided_answers = d.get("guided_answers", [])
         return self
 
     # -- state ---------------------------------------------------------------
@@ -111,11 +114,13 @@ class Discovery:
             if t in self.profile:
                 self.profile[t] += float(v)
 
-    def answer(self, qid, option_index):
+    def answer(self, qid, option_index, question_text=None, answer_label=None):
         q = next(q for q in QUESTIONS if q["id"] == qid)
-        self.apply(q["options"][option_index][1])
+        label, deltas = q["options"][option_index]
+        self.apply(deltas)
         if qid not in self.asked:
             self.asked.append(qid)
+        self.guided_answers.append({"question": question_text or q["text"], "answer": answer_label or label})
         self.pending = None
 
     def free_text(self, text, extra_deltas=None):

@@ -223,6 +223,16 @@ class RulesProvider:
     def discovery_invitation(self, text):
         return DISCOVERY_INVITATION
 
+    def discovery_card(self, question, context="", previous_answers=None):
+        """Build a guided card from the learner's own conversation; keep option order and scoring intact."""
+        labels = [label for label, _ in question["options"]]
+        text = question["text"]
+        if context.strip():
+            snippet = re.sub(r"\s+", " ", context.strip().splitlines()[-1])[:220].rstrip(" .")
+            if snippet:
+                text = f"You mentioned {snippet}. Building on that, {text[0].lower() + text[1:]}"
+        return {"text": text, "options": labels}
+
     def story_followup(self, text):
         """Invite one open-ended detail instead of forcing an ambiguous story into a menu."""
         return STORY_FOLLOWUP
@@ -281,6 +291,33 @@ class ChatProvider(RulesProvider):
                                "Keep the exact meaning. Do not add facts, options or advice. No emojis. Reply with the question only.", question, temperature=0.5)
         out = (out or "").strip()
         return out if 10 < len(out) <= 320 else question
+
+    def discovery_card(self, question, context="", previous_answers=None):
+        if not context.strip():
+            return super().discovery_card(question, context, previous_answers)
+        options = [label for label, _ in question["options"]]
+        payload = {
+            "learner_context": context[-1800:],
+            "earlier_guided_answers": (previous_answers or [])[-5:],
+            "question_intent": question["text"],
+            "option_labels_in_required_order": options,
+        }
+        prompt = (
+            "You are continuing a friendly career-discovery conversation. The learner has already shared personal context; "
+            "do not restart with a generic quiz. Write ONE short guided-card question that explicitly builds on a specific detail they shared. "
+            "Use only details in the context; do not infer ability, identity, or a career. Keep the intent of question_intent and preserve the meaning, "
+            "order, and number of option labels. You may make each option sound natural for this learner, but each must map clearly to its original option. "
+            "Use plain everyday language, avoid jargon, and do not recommend a career. Return ONLY JSON with exactly this shape: "
+            '{"question":"...","options":["...", "..."]}. Keep the question under 45 words and each option under 22 words.'
+        )
+        data = self._json(prompt, json.dumps(payload, ensure_ascii=False), temperature=0.35)
+        text = str((data or {}).get("question", "")).strip()
+        labels = (data or {}).get("options")
+        if (not text or len(text) > 360 or "?" not in text or not isinstance(labels, list)
+                or len(labels) != len(options)
+                or any(not isinstance(label, str) or not label.strip() or len(label) > 150 for label in labels)):
+            return super().discovery_card(question, context, previous_answers)
+        return {"text": text, "options": [label.strip() for label in labels]}
 
     def discovery_invitation(self, text):
         prompt = (

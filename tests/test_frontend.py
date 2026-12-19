@@ -94,18 +94,77 @@ def test_unsure_learner_gets_reassurance_then_open_conversation_before_cards():
     assert not any(c.id.startswith("disc:") for c in reply.choices)
 
 
-def test_guided_discovery_cards_are_opt_in():
+def test_guided_discovery_cards_are_opt_in_and_continue_the_learner_context():
     from core.engine import Engine
     from core.llm import RulesProvider
     from core.storage import Storage
 
     engine = Engine(provider=RulesProvider(), storage=Storage(":memory:"))
     session = engine.open("guided:test", "web")
-    reply = engine.on_choice(session, "explore")
+    reply = engine.on_text(session, "I enjoy organizing community celebrations and choosing decorations.")
     assert session.pending["kind"] == "discover_chat"
     reply = engine.on_choice(session, "discover:cards")
     assert session.pending["kind"] == "disc"
+    assert "carry forward what you've told me" in reply.messages[0]
+    assert "You mentioned I enjoy organizing community celebrations" in session.pending["text"]
     assert any(c.id.startswith("disc:") for c in reply.choices)
+
+    first = reply.choices[0]
+    first_question = session.pending["text"]
+    reply = engine.on_choice(session, first.id)
+    assert session.disc_state["guided_answers"][0]["question"] == first_question
+    assert "You mentioned I enjoy organizing community celebrations" in session.pending["text"]
+
+
+def test_llm_guided_card_uses_conversation_and_prior_answers():
+    import json
+    from core.discovery import QUESTIONS
+    from core.llm import ChatProvider
+
+    class Router:
+        def __init__(self):
+            self.payload = None
+
+        def chat(self, system, user, **kwargs):
+            self.payload = json.loads(user)
+            options = self.payload["option_labels_in_required_order"]
+            return json.dumps({"question": "You mentioned planning celebrations; what would you most like to explore?",
+                               "options": [f"A personalized option {i + 1}" for i in range(len(options))]})
+
+    router = Router()
+    provider = ChatProvider(router)
+    history = [{"question": "What part of organizing parties do you enjoy?", "answer": "Choosing decorations"}]
+    card = provider.discovery_card(QUESTIONS[0], "I enjoy planning celebrations and arranging decorations.", history)
+    assert "planning celebrations" in router.payload["learner_context"]
+    assert router.payload["earlier_guided_answers"] == history
+    assert card["text"].startswith("You mentioned planning celebrations")
+    assert len(card["options"]) == len(QUESTIONS[0]["options"])
+
+
+def test_personalized_card_labels_keep_their_original_answer_scoring():
+    from core.discovery import question_by_id
+    from core.engine import Engine
+    from core.llm import RulesProvider
+    from core.storage import Storage
+
+    class ContextualProvider(RulesProvider):
+        def discovery_card(self, question, context="", previous_answers=None):
+            return {"text": "You said you like planning parties. Which part sounds fun?",
+                    "options": [f"Personalized choice {i}" for i in range(len(question["options"]))]}
+
+    engine = Engine(provider=ContextualProvider(), storage=Storage(":memory:"))
+    session = engine.open("guided:scoring", "web")
+    engine.on_text(session, "I enjoy planning parties and arranging decorations.")
+    reply = engine.on_choice(session, "discover:cards")
+    assert reply.choices[0].label == "Personalized choice 0"
+    qid = session.pending["qid"]
+    baseline = dict(engine._disc(session).profile)
+    expected_deltas = question_by_id(qid)["options"][0][1]
+    engine.on_choice(session, reply.choices[0].id)
+    updated = session.disc_state["profile"]
+    for trait, delta in expected_deltas.items():
+        assert updated[trait] == baseline[trait] + delta
+    assert session.disc_state["guided_answers"][0]["answer"] == "Personalized choice 0"
 
 
 def test_frontend_calendar_action_returns_a_downloadable_ics():
