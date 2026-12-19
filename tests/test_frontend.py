@@ -3,6 +3,16 @@ from fastapi.testclient import TestClient
 from frontend.server import app
 
 
+def test_chat_is_primary_with_collapsible_panels_and_audio_controls():
+    client = TestClient(app)
+    page = client.get("/").text
+    script = client.get("/static/app.js").text
+    assert 'id="sidebar-toggle"' in page and 'id="journey-toggle"' in page
+    assert 'id="stop-speaking"' in page and 'id="mic-button"' in page
+    assert "stopSpeech(); cancelRecording();" in script
+    assert "journey-open" in script and "sidebar-expanded" in script
+
+
 def test_standard_frontend_serves_and_runs_a_conversation():
     client = TestClient(app)
     page = client.get("/")
@@ -106,14 +116,19 @@ def test_guided_discovery_cards_are_opt_in_and_continue_the_learner_context():
     reply = engine.on_choice(session, "discover:cards")
     assert session.pending["kind"] == "disc"
     assert "carry forward what you've told me" in reply.messages[0]
+    assert session.pending["qid"] == "context_bridge"
     assert "You mentioned I enjoy organizing community celebrations" in session.pending["text"]
+    assert "which part would you most enjoy taking on next" in session.pending["text"]
     assert any(c.id.startswith("disc:") for c in reply.choices)
 
     first = reply.choices[0]
     first_question = session.pending["text"]
     reply = engine.on_choice(session, first.id)
     assert session.disc_state["guided_answers"][0]["question"] == first_question
-    assert "You mentioned I enjoy organizing community celebrations" in session.pending["text"]
+    assert "You chose" in session.pending["text"]
+    assert "I enjoy organizing community celebrations" in session.pending["text"]
+    assert "headline" not in session.pending["text"].lower()
+    assert all("hacker" not in choice.label.lower() for choice in reply.choices)
 
 
 def test_llm_guided_card_uses_conversation_and_prior_answers():
@@ -124,8 +139,10 @@ def test_llm_guided_card_uses_conversation_and_prior_answers():
     class Router:
         def __init__(self):
             self.payload = None
+            self.system = ""
 
         def chat(self, system, user, **kwargs):
+            self.system = system
             self.payload = json.loads(user)
             options = self.payload["option_labels_in_required_order"]
             return json.dumps({"question": "You mentioned planning celebrations; what would you most like to explore?",
@@ -137,6 +154,8 @@ def test_llm_guided_card_uses_conversation_and_prior_answers():
     card = provider.discovery_card(QUESTIONS[0], "I enjoy planning celebrations and arranging decorations.", history)
     assert "planning celebrations" in router.payload["learner_context"]
     assert router.payload["earlier_guided_answers"] == history
+    assert "Build the card around the actual activity" in router.system
+    assert "do not ask about a free afternoon, app, headline" in router.system
     assert card["text"].startswith("You mentioned planning celebrations")
     assert len(card["options"]) == len(QUESTIONS[0]["options"])
 
@@ -147,7 +166,8 @@ def test_llm_guided_card_uses_conversation_and_prior_answers():
     fallback = ChatProvider(BrokenRouter()).discovery_card(
         QUESTIONS[0], "I enjoy planning celebrations and arranging decorations.", history
     )
-    assert "You mentioned I enjoy planning celebrations" in fallback["text"]
+    assert "Keeping in mind I enjoy planning celebrations" in fallback["text"]
+    assert fallback["options"] != [label for label, _ in QUESTIONS[0]["options"]]
     assert len(fallback["options"]) == len(QUESTIONS[0]["options"])
 
 

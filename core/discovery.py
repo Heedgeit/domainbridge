@@ -18,6 +18,19 @@ TRAITS = {
     "interactive": "building things people can click and use",
 }
 
+CONTEXT_BRIDGE = dict(
+    id="context_bridge",
+    text="Thinking about what you just shared, which part of that activity would you most enjoy doing more of?",
+    options=[
+        ("Choosing the words, look, style or small details", dict(visual=1, empathy=.5)),
+        ("Planning the steps and figuring out how to make it work", dict(logic=1.5)),
+        ("Checking that important details are accurate, safe and reliable", dict(security=1, data=.5, logic=.5)),
+        ("Keeping track of what works and noticing patterns", dict(data=1.5, logic=.5)),
+        ("Talking with people and understanding what matters to them", dict(empathy=1.5)),
+        ("Making something people can read, watch, use or interact with", dict(interactive=1, visual=.5, empathy=.5)),
+    ],
+)
+
 QUESTIONS = [
     dict(id="afternoon", text="Imagine a free afternoon with a laptop and no pressure. Which of these would you actually enjoy most?",
          options=[("Making something look beautiful, like a poster, a logo or an app screen", dict(visual=2, empathy=.5)),
@@ -58,12 +71,12 @@ QUESTIONS = [
 ]
 
 KEYWORDS = {
-    "visual": ["design", "logo", "poster", "brand", "figma", "creative", "art", "drawing", "colour", "color", "beautiful", "illustrat", "display", "arrange items", "presentation"],
-    "logic": ["code", "coding", "program", "backend", "api", "server", "python", "algorithm", "puzzle", "debug", "organize", "organise", "planning", "stock", "inventory"],
-    "security": ["hack", "security", "cyber", "protect", "attack", "defend", "malware", "privacy", "safe"],
-    "data": ["data", "dashboard", "analysis", "analytics", "excel", "numbers", "statistics", "chart", "insight", "sales figures", "track sales", "tracking sales", "compare sales", "comparing sales", "records", "pricing"],
-    "empathy": ["people", "users", "user", "research", "help others", "understand", "communicat", "teach", "customer", "clients", "selling", "persuad", "negotiat"],
-    "interactive": ["website", "web", "app", "frontend", "front end", "react", "build things", "mobile", "interactive"],
+    "visual": ["design", "logo", "poster", "brand", "figma", "creative", "art", "drawing", "colour", "color", "beautiful", "illustrat", "display", "arrange items", "presentation", "photography", "photo", "fashion", "styling", "interior", "decor", "decoration", "makeup", "craft", "animation", "video editing", "visual content", "graphics", "layout", "thumbnail", "aesthetic"],
+    "logic": ["code", "coding", "program", "backend", "api", "server", "python", "algorithm", "puzzle", "debug", "organize", "organise", "planning", "stock", "inventory", "repair", "fixing", "troubleshoot", "workflow", "process", "logistics", "scheduling", "strategy", "problem solving", "operations", "cooking", "baking", "recipes", "gardening", "planting", "farming", "sports strategy", "playing chess", "board games", "travel planning"],
+    "security": ["hack", "security", "cyber", "protect", "protecting", "attack", "defend", "malware", "privacy", "safe", "safety", "fraud", "risk", "reliable", "keep information private"],
+    "data": ["data", "dashboard", "analysis", "analytics", "excel", "numbers", "statistics", "chart", "insight", "sales figures", "track sales", "tracking sales", "compare sales", "comparing sales", "records", "pricing", "metrics", "engagement", "performance", "conversions", "seo", "reporting", "measure results", "track results", "tracking results", "patterns", "survey results", "customer feedback", "budgeting", "forecast", "sports scores", "track scores", "fitness tracking", "crop yield", "recipe measurements"],
+    "empathy": ["people", "users", "user", "research", "help others", "understand", "communicat", "teach", "customer", "clients", "selling", "persuad", "negotiat", "copywriting", "copywriter", "copy writing", "content writing", "content writer", "content creation", "content creator", "write", "writing", "writer", "blog", "blogging", "storytelling", "stories", "captions", "newsletter", "proofread", "script writing", "audience", "social media", "community", "event planning", "organize events", "organise events", "counseling", "counselling", "mentor", "coach", "explain", "presenting", "interviews", "listening", "customer support", "teaching", "public speaking", "planning a community event", "volunteering", "community work", "caregiving", "music", "singing", "songwriting", "dancing", "acting", "performing", "hosting", "coaching a team"],
+    "interactive": ["website", "web", "app", "frontend", "front end", "react", "build things", "mobile", "interactive", "publish", "publishing", "podcast", "create videos", "make videos", "create content", "make content", "content creation", "content creator", "social media posts", "digital experience", "video production", "filmmaking", "gaming", "video games", "streaming", "live streaming"],
 }
 
 
@@ -115,7 +128,7 @@ class Discovery:
                 self.profile[t] += float(v)
 
     def answer(self, qid, option_index, question_text=None, answer_label=None):
-        q = next(q for q in QUESTIONS if q["id"] == qid)
+        q = question_by_id(qid)
         label, deltas = q["options"][option_index]
         self.apply(deltas)
         if qid not in self.asked:
@@ -189,4 +202,6 @@ class Discovery:
 
 
 def question_by_id(qid):
+    if qid == CONTEXT_BRIDGE["id"]:
+        return CONTEXT_BRIDGE
     return next(q for q in QUESTIONS if q["id"] == qid)

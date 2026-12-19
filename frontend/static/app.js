@@ -3,7 +3,16 @@ const sessionKey = 'domainbridge-session';
 let state = null;
 let busy = false;
 let toastTimer;
+let recorder = null, recordingStream = null, recordingToken = 0;
+const micButton = $('#mic-button');
 
+function stopSpeech() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+function cancelRecording() {
+  recordingToken += 1;
+  if (recorder?.state === 'recording') recorder.stop();
+}
 function escapeText(value) {
   return String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 }
@@ -127,7 +136,7 @@ function update(stateData, append=true) {
   if (state.session_id) saveSession(state.session_id);
   if (append) (state.messages || []).forEach((message) => appendMessage(message));
   if (append && state.voice_replies && state.messages?.length && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
+    stopSpeech();
     const utterance = new SpeechSynthesisUtterance(state.messages.join('. '));
     utterance.lang = 'en-NG'; window.speechSynthesis.speak(utterance);
   }
@@ -148,6 +157,7 @@ function update(stateData, append=true) {
 }
 async function perform(endpoint, payload, options={}) {
   if (busy || !state?.session_id) return;
+  stopSpeech(); cancelRecording();
   busy = true; document.body.classList.add('loading');
   if (options.userText) appendMessage(options.userText, 'user');
   $('#typing-status').textContent = 'Your guide is responding…';
@@ -167,19 +177,37 @@ $('#composer').addEventListener('submit', (event) => {
   event.preventDefault(); const input=$('#message-input'); const text=input.value.trim();
   if (!text || busy) return; appendMessage(text,'user'); input.value=''; input.style.height='auto'; perform('/api/message',{text});
 });
+$('#message-input').addEventListener('focus', stopSpeech);
 $('#message-input').addEventListener('input', (event) => { const el=event.currentTarget; el.style.height='auto'; el.style.height=`${Math.min(el.scrollHeight,100)}px`; });
 $('#message-input').addEventListener('keydown',(event)=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();$('#composer').requestSubmit();}});
 $('#voice-toggle').addEventListener('click', async () => {
   if (!state?.session_id) return;
   const next = !state.voice_replies;
+  if (!next) stopSpeech();
   await perform('/api/choice',{choice_id:`voice:${next?'on':'off'}`});
 });
+$('#stop-speaking').addEventListener('click', stopSpeech);
 $('#reset-button').addEventListener('click',()=>{localStorage.removeItem(sessionKey);window.location.reload();});
-$('#nav-chat').addEventListener('click',()=>$('#message-input').focus());
-$('#mobile-menu').addEventListener('click',()=>document.querySelector('.journey-panel').scrollIntoView({behavior:'smooth'}));
+function setSidebarOpen(open) {
+  document.body.classList.toggle('sidebar-expanded', open);
+  document.body.classList.toggle('sidebar-collapsed', !open);
+  const button = $('#sidebar-toggle');
+  button.setAttribute('aria-expanded', String(open));
+  button.setAttribute('aria-label', open ? 'Close workspace sidebar' : 'Open workspace sidebar');
+}
+function setJourneyOpen(open) {
+  document.body.classList.toggle('journey-open', open);
+  document.body.classList.toggle('journey-collapsed', !open);
+  const button = $('#journey-toggle');
+  button.setAttribute('aria-expanded', String(open));
+  button.setAttribute('aria-label', open ? 'Hide learning path' : 'Show learning path');
+}
+$('#sidebar-toggle').addEventListener('click',()=>setSidebarOpen(!document.body.classList.contains('sidebar-expanded')));
+$('#sidebar-scrim').addEventListener('click',()=>setSidebarOpen(false));
+$('#journey-toggle').addEventListener('click',()=>setJourneyOpen(!document.body.classList.contains('journey-open')));
+$('#nav-chat').addEventListener('click',()=>{setSidebarOpen(false);$('#message-input').focus();});
+$('#nav-journey').addEventListener('click',()=>{setSidebarOpen(false);setJourneyOpen(true);$('#journey').scrollIntoView({behavior:'smooth',block:'start'});});
 
-const micButton = $('#mic-button');
-let recorder = null, recordingStream = null, audioChunks = [];
 if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
   micButton.disabled = true; micButton.title = 'Voice recording is not supported by this browser';
 }
@@ -204,18 +232,27 @@ async function transcribeRecording(blob) {
   await perform('/api/message', {text: $('#messages .message.user:last-child')?.textContent || ''});
 }
 micButton.addEventListener('click', async () => {
+  if (busy) return;
   if (recorder?.state === 'recording') { recorder.stop(); return; }
+  stopSpeech(); cancelRecording();
+  const token = ++recordingToken;
   try {
-    recordingStream = await navigator.mediaDevices.getUserMedia({audio:true});
-    audioChunks = []; recorder = new MediaRecorder(recordingStream);
-    recorder.addEventListener('dataavailable', (event) => { if (event.data.size) audioChunks.push(event.data); });
-    recorder.addEventListener('stop', () => {
-      const blob = new Blob(audioChunks, {type:recorder.mimeType || 'audio/webm'});
-      recordingStream?.getTracks().forEach((track) => track.stop()); recordingStream = null;
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    if (token !== recordingToken) { stream.getTracks().forEach((track) => track.stop()); return; }
+    recordingStream = stream;
+    const chunks = [];
+    const activeRecorder = new MediaRecorder(stream);
+    recorder = activeRecorder;
+    activeRecorder.addEventListener('dataavailable', (event) => { if (event.data.size) chunks.push(event.data); });
+    activeRecorder.addEventListener('stop', () => {
+      const shouldSend = token === recordingToken;
+      const blob = new Blob(chunks, {type:activeRecorder.mimeType || 'audio/webm'});
+      stream.getTracks().forEach((track) => track.stop());
+      if (recordingStream === stream) recordingStream = null;
       micButton.classList.remove('recording'); micButton.textContent = '🎙'; micButton.title = 'Record an answer';
-      if (blob.size) transcribeRecording(blob);
+      if (shouldSend && blob.size) transcribeRecording(blob);
     }, {once:true});
-    recorder.start(); micButton.classList.add('recording'); micButton.textContent = '■'; micButton.title = 'Stop recording';
+    activeRecorder.start(); micButton.classList.add('recording'); micButton.textContent = '■'; micButton.title = 'Stop recording';
     $('#typing-status').textContent = 'Recording… click ■ when you are done.';
   } catch (error) {
     toast(error.name === 'NotAllowedError' ? 'Allow microphone access in your browser, then try again.' : 'Could not start the microphone. You can type your answer instead.');

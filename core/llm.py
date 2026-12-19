@@ -151,8 +151,8 @@ def validate_updates(raw_updates, text, library):
 BEGINNER_WORDS = ("beginner", "beginners", "introduction", "intro", "basics", "crash course", "tutorial", "for beginners", "full course", "from scratch", "learn")
 BAD_WORDS = ("reaction", "podcast", "live stream", "livestream", "vlog", "shorts", "interview with", "news", "review of")
 STORY_FOLLOWUP = ("Thanks for sharing that — it gives me useful context, but I don't want to guess what it means for you. "
-                   "Which part did you enjoy or feel good at: talking with people, choosing or arranging things, "
-                   "keeping track of sales, solving practical problems, or something else? Tell me in your own words.")
+                   "Which part did you enjoy or feel good at: writing or choosing the words, creating something, talking with people, "
+                   "planning and arranging things, tracking what worked, solving practical problems, or something else? Tell me in your own words.")
 DISCOVERY_INVITATION = ("That’s a good place to start. Tech has many different kinds of work, and you don’t need to know the job titles yet. "
                         "We can explore what might suit you, without assuming anything from your background. If you’re ready, say **continue** and I’ll ask about things you enjoy doing.")
 
@@ -230,7 +230,27 @@ class RulesProvider:
         if context.strip():
             snippet = re.sub(r"\s+", " ", context.strip().splitlines()[-1])[:220].rstrip(" .")
             if snippet:
-                text = f"You mentioned {snippet}. Building on that, {text[0].lower() + text[1:]}"
+                if question.get("id") == "context_bridge":
+                    text = f"You mentioned {snippet}. For that activity, which part would you most enjoy taking on next?"
+                else:
+                    focus = (previous_answers or [])[-1].get("answer") if previous_answers else None
+                    if focus:
+                        text = f"You chose {focus}. Keeping in mind {snippet}, what kind of task would you like to explore next?"
+                    else:
+                        text = f"Thinking about {snippet}, which kind of task would you most like to try next?"
+                    trait_words = {
+                        "visual": "Choosing the style, wording or small details",
+                        "logic": "Planning the steps and solving practical problems",
+                        "security": "Checking accuracy, safety and what could go wrong",
+                        "data": "Tracking what worked and noticing patterns",
+                        "empathy": "Talking with people and understanding what they need",
+                        "interactive": "Making something people can use or interact with",
+                    }
+                    contextual = []
+                    for _, deltas in question["options"]:
+                        ranked = sorted(((float(value), trait) for trait, value in deltas.items() if value > 0), reverse=True)
+                        contextual.append(trait_words[ranked[0][1]] if ranked else "I'm not sure yet")
+                    labels = contextual
         return {"text": text, "options": labels}
 
     def story_followup(self, text):
@@ -304,11 +324,14 @@ class ChatProvider(RulesProvider):
         }
         prompt = (
             "You are continuing a friendly career-discovery conversation. The learner has already shared personal context; "
-            "do not restart with a generic quiz. Write ONE short guided-card question that explicitly builds on a specific detail they shared. "
-            "Use only details in the context; do not infer ability, identity, or a career. Keep the intent of question_intent and preserve the meaning, "
-            "order, and number of option labels. You may make each option sound natural for this learner, but each must map clearly to its original option. "
-            "Use plain everyday language, avoid jargon, and do not recommend a career. Return ONLY JSON with exactly this shape: "
-            '{"question":"...","options":["...", "..."]}. Keep the question under 45 words and each option under 22 words.'
+            "do not restart with a generic quiz. Build the card around the actual activity or interest they described. "
+            "Reframe the scenario from scratch when needed: do not ask about a free afternoon, app, headline, code, hacker, or other generic example "
+            "unless it connects to their context. Ask what part they enjoyed, how they would approach it, or what they would like to try next. "
+            "Use question_intent only to preserve the distinction the answers are meant to reveal. Use only details in the context; do not infer ability, "
+            "identity, or a career. Preserve the number/order of options and keep each option's underlying meaning so its original scoring remains valid. "
+            "Make option wording fit the learner's activity when possible. Use plain everyday language, avoid jargon, and do not recommend a career. "
+            "Return ONLY JSON with exactly this shape: {\"question\":\"...\",\"options\":[\"...\", \"...\"]}. "
+            "Keep the question under 45 words and each option under 22 words."
         )
         data = self._json(prompt, json.dumps(payload, ensure_ascii=False), temperature=0.35)
         text = str((data or {}).get("question", "")).strip()

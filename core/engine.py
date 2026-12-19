@@ -19,6 +19,7 @@ from .audit import AuditLog
 from .community import Community, clean_alias
 from .context import ContextStore
 from .context_library import Library
+from . import discovery as discovery_mod
 from .discovery import Discovery, question_by_id, TRAITS
 from .domain import DomainRegistry
 from .linkcheck import LinkChecker
@@ -27,6 +28,7 @@ from .pathway import diff_pathways, interaction_effects, plain_text
 from . import progress as progress_mod
 from .questions import next_question
 
+CONTEXT_BRIDGE = getattr(discovery_mod, "CONTEXT_BRIDGE", None)
 STORY_CUES = re.compile(r"\b(?:growing up|grew up|when i was|as a child|used to|back then|my parents|my family|in my village|i remember|we would)\b", re.I)
 UNCERTAIN_TECH = re.compile(r"\b(?:i don't know|i do not know|not sure|no idea|don't think (?:tech|technology) is for me|not for me|can't see myself in tech|cannot see myself in tech|my uncle|my parent|my family wants me to|someone wants me to learn)\b", re.I)
 CONTINUE_WORDS = {"continue", "yes", "ready", "i'm ready", "im ready", "let's continue", "lets continue", "go on", "sure", "okay", "ok", "start"}
@@ -524,13 +526,15 @@ class Engine:
         s.pending = None
         if s.story_text.strip():
             out.say("Sure. I'll carry forward what you've told me and tailor the guided prompts, rather than start the conversation over. You can skip any question or answer in your own words.")
+            self._next_disc(s, out, context_bridge=True)
         else:
             out.say("Sure—we can use guided prompts about everyday activities, not technical skills. You can skip any question or answer in your own words.")
-        self._next_disc(s, out)
+            self._next_disc(s, out)
 
-    def _next_disc(self, s, out):
+    def _next_disc(self, s, out, context_bridge=False):
         d = self._disc(s)
-        q = d.next_question()
+        q = (CONTEXT_BRIDGE if CONTEXT_BRIDGE and context_bridge and CONTEXT_BRIDGE["id"] not in d.asked
+             else d.next_question())
         s.disc_state = d.to_dict()
         if q is None:
             return self._show_recs(s, out)
