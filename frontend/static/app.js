@@ -15,6 +15,18 @@ function toast(message) {
   const el = $('#toast'); el.textContent = message; el.classList.add('show');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 4500);
 }
+async function readApiResponse(response) {
+  const body = await response.text();
+  let data = null;
+  try { data = body ? JSON.parse(body) : null; } catch { /* Handle plain-text proxy/server errors below. */ }
+  if (!response.ok) {
+    if (data?.detail) throw new Error(data.detail);
+    if (response.status >= 500) throw new Error('The app server hit an internal error. Check the terminal running DomainBridge for its traceback.');
+    throw new Error(body.slice(0, 240) || `Request failed (${response.status}).`);
+  }
+  if (!data || typeof data !== 'object') throw new Error('The app server returned an unreadable reply. Refresh the page and try again.');
+  return data;
+}
 function getSavedSession() {
   try { return localStorage.getItem(sessionKey); }
   catch { return null; } // Private browsing / strict storage settings must not block chat.
@@ -141,8 +153,7 @@ async function perform(endpoint, payload, options={}) {
   $('#typing-status').textContent = 'Your guide is responding…';
   try {
     const response = await fetch(endpoint, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:state.session_id,...payload})});
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.detail || 'Something went wrong. Please try again.');
+    const data = await readApiResponse(response);
     if (!Array.isArray(data.messages)) throw new Error('The app returned an unexpected reply. Refresh the page and try again.');
     update(data);
     if (!data.messages.length) toast('Your choice was received, but the guide returned no reply. Please try another choice.');
@@ -181,8 +192,7 @@ async function transcribeRecording(blob) {
     const ext = blob.type.includes('mp4') ? 'm4a' : 'webm';
     form.append('audio', blob, `answer.${ext}`);
     const response = await fetch('/api/transcribe', {method:'POST', body:form});
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.detail || 'Could not transcribe that recording. Please try typing your answer.');
+    const data = await readApiResponse(response);
     appendMessage(data.text, 'user');
   } catch (error) {
     toast(error.message || 'Voice input failed. Please try typing your answer.');
@@ -216,6 +226,6 @@ micButton.addEventListener('click', async () => {
   try {
     const sid=getSavedSession();
     const response=await fetch(`/api/session${sid?`?session_id=${encodeURIComponent(sid)}`:''}`);
-    const data=await response.json(); update(data);
+    const data=await readApiResponse(response); update(data);
   } catch { toast('Could not reach the app server. Check that the local server is running.'); }
 })();

@@ -8,6 +8,7 @@
 A Reply carries messages, tappable choices, file attachments (calendar), and a short text for voice.
 The Guide agent lives here (interviews, goal discovery, next-best question); planning is delegated to the
 agent graph in core/agents.py; decisions come from deterministic code in core/."""
+import logging
 import re
 import time
 from dataclasses import dataclass, field
@@ -21,7 +22,7 @@ from .context_library import Library
 from .discovery import Discovery, question_by_id, TRAITS
 from .domain import DomainRegistry
 from .linkcheck import LinkChecker
-from .llm import get_provider
+from .llm import RulesProvider, get_provider
 from .pathway import diff_pathways, interaction_effects, plain_text
 from . import progress as progress_mod
 from .questions import next_question
@@ -297,7 +298,10 @@ class Engine:
             index = int(i)
             labels = p.get("labels") or []
             answer_label = labels[index] if 0 <= index < len(labels) else None
-            d.answer(qid, index, p.get("text"), answer_label)
+            try:
+                d.answer(qid, index, p.get("text"), answer_label)
+            except TypeError:                   # tolerate a locally mixed/older discovery.py during manual updates
+                d.answer(qid, index)
             s.disc_state = d.to_dict()
             self._next_disc(s, out)
         elif kind == "more" and not rest:
@@ -531,9 +535,22 @@ class Engine:
         if q is None:
             return self._show_recs(s, out)
         context = s.story_text.strip() or "\n".join(s.raw_texts[-6:])
-        card = self.provider.discovery_card(q, context, d.guided_answers)
-        labels = card.get("options") or [label for label, _ in q["options"]]
-        s.pending = {"kind": "disc", "qid": q["id"], "text": card.get("text", q["text"]), "labels": labels}
+        history = getattr(d, "guided_answers", [])
+        try:
+            card = self.provider.discovery_card(q, context, history)
+            if not isinstance(card, dict):
+                raise ValueError("discovery provider returned a non-object card")
+        except Exception:
+            logging.getLogger(__name__).exception("Contextual discovery card failed; using the safe fallback.")
+            card = RulesProvider().discovery_card(q, context, history)
+        labels = card.get("options")
+        if (not isinstance(labels, list) or len(labels) != len(q["options"])
+                or any(not isinstance(label, str) or not label.strip() for label in labels)):
+            labels = [label for label, _ in q["options"]]
+        question_text = card.get("text")
+        if not isinstance(question_text, str) or not question_text.strip():
+            question_text = q["text"]
+        s.pending = {"kind": "disc", "qid": q["id"], "text": question_text, "labels": labels}
         out.say(s.pending["text"])
 
     def _show_recs(self, s, out):

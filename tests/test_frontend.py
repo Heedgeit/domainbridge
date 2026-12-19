@@ -140,6 +140,16 @@ def test_llm_guided_card_uses_conversation_and_prior_answers():
     assert card["text"].startswith("You mentioned planning celebrations")
     assert len(card["options"]) == len(QUESTIONS[0]["options"])
 
+    class BrokenRouter:
+        def chat(self, *args, **kwargs):
+            return "internal Server Error"
+
+    fallback = ChatProvider(BrokenRouter()).discovery_card(
+        QUESTIONS[0], "I enjoy planning celebrations and arranging decorations.", history
+    )
+    assert "You mentioned I enjoy planning celebrations" in fallback["text"]
+    assert len(fallback["options"]) == len(QUESTIONS[0]["options"])
+
 
 def test_personalized_card_labels_keep_their_original_answer_scoring():
     from core.discovery import question_by_id
