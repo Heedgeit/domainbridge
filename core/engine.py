@@ -27,6 +27,7 @@ from . import progress as progress_mod
 from .questions import next_question
 
 NOT_SURE = re.compile(r"not sure|don'?t know|do not know|no idea|help me (?:choose|decide|find|pick)|explore|confused|undecided|what should i|suggest")
+STORY_CUES = re.compile(r"\b(?:growing up|grew up|when i was|as a child|used to|back then|my parents|my family|in my village|i remember|we would)\b", re.I)
 CORRECTION = re.compile(r"\b(actually|i meant|correction|sorry|changed? (?:it|that|my)|instead|no longer|not anymore|now i)\b", re.I)
 EXAMPLES = {"hours_per_week": "\"2 hours a day, 5 days a week\"", "timeframe_months": "\"6 months\" or \"by the end of the year\"", "budget": "\"free only\" or \"I can pay a little\"",
             "internet": "\"data is expensive\" or \"fibre at home\"", "device": "\"just my phone\" or \"a laptop\""}
@@ -69,6 +70,7 @@ class Session:
         self.disc_state = {}
         self.mode, self.pending, self.recs = "start", None, None
         self.raw_texts, self.version = [], 0
+        self.story_text, self.story_turns = "", 0
         self.voice_out = False
         self.prefs = {"tz": config.DEFAULT_TZ, "time_of_day": None, "country": None}
         self.coach_nudged = 0.0
@@ -103,13 +105,15 @@ class Engine:
 
     def dump(self, s):
         return {"store": s.store.to_dict(), "disc": s.disc_state, "mode": s.mode, "pending": s.pending, "recs": s.recs, "raw_texts": s.raw_texts[-20:],
-                "version": s.version, "voice_out": s.voice_out, "prefs": s.prefs, "coach_nudged": s.coach_nudged, "meta": s.meta}
+                "version": s.version, "story_text": s.story_text, "story_turns": s.story_turns,
+                "voice_out": s.voice_out, "prefs": s.prefs, "coach_nudged": s.coach_nudged, "meta": s.meta}
 
     def restore(self, d, key, channel, meta=None):
         s = Session(key, channel, d.get("meta"))
         s.store = ContextStore.from_dict(d["store"])
         s.disc_state, s.mode, s.pending, s.recs = d.get("disc", {}), d.get("mode", "start"), d.get("pending"), d.get("recs")
         s.raw_texts, s.version, s.voice_out = d.get("raw_texts", []), d.get("version", 0), d.get("voice_out", False)
+        s.story_text, s.story_turns = d.get("story_text", ""), d.get("story_turns", 0)
         s.prefs.update(d.get("prefs", {}))
         s.coach_nudged = d.get("coach_nudged", 0.0)
         if s.store.goal_role:
@@ -128,7 +132,8 @@ class Engine:
         out = Reply()
         out.say("Hi, I'm DomainBridge. I help you find a path into tech and build a plan that fits your real life.\n\n"
                 "If you know your goal, tell me in your own words, for example: \"I want to become a frontend developer in 8 months, about 10 hours a week, no budget.\" "
-                "If you are not sure yet, that is completely fine. Say so, or tap the button, and I'll ask a few easy questions to help you find what suits you.")
+                "If you're unsure, you can share a story about something you did, enjoyed, or learned—there's no need to pick a card. I'll ask a natural follow-up, then we can explore a few directions together. "
+                "Or tap the button to try guided questions.")
         out.choices = [Choice("explore", "I'm not sure yet, help me explore")]
         return out
 
@@ -136,6 +141,8 @@ class Engine:
         out = Reply()
         if s.pending and s.pending.get("kind") in ("alias", "pin", "note"):
             return self._finish(s, self._community_text(s, text, out))
+        if s.pending and s.pending.get("kind") == "story":
+            return self._continue_story(s, text, out)
         s.raw_texts.append(text)
         lib = self._lib(s)
         ups = [u for u in self.provider.extract(text, lib) if lib.get(u.dimension)]
@@ -143,6 +150,12 @@ class Engine:
         self._note_country(s, text)
         if not s.store.goal_role:
             self._ack(s, out, applied, conflicts)
+            direct = self.registry.match_roles(text) or self.registry.fuzzy_roles(text)
+            if STORY_CUES.search(text) and not direct:
+                s.story_text, s.story_turns, s.mode = text, 1, "story"
+                s.pending = {"kind": "story"}
+                out.say(self.provider.story_followup(text))
+                return self._finish(s, out)
             cands = self._resolve_goal(text)
             if len(cands) == 1:
                 self._set_goal(s, out, cands[0], text)
@@ -201,6 +214,44 @@ class Engine:
                 out.say(f"I want to make sure I get this right. {d.question} Tap an option, or answer in your own words, for example {EXAMPLES.get(dim, 'in a short sentence')}. You can also skip it.")
         else:
             self._advance(s, out)
+        return self._finish(s, out)
+
+    def _continue_story(self, s, text, out):
+        """Keep personal experience conversational before offering structured discovery cards."""
+        s.raw_texts.append(text)
+        s.story_text = (s.story_text + "\n" + text).strip()
+        s.story_turns += 1
+        self._note_country(s, text)
+
+        # Only act on an explicit career preference in the learner's new reply.
+        direct = self.registry.match_roles(text) or self.registry.fuzzy_roles(text)
+        if len(direct) == 1:
+            s.pending = None
+            self._set_goal(s, out, direct[0], text)
+            self._advance(s, out)
+            return self._finish(s, out)
+        if len(direct) > 1:
+            s.store.role_candidates = direct[:6]
+            s.pending = {"kind": "roles", "ids": direct[:6]}
+            out.say("Thanks, I can see a few paths that might connect with what you described. Which would you like to explore first?")
+            return self._finish(s, out)
+
+        # Use the whole story as evidence, but don't treat a background detail as a career decision.
+        traits = self.provider.interpret_interests(s.story_text)
+        if traits and s.story_turns >= 3:
+            d = self._disc(s)
+            d.free_text(s.story_text, traits)
+            s.disc_state, s.pending, s.mode = d.to_dict(), None, "discover"
+            out.say("Thanks for explaining that. I’ll use what you enjoyed as one clue—not assume your past decides your future. We can explore a few directions together.")
+            self._next_disc(s, out)
+            return self._finish(s, out)
+
+        if s.story_turns < 3:
+            out.say(self.provider.story_followup(s.story_text))
+        else:
+            s.pending, s.mode = None, "discover"
+            out.say("Thanks for talking that through. I don't want to make assumptions from your story, so let's explore what kinds of work feel right to you.")
+            self._next_disc(s, out)
         return self._finish(s, out)
 
     def _resolve_goal(self, text):
@@ -851,6 +902,8 @@ class Engine:
         kind = p.get("kind")
         if out.choices:
             pass
+        elif kind == "story":
+            out.choices = [Choice("explore", "Use guided interest questions instead")]
         elif kind == "plan":
             d = lib.get(p["dim"])
             out.choices = [Choice(f"ans:{p['dim']}:{i}", l) for i, (_, l) in enumerate(d.options)] + [Choice("skip", "Skip this question")]

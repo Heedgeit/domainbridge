@@ -46,6 +46,63 @@ def test_community_choice_returns_visible_next_step_prompts():
     assert "Choose a PIN" in state["messages"][0]
 
 
+def test_personal_story_gets_an_open_followup_before_any_discovery_cards():
+    from core.engine import Engine
+    from core.llm import RulesProvider
+    from core.storage import Storage
+
+    engine = Engine(provider=RulesProvider(), storage=Storage(":memory:"))
+    session = engine.open("story:test", "web")
+    reply = engine.on_text(session, "When I was growing up, we used to sell second-hand things.")
+    assert session.pending["kind"] == "story"
+    assert "Which part did you enjoy" in reply.messages[0]
+    assert not any(choice.id.startswith("disc:") for choice in reply.choices)
+
+    reply = engine.on_text(session, "I liked tracking sales and comparing which things sold quickly.")
+    assert session.pending["kind"] == "story"
+    assert not any(choice.id.startswith("disc:") for choice in reply.choices)
+    assert "Which part" in reply.messages[0]
+
+    reply = engine.on_text(session, "I also enjoyed talking with customers and arranging the items.")
+    assert session.pending["kind"] == "disc"
+    assert any(choice.id.startswith("disc:") for choice in reply.choices)
+    assert any("one clue" in message for message in reply.messages)
+
+
+def test_frontend_calendar_action_returns_a_downloadable_ics():
+    import base64
+
+    client = TestClient(app)
+    state = client.get("/api/session").json()
+    sid = state["session_id"]
+    state = client.post("/api/message", json={
+        "session_id": sid,
+        "text": "I want to become a frontend developer, 8 hours a week, in 6 months, no budget.",
+    }).json()
+    for _ in range(20):
+        if state.get("pathway"):
+            break
+        answer = next((c for c in state["choices"] if c["id"].startswith("ans:")), None)
+        assert answer
+        state = client.post("/api/choice", json={"session_id": sid, "choice_id": answer["id"]}).json()
+    state = client.post("/api/choice", json={"session_id": sid, "choice_id": "sched:start"}).json()
+    assert any(c["id"] == "sched:tod:evening" for c in state["choices"])
+    state = client.post("/api/choice", json={"session_id": sid, "choice_id": "sched:tod:evening"}).json()
+    assert state["attachments"] and state["attachments"][0]["filename"].endswith(".ics")
+    calendar = base64.b64decode(state["attachments"][0]["data"]).decode()
+    assert "BEGIN:VCALENDAR" in calendar and "END:VCALENDAR" in calendar
+
+
+def test_voice_transcription_route_passes_upload_to_groq(monkeypatch):
+    from frontend import server
+
+    monkeypatch.setattr(server.voice, "transcribe_ex", lambda audio, filename, router: ("I like telling stories", None))
+    client = TestClient(app)
+    sid = client.get("/api/session").json()["session_id"]
+    response = client.post("/api/transcribe", data={"session_id": sid}, files={"audio": ("answer.webm", b"test-audio", "audio/webm")})
+    assert response.status_code == 200 and response.json() == {"text": "I like telling stories"}
+
+
 def test_frontend_rejects_expired_sessions_and_long_messages():
     client = TestClient(app)
     response = client.post("/api/message", json={"session_id": "not-a-session", "text": "hello"})

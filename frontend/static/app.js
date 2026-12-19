@@ -25,8 +25,47 @@ function saveSession(id) {
 }
 function appendMessage(text, type='assistant') {
   if (!text) return;
-  const row = document.createElement('div'); row.className = `message ${type}`; row.textContent = text;
+  const row = document.createElement('div'); row.className = `message ${type}`;
+  // Community invites and learning resources in engine replies should be clickable.
+  // Build anchors with DOM APIs rather than injecting model or user text as HTML.
+  const urls = /https?:\/\/[^\s<>"']+/g;
+  let cursor = 0, match;
+  while ((match = urls.exec(text)) !== null) {
+    let raw = match[0], trailing = '';
+    while (/[),.!?;:]$/.test(raw)) { trailing = raw.slice(-1) + trailing; raw = raw.slice(0, -1); }
+    row.append(document.createTextNode(text.slice(cursor, match.index)));
+    const href = safeUrl(raw);
+    if (href) {
+      const link = document.createElement('a'); link.href = href; link.textContent = raw;
+      link.target = '_blank'; link.rel = 'noopener noreferrer'; row.append(link);
+    } else row.append(document.createTextNode(raw));
+    if (trailing) row.append(document.createTextNode(trailing));
+    cursor = match.index + match[0].length;
+  }
+  row.append(document.createTextNode(text.slice(cursor)));
   $('#messages').appendChild(row); $('#messages').scrollTop = $('#messages').scrollHeight;
+}
+const QUICK_ACTIONS = [
+  ['plan', 'Show my plan'], ['progress', 'My progress'], ['sched:start', 'Add to my calendar'],
+  ['more', 'More ways to learn'], ['community', 'Community'], ['checkin', 'Weekly check-in'], ['fix', 'Correct something'],
+];
+function renderQuickActions(hasGoal) {
+  const box = $('#quick-actions'); box.replaceChildren();
+  box.classList.toggle('hidden', !hasGoal);
+  QUICK_ACTIONS.forEach(([id, label]) => {
+    const button = document.createElement('button'); button.type = 'button'; button.className = 'quick-action';
+    button.textContent = label;
+    button.addEventListener('click', () => perform('/api/choice', {choice_id:id}, {userText:label}));
+    box.appendChild(button);
+  });
+}
+function renderAttachments(items) {
+  const box = $('#attachments'); box.replaceChildren();
+  (items || []).forEach((item) => {
+    const link = document.createElement('a'); link.className = 'attachment-link';
+    link.href = `data:${item.mime};base64,${item.data}`; link.download = item.filename;
+    link.textContent = `↓ Download ${item.filename}`; box.appendChild(link);
+  });
 }
 function renderChoices(choices) {
   const box = $('#choices'); box.replaceChildren();
@@ -81,6 +120,8 @@ function update(stateData, append=true) {
     utterance.lang = 'en-NG'; window.speechSynthesis.speak(utterance);
   }
   renderChoices(state.choices);
+  renderQuickActions(Boolean(state.goal));
+  renderAttachments(state.attachments);
   renderPathway(state.pathway);
   $('#crumb-goal').textContent = state.goal?.name || 'Find your direction';
   const known = $('#known-items'); known.replaceChildren();
@@ -125,6 +166,51 @@ $('#voice-toggle').addEventListener('click', async () => {
 $('#reset-button').addEventListener('click',()=>{localStorage.removeItem(sessionKey);window.location.reload();});
 $('#nav-chat').addEventListener('click',()=>$('#message-input').focus());
 $('#mobile-menu').addEventListener('click',()=>document.querySelector('.journey-panel').scrollIntoView({behavior:'smooth'}));
+
+const micButton = $('#mic-button');
+let recorder = null, recordingStream = null, audioChunks = [];
+if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+  micButton.disabled = true; micButton.title = 'Voice recording is not supported by this browser';
+}
+async function transcribeRecording(blob) {
+  if (!state?.session_id) return;
+  busy = true; document.body.classList.add('loading');
+  $('#typing-status').textContent = 'Transcribing your recording…';
+  try {
+    const form = new FormData(); form.append('session_id', state.session_id);
+    const ext = blob.type.includes('mp4') ? 'm4a' : 'webm';
+    form.append('audio', blob, `answer.${ext}`);
+    const response = await fetch('/api/transcribe', {method:'POST', body:form});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || 'Could not transcribe that recording. Please try typing your answer.');
+    appendMessage(data.text, 'user');
+  } catch (error) {
+    toast(error.message || 'Voice input failed. Please try typing your answer.');
+    $('#typing-status').textContent = 'Voice input failed; you can type your answer instead.';
+    return;
+  } finally {
+    busy = false; document.body.classList.remove('loading');
+  }
+  await perform('/api/message', {text: $('#messages .message.user:last-child')?.textContent || ''});
+}
+micButton.addEventListener('click', async () => {
+  if (recorder?.state === 'recording') { recorder.stop(); return; }
+  try {
+    recordingStream = await navigator.mediaDevices.getUserMedia({audio:true});
+    audioChunks = []; recorder = new MediaRecorder(recordingStream);
+    recorder.addEventListener('dataavailable', (event) => { if (event.data.size) audioChunks.push(event.data); });
+    recorder.addEventListener('stop', () => {
+      const blob = new Blob(audioChunks, {type:recorder.mimeType || 'audio/webm'});
+      recordingStream?.getTracks().forEach((track) => track.stop()); recordingStream = null;
+      micButton.classList.remove('recording'); micButton.textContent = '🎙'; micButton.title = 'Record an answer';
+      if (blob.size) transcribeRecording(blob);
+    }, {once:true});
+    recorder.start(); micButton.classList.add('recording'); micButton.textContent = '■'; micButton.title = 'Stop recording';
+    $('#typing-status').textContent = 'Recording… click ■ when you are done.';
+  } catch (error) {
+    toast(error.name === 'NotAllowedError' ? 'Allow microphone access in your browser, then try again.' : 'Could not start the microphone. You can type your answer instead.');
+  }
+});
 
 (async function start() {
   try {

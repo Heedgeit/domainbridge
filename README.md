@@ -25,7 +25,7 @@ cp .env.example .env                                     # add GROQ_API_KEY for 
 uvicorn frontend.server:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Open **http://localhost:8000** in your browser (or VS Code's Simple Browser). The standard HTML/CSS/JavaScript frontend is served by a small FastAPI adapter and uses the same conversation engine and planning logic as before. It has no Node/npm build step. Your `.env` stays on the backend; the Groq key is never sent to the browser. The existing Streamlit interface is still available with `streamlit run app_streamlit.py`.
+Open **http://localhost:8000** in your browser (or VS Code's Simple Browser). The standard HTML/CSS/JavaScript frontend is served by a small FastAPI adapter and uses the same conversation engine and planning logic as before. It has no Node/npm build step. Your `.env` stays on the backend; the Groq key is never sent to the browser. The interface includes voice recording (Groq Whisper; allow microphone access), spoken replies, a persistent plan-action menu and `.ics` calendar downloads. Share personal experience in your own words; story-like messages get an open follow-up before guided discovery. Telegram membership remains user-controlled: after joining the web community, click the invite link to join the Telegram group; the bot welcomes members there. The app cannot add Telegram users to a group without their explicit action. The existing Streamlit interface is still available with `streamlit run app_streamlit.py`.
 
 Optional commands:
 

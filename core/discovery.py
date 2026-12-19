@@ -58,11 +58,11 @@ QUESTIONS = [
 ]
 
 KEYWORDS = {
-    "visual": ["design", "logo", "poster", "brand", "figma", "creative", "art", "drawing", "colour", "color", "beautiful", "illustrat"],
-    "logic": ["code", "coding", "program", "backend", "api", "server", "python", "algorithm", "puzzle", "debug"],
+    "visual": ["design", "logo", "poster", "brand", "figma", "creative", "art", "drawing", "colour", "color", "beautiful", "illustrat", "display", "arrange items", "presentation"],
+    "logic": ["code", "coding", "program", "backend", "api", "server", "python", "algorithm", "puzzle", "debug", "organize", "organise", "planning", "stock", "inventory"],
     "security": ["hack", "security", "cyber", "protect", "attack", "defend", "malware", "privacy", "safe"],
-    "data": ["data", "dashboard", "analysis", "analytics", "excel", "numbers", "statistics", "chart", "insight"],
-    "empathy": ["people", "users", "user", "research", "help others", "understand", "communicat", "teach"],
+    "data": ["data", "dashboard", "analysis", "analytics", "excel", "numbers", "statistics", "chart", "insight", "sales figures", "track sales", "tracking sales", "compare sales", "comparing sales", "records", "pricing"],
+    "empathy": ["people", "users", "user", "research", "help others", "understand", "communicat", "teach", "customer", "clients", "selling", "persuad", "negotiat"],
     "interactive": ["website", "web", "app", "frontend", "front end", "react", "build things", "mobile", "interactive"],
 }
 

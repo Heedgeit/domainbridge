@@ -150,6 +150,9 @@ def validate_updates(raw_updates, text, library):
 
 BEGINNER_WORDS = ("beginner", "beginners", "introduction", "intro", "basics", "crash course", "tutorial", "for beginners", "full course", "from scratch", "learn")
 BAD_WORDS = ("reaction", "podcast", "live stream", "livestream", "vlog", "shorts", "interview with", "news", "review of")
+STORY_FOLLOWUP = ("Thanks for sharing that — it gives me useful context, but I don't want to guess what it means for you. "
+                   "Which part did you enjoy or feel good at: talking with people, choosing or arranging things, "
+                   "keeping track of sales, solving practical problems, or something else? Tell me in your own words.")
 
 
 def _tokens(text):
@@ -215,6 +218,10 @@ class RulesProvider:
         from .discovery import interpret_text
         return interpret_text(text)
 
+    def story_followup(self, text):
+        """Invite one open-ended detail instead of forcing an ambiguous story into a menu."""
+        return STORY_FOLLOWUP
+
     def judge_resources(self, skill_query, learner_summary, candidates):
         return rules_judge(skill_query, candidates)
 
@@ -269,6 +276,19 @@ class ChatProvider(RulesProvider):
                                "Keep the exact meaning. Do not add facts, options or advice. No emojis. Reply with the question only.", question, temperature=0.5)
         out = (out or "").strip()
         return out if 10 < len(out) <= 320 else question
+
+    def story_followup(self, text):
+        prompt = (
+            "You are a warm career guide. The learner has shared a personal story, not chosen a career. "
+            "Respond with one brief acknowledgment and ONE open-ended follow-up question (maximum 55 words). "
+            "Ask what they personally enjoyed, did often, or found satisfying. Do not assign a career or infer ability, "
+            "intelligence, ambition, or interests from their family, income, location, culture, or background. "
+            "Do not show a multiple-choice menu. Invite them to answer naturally."
+        )
+        answer = (self.router.chat(prompt, text, temperature=0.4, max_tokens=140) or "").strip()
+        if 20 <= len(answer) <= 450 and "?" in answer:
+            return answer
+        return STORY_FOLLOWUP
 
     def interpret_interests(self, text):
         from .discovery import interpret_text

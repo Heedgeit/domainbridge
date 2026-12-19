@@ -28,12 +28,14 @@
       <div class="content-grid">
         <section class="conversation-panel">
           <div class="conversation-heading"><div><div class="eyebrow">A LITTLE CLARITY GOES A LONG WAY</div><h1>Find your path<br><em>into tech.</em></h1><p>Let's make a plan that works for your life, not just on paper.</p></div><div class="guide-orb" aria-hidden="true"><span>✳</span></div></div>
+          <nav id="quick-actions" class="quick-actions hidden" aria-label="Plan actions"></nav>
           <div class="chat-card">
             <div class="chat-top"><span class="assistant-avatar">✳</span><div><strong>Your DomainBridge guide</strong><small><span class="live-dot"></span> Here to help, at your pace</small></div><button class="icon-button" id="voice-toggle" title="Toggle spoken replies" aria-label="Toggle voice replies">◖</button></div>
             <div class="messages" id="messages" aria-live="polite"></div>
             <div class="choice-list" id="choices"></div>
-            <form class="composer" id="composer"><textarea id="message-input" rows="1" placeholder="Tell me what you're hoping to do…" aria-label="Your message"></textarea><button class="send-button" type="submit" aria-label="Send message">↑</button></form>
-            <div class="composer-foot"><span>↵ Send your message</span><span id="typing-status">A good plan starts with a conversation</span></div>
+            <div id="attachments" class="attachments"></div>
+            <form class="composer" id="composer"><textarea id="message-input" rows="1" placeholder="Share a goal, story, or what you enjoy…" aria-label="Your message"></textarea><button class="mic-button" id="mic-button" type="button" title="Record an answer" aria-label="Record an answer">🎙</button><button class="send-button" type="submit" aria-label="Send message">↑</button></form>
+            <div class="composer-foot"><span>↵ Send · 🎙 Record a voice answer with Groq</span><span id="typing-status">A good plan starts with a conversation</span></div>
           </div>
           <div class="privacy-note"><span>✦</span> No pressure to have it all figured out. We'll work it out together.</div>
         </section>
