@@ -1,115 +1,230 @@
-# DomainBridge (web app MVP, free tier)
+# DomainBridge
 
-Helps people find a path into tech and builds a plan that fits their real life: time, budget, internet, device, electricity,
-and how they actually learn. A standard browser frontend (with the original Streamlit UI still available), Groq as the only language model, and free-tier-first services.
+**DomainBridge helps people explore possible paths into tech and build a learning plan that fits their circumstances.** It is designed for learners who may be unsure what to pursue, have limited time or equipment, or need recommendations that respect their budget, connectivity, and preferred way of learning.
 
-## What it does
+The project includes a chat-first browser app and an alternate Streamlit interface. It runs without API keys in rule-based mode; optional services add model-assisted language understanding, live video discovery, speech recognition, and Telegram notifications.
 
-- **Goal discovery** for people who don't know what they want: a warm conversation first, then optional guided cards that build on what they already shared, followed by 2-3 possible directions with reasons. Everyday cues include writing/copywriting, content creation, design, event planning, helping people, tracking results and practical problem-solving.
-- **16 domains**: data analytics, data science, AI engineering, web frontend, web backend, UI/UX design, graphic design, cybersecurity, DevOps/cloud, digital marketing, video editing, product management, business analysis, technical writing, software QA/testing, and no-code workflow automation. The six added packs are provisional and need practitioner and evidence review; they are not presented as validated job-market requirements.
-- **A feasible plan**: skills in order, a rhythm that fits the person (5-25 minute bites for short-burst learners, long blocks for others), real resources with links, and clear reasons for every choice. Concept-first or practice-first learners get steps that start the way they prefer.
-- **More sources**: direct resource links from domain packs, optional live YouTube recommendations when `YOUTUBE_API_KEY` is configured, social quick-explainer searches, and curated creators. Live YouTube videos are API-returned direct links, not guaranteed to remain available or reviewed; results are filtered to 5–15 minutes. Curated links and search links remain as fallback when live search is unavailable or has no matching videos.
-- **Calendar**: download a standard `.ics` file; every session has an alarm. Works in Google, Apple and Outlook calendars.
-- **Voice**: speak your answers (Groq Whisper) and hear replies (free text-to-speech, English). Starting a recording or sending a reply stops current speech; a stop control is also available.
-- **Community**: free communities matched to the domain and country, plus a DomainBridge community (nickname + PIN sign-in, a home group per domain, study-buddy matching).
-- **Progress tracking**: a visual progress view shows plan completion, credited hours, weekly minutes, streak, pace, per-skill progress, and self-reported skill levels. A brief starting-level check updates estimates from the learner's choices; it is not a validated exam. Log study time and mark steps complete with a private nickname + PIN account.
-- **Plan export**: download the learning plan as Markdown with schedule estimates, completion criteria, and resource links; it opens in VS Code or another text editor.
-- **Telegram companion (free, optional)**: members who link Telegram get study-buddy invitations with Accept/Decline buttons, session reminders with Done/Snooze/Skip, and the weekly prompt is posted in the home groups. It is a notifier for the community, not a second chat app.
-- **Agents**: Guide (interviews and discovery), Planner, Scout and Verifier (a LangGraph state graph), and a Coach (weekly check-in that adapts the plan to what the learner actually did).
+## Contents
 
-## Run it locally
+- [What’s implemented](#whats-implemented)
+- [Supported domains](#supported-domains)
+- [Run locally](#run-locally)
+- [Configuration and optional services](#configuration-and-optional-services)
+- [How the main flows work](#how-the-main-flows-work)
+- [Community and Telegram](#community-and-telegram)
+- [Data, privacy, and hosting](#data-privacy-and-hosting)
+- [Tests and setup checks](#tests-and-setup-checks)
+- [Roadmap: intended, not yet implemented](#roadmap-intended-not-yet-implemented)
+- [Reviewing and extending domain packs](#reviewing-and-extending-domain-packs)
+- [Project layout](#project-layout)
+
+## What’s implemented
+
+- **Conversational exploration:** learners can describe interests and life or work experiences in their own words. The guide asks follow-up questions before suggesting directions; it does not infer a career solely from a person’s background. Guided cards are optional and can use conversation context.
+- **Constraint-aware learning plans:** once a learner chooses or confirms a direction, the planner arranges relevant skills, prerequisite order, estimated effort, and a study rhythm using the learner’s stated time, budget, device, connectivity, and learning preferences. Estimates are guidance, not promises of employment or completion dates.
+- **Actionable learning resources:** domain packs contain curated links. When configured, YouTube Data API results can provide direct video links; returned recommendations are filtered to 5–15 minutes. If live search is unavailable or finds no suitable result, the app keeps curated links and YouTube search links as fallbacks. Live results are not expert-reviewed and links may change; the six newest packs and their resources are explicitly provisional.
+- **Plan and calendar exports:** download a plan as Markdown (suitable for opening in VS Code) or download an `.ics` calendar file for import into calendar apps. Scheduled events include reminders/alarms where the calendar client supports them.
+- **Progress tracking:** signed-in members can log study time and mark the next plan step complete. The dashboard summarizes credited plan hours, overall and per-step completion, weekly minutes, streak, and pace. A short baseline skill check records the learner’s self-reported level and updates estimates; it is **not** a validated exam.
+- **Community:** discover listed communities and optionally create a DomainBridge member profile using a nickname and PIN. Members can choose whether to be discoverable for study-buddy matching. Telegram group membership is a separate, explicit action: linking the bot does not automatically add a person to a group.
+- **Voice:** record spoken answers through the browser (microphone permission and a working connection are required) and optionally hear spoken replies. Speech playback and recording stop one another so they do not overlap.
+- **Telegram companion:** linked members can receive study-buddy invitations, reminders, and group prompts. Telegram is an optional notification companion, not a second chat interface.
+- **Alternate interface:** `app_streamlit.py` provides a Streamlit UI in addition to the standard HTML/CSS/JavaScript frontend served by FastAPI. No frontend build or npm step is required.
+
+### Supported domains
+
+There are 16 data packs under `data/packs/`:
+
+1. Data analytics
+2. Data science
+3. AI engineering
+4. Web frontend development
+5. Web backend development
+6. UI/UX design
+7. Graphic design
+8. Cybersecurity
+9. DevOps and cloud
+10. Digital marketing
+11. Video editing
+12. Product management
+13. Business analysis
+14. Technical writing
+15. Software QA and testing
+16. No-code workflow automation
+
+**Pack quality status:** all packs should be treated as provisional until reviewed by practitioners and supported by current, independent evidence. The six added packs are explicitly marked as provisional. Skills, estimated hours, links, and role requirements are not certified job-market facts.
+
+## Run locally
+
+Python 3.11 or newer is recommended. From the project root:
+
+### macOS / Linux
 
 ```bash
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
 pip install -r requirements.txt
-cp .env.example .env                                     # add GROQ_API_KEY for Groq-powered features
+cp .env.example .env
 uvicorn frontend.server:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Open **http://localhost:8000** in your browser (or VS Code's Simple Browser). The standard HTML/CSS/JavaScript frontend is served by a small FastAPI adapter and uses the same conversation engine and planning logic as before. It has no Node/npm build step. Your `.env` stays on the backend; the Groq key is never sent to the browser. The interface includes voice recording (Groq Whisper; allow microphone access), spoken replies, a persistent plan-action menu and `.ics` calendar downloads. Share personal experience in your own words; story-like messages get an open follow-up before guided discovery. Telegram membership remains user-controlled: after joining the web community, click the invite link to join the Telegram group; the bot welcomes members there. The app cannot add Telegram users to a group without their explicit action. The existing Streamlit interface is still available with `streamlit run app_streamlit.py`.
+### Windows PowerShell
 
-Optional commands:
-
-```bash
-python run_telegram.py        # second terminal: the Telegram companion (needs TELEGRAM_BOT_TOKEN)
-python -m pytest -q tests
-python check_setup.py         # tests your configured keys and services
+```powershell
+py -3 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+Copy-Item .env.example .env
+python -m uvicorn frontend.server:app --reload --host 127.0.0.1 --port 8000
 ```
 
-The app runs with **no keys** (rule-based guide, curated resources, YouTube search links). Add `GROQ_API_KEY` for model-assisted free-text understanding and voice input. `GROQ_MODELS=auto` asks Groq which models are enabled for your key; if model discovery is blocked, the router tries the comma-separated `GROQ_FALLBACK_MODELS` list instead. If Groq still fails, run `python check_setup.py` for the provider error and next steps. Add `YOUTUBE_API_KEY` for live video recommendations (free key from Google Cloud: enable "YouTube Data API v3").
+Open <http://localhost:8000>. The app works without API keys in rule-based mode. Do not commit `.env`; it contains local configuration and may contain secrets.
 
-### Built for the free tier
+To run the alternate interface instead:
 
-Groq's free plan allows about **100 requests per model per day**. So: planning, scoring, verifying and choosing questions use **no** model calls;
-the model reads free text only when the rules could not, and **one batched call rates videos for a whole plan**. Answers are cached on disk,
-usage is counted per model per day (`runs/llm_usage.json`), calls rotate across four Groq models, and `LLM_DAILY_BUDGET` stops everything before a wall.
-A normal conversation costs roughly 0 to 3 calls. Model ids change, so edit `GROQ_MODELS` if one stops working; a model that returns "not found" is skipped.
-The YouTube free quota is about 100 searches a day; results are cached for 7 days and a session cap stops runaway use.
+```bash
+streamlit run app_streamlit.py
+```
 
-## Community
+## Configuration and optional services
 
-`data/community.json` holds a directory of real, free communities and one **home group** per domain.
-To open the DomainBridge community, create a group per domain (Telegram, Discord or WhatsApp, your choice) and paste its invite link under `homes.<domain>`.
-Joining is opt-in with a nickname and a 4-8 digit PIN (stored as a salted hash; no email or phone number is collected).
-Only the nickname, goal, weekly hours and study time are visible to others, and an optional note is shown only after both buddies accept.
-Add your own trusted local groups to the directory (entries without a URL are never shown). Have rules and a moderator for each group before inviting beginners.
+Settings are read from environment variables and, when available, a `.env` file in the project directory. Start with `.env.example`.
 
-## Check your setup (proves each key works)
+| Setting | Needed for | Notes |
+|---|---|---|
+| `GROQ_API_KEY` | Model-assisted understanding and speech-to-text | Optional. Without it, rule-based understanding is used. Keep the key on the server; never put it in browser code or commit it. |
+| `YOUTUBE_API_KEY` | Live YouTube video discovery | Optional. Without it, curated resources and YouTube search links remain available. API quota is guarded and results are cached. |
+| `TELEGRAM_BOT_TOKEN` | Telegram companion | Optional. Create a bot with Telegram’s BotFather and configure its username as shown in `.env.example`. |
+| `DB_PATH` | SQLite database location | Defaults to `runs/domainbridge.db`. Set this to a durable path when hosting. |
+| `DEFAULT_TZ` | Default timezone | Defaults to `Africa/Lagos`; use an IANA timezone name. |
+| `LLM_DAILY_BUDGET`, `GROQ_DAILY_LIMIT` | Model call limits | Bound model usage; review `.env.example` and `core/config.py` for additional tuning options. |
+
+**Microphone access:** allow microphone permission in the browser. Voice input also requires `GROQ_API_KEY` and a supported Groq speech model. Availability and quota depend on the configured provider account. Browser speech output uses text-to-speech and may vary by browser and operating system.
+
+Run the optional provider and data checks with:
 
 ```bash
 python check_setup.py
 ```
-or open the web app sidebar and choose **🔧 Setup check**. Each line is ✅ passed, ❌ failed (with the provider's own error message and the fix), ⚠️ a warning, or ➖ skipped because the optional key isn't set.
-It tests: Groq (a real model call), Groq Whisper (voice input, using a one-second silent recording), edge-tts (voice replies), YouTube (a real search),
-the Telegram bot token, your community group (found, bot is admin, invite link valid), LangGraph, the domain packs and the database.
-If voice input fails the message says why (wrong key, no access to the speech model, rate limit) and which setting to change (`STT_MODEL`).
 
-## Telegram companion
+The check reports passed, failed, warning, and skipped integrations. Checks that make real provider calls require the corresponding key and may consume provider quota.
 
-1. In Telegram, open **@BotFather**, send `/newbot`, and put the token and username in `.env`.
-2. Create the real community group: follow **`docs/TELEGRAM_COMMUNITY_SETUP.md`** (about 10 minutes; includes the fix for "I can't create a group").
-3. Run `python run_telegram.py` on the **same computer** as the web app: both share `runs/domainbridge.db`. Reminders are checked every minute while it runs.
-4. A member signs in to the community in the web app, chooses **Get Telegram notifications**, and sends `/link CODE` to the bot (the code lasts 15 minutes). `/stop` turns it off.
-5. Home groups: `python tools/setup_group.py` saves the invite link and group id for you; to give one domain its own group run it with the domain id.
-Nothing is sent to anyone who has not linked. WhatsApp is deliberately not included because Meta charges per message.
-Hosting note: free hosts that sleep or wipe disks would break reminders, so for the demo run both programs on one machine; a hosted version needs a shared free Postgres.
+## How the main flows work
 
-## Future roadmap: hybrid RAG (not implemented in this MVP)
+### Explore and plan
 
-RAG is a future phase only: this version does not build a retrieval index or use RAG to filter skills or domain information. For now, the structured domain packs stay the source of truth for decisions (what to learn, in what order, what fits the learner's constraints), because structured data is auditable and doesn't hallucinate.
-RAG will be added **alongside** them, not instead of them:
-1. **Grounded answers**: learners can ask "what does this course cover?" or "is this enough for a junior role?"; answers are retrieved from verified course pages, syllabi and the pack facts, with citations, and say "I don't know" when the sources don't cover it.
-2. **Noise filtering for domain information**: new sources (course pages, documentation, real job postings) are chunked, scored for source reliability, recency, duplication (provenance grouping) and relevance to a skill, and only the best evidence is turned into *candidate* pack facts for a human reviewer to approve.
-3. Retrieval uses keyword search (BM25) first, because Groq's free plan has no embeddings and the corpus is small; embeddings can follow.
+1. Start with a goal in your own words, or share something you enjoy, have done, or are curious about.
+2. If the goal is unclear, the guide follows up conversationally. Optional guided prompts build on what you already said.
+3. Review any suggested directions and choose one to explore; recommendations are not commitments.
+4. Answer planning questions, correct assumptions, and review the resulting skills, timing, risks, and resources.
 
-## Extending
+### Use the quick actions
 
-- **New domain**: add a JSON file to `data/packs/`, or draft one with `python tools/draft_pack.py "Mobile app development (Flutter)" mobile_flutter`
-  (the pack-builder agent; drafts go to `data/packs_drafts/` and are never loaded until you review them).
-- **Creators to follow**: add `"creators": {"skill_id": [{"name","platform","handle","url"}]}` to a pack.
-- **Later**: the engine (`core/engine.py`) is channel-neutral, so more channels can be added without touching the logic.
+After a plan is available, the menu supports **Show my plan**, **Download my plan**, **My progress**, **Add to my calendar**, **More ways to learn**, **Community**, **Weekly check-in**, and **Correct something**. The chat remains the main workspace; plan and context panels can be opened or collapsed.
 
-## Your review jobs
+### Track progress
 
-Every pack is **provisional** (`reviewed: false`). Data analytics is your field; the other nine need someone who works in each field to skim them.
-1. Fix facts, hours and levels, then set `reviewed: true`.
-2. Collect real job postings per role and set `src_jobs_sample` to `valid`; until then it is shown but never counted as support.
-3. Replace "(pick a free playlist)" placeholders with real links, or let live search fill them. Confirm cloud and TryHackMe free-tier terms.
-4. Create the community groups and add the links.
-5. **Not tested against the real services** (my sandbox has no network): Groq, YouTube, Telegram, edge-tts. They are covered by mocked tests; run each once with your keys.
+Progress is private to a nickname-and-PIN member profile. Sign in or create a profile to save study logs and completed steps. The dashboard’s percentages represent progress against the current plan and logged activity; the skill baseline is self-reported. It should not be interpreted as a standardized competency score.
 
-## Layout
+### Find resources
 
+Curated pack resources are available without an API key. With `YOUTUBE_API_KEY`, the Scout can search live videos, filter for 5–15-minute durations, and score returned candidates for relevance. The search is subject to YouTube quota and network availability. Live results are labelled unreviewed; their direct links and continued availability are not guaranteed. Other social-platform links are searches, not individually vetted recommendations.
+
+## Community and Telegram
+
+`data/community.json` contains the community directory and configured home-group links. Review the entries and add only groups that you trust, with a working invite URL and appropriate moderation.
+
+The web community is opt-in. Joining uses a nickname and PIN; no email or phone is required by the app. Read the consent and visibility prompts carefully. The community directory shares only the member’s nickname, goal, weekly hours, and study-time details; an optional note is shown only after both matched members accept. A Telegram link code is created from the web app and sent by the member to the bot; it expires. To join a Telegram group, the member must follow the group invite themselves—bot linking is **not** automatic group enrollment.
+
+To run the optional Telegram companion:
+
+1. Create a bot with `@BotFather` and add its token and username to `.env`.
+2. Configure the community group and bot permissions using [`docs/TELEGRAM_COMMUNITY_SETUP.md`](docs/TELEGRAM_COMMUNITY_SETUP.md).
+3. Run the web app and, in a second terminal on the same machine, run:
+   ```bash
+   python run_telegram.py
+   ```
+4. A member can link the bot from the web community. `/stop` disables notifications.
+
+Both processes use the configured SQLite database. Keep the bot token private. WhatsApp integration is not included.
+
+## Data, privacy, and hosting
+
+- SQLite is the current storage implementation. By default the database is `runs/domainbridge.db`; sessions, profiles, study logs, reminders, and community data are stored there.
+- Back up the database regularly and limit access to the server and `.env`. Use test data until you have reviewed privacy, security, consent, moderation, and data-retention practices for your intended audience.
+- **Do not use an ephemeral filesystem for persistent learner data.** Some free web hosts sleep and discard local files; if the SQLite file is lost, saved progress is lost too. Render’s free web services, for example, have ephemeral filesystems and spin down when idle. For a small deployment that keeps the current SQLite storage, use a VM with durable disk and backups. For a managed/serverless platform, first add and test a persistent database backend such as PostgreSQL; the current code does not read `DATABASE_URL` or use hosted PostgreSQL.
+- Keep a single Uvicorn worker with the current in-memory web-session map. Multiple workers or replicas need shared session state and a deployment review first.
+
+Example local production-style command (place a reverse proxy with HTTPS in front when publicly hosting):
+
+```bash
+uvicorn frontend.server:app --host 127.0.0.1 --port 8000
 ```
-frontend/            standard HTML/CSS/JS frontend + FastAPI API   app_streamlit.py   alternate UI
-build.py             wires everything from .env         core/engine.py   conversation engine (Guide agent)
-core/agents.py       Planner, Scout, Verifier on LangGraph
-core/llm_router.py   Groq free-tier router: model rotation, per-model quotas, cache, budget
-core/discovery.py    goal discovery     core/community.py   directory, sign-in, study buddies
-core/progress.py     progress monitoring   core/diagnostics.py   the setup check
-core/schedule.py     slots and .ics     core/voice.py       speech-to-text and text-to-speech
-core/notifications.py  scheduled reminders and prompts   channels/telegram.py   Telegram companion   run_telegram.py
-core/decision.py, pathway.py, questions.py, context*.py, live_resources.py, linkcheck.py, storage.py, audit.py, packcheck.py
-data/packs/*.json    16 domain packs    data/community.json   directory and home groups
-tools/draft_pack.py  pack-builder agent   tools/setup_group.py  real Telegram community group   docs/   setup guides   tests/   the test suite
+
+## Tests and setup checks
+
+```bash
+python -m pytest -q tests
+node --check frontend/static/app.js
+```
+
+The test suite covers conversation and discovery behavior, pathways and pack validation, progress and exports, API behavior, voice controls, community and Telegram flows, and mocked live-resource integration. Tests do not prove that third-party services or every external resource URL is currently reachable; use `python check_setup.py` with your own optional credentials for live integration checks.
+
+## Roadmap: intended, not yet implemented
+
+### Skills- and domain-filtered RAG — planned, not present
+
+**RAG is not implemented in this version.** There is no retrieval index, and RAG does not filter skills, roles, domain facts, or resources. At present, structured JSON domain packs are the source of truth for pathway decisions. The planned retrieval work is intended to complement—not replace—those packs:
+
+- Retrieve information from reviewed course pages, syllabi, official documentation, and evidence sources, with citations and clear uncertainty.
+- Filter candidate evidence by the learner’s chosen domain and relevant skill before presenting it.
+- Assess source reliability, recency, duplication, and skill relevance; suggest candidate pack updates for human approval rather than silently changing requirements.
+- Begin with keyword/BM25 retrieval; embeddings may be evaluated later if appropriate.
+
+### Other planned work
+
+- Have practitioners review all packs, calibrate learning-hour estimates, and add current job-posting evidence.
+- Validate curated resource links periodically and improve backup, retention, and persistent database options for hosted deployments.
+- Expand tested domain coverage and improve resource matching without presenting unreviewed recommendations as verified.
+
+## Reviewing and extending domain packs
+
+Each JSON file in `data/packs/` describes a domain’s sources, facts, skills, prerequisites, role requirements, and resources. Validate packs with the test suite or:
+
+```bash
+python -m pytest -q tests/test_multidomain.py
+```
+
+To draft a new pack:
+
+```bash
+python tools/draft_pack.py "Mobile app development (Flutter)" mobile_flutter
+```
+
+Drafts are written to a draft location and are not loaded as active packs until reviewed and moved into `data/packs/`. Before treating a pack as authoritative, have relevant practitioners review its facts and skills, collect independent and current evidence, check all URLs, and update its review status honestly.
+
+## Project layout
+
+```text
+frontend/                 FastAPI adapter and standard HTML/CSS/JavaScript interface
+app_streamlit.py          Alternate Streamlit interface
+build.py                  Application and agent wiring
+core/engine.py            Conversation flow and quick-action routing
+core/discovery.py         Interest discovery and contextual prompts
+core/pathway.py           Pathway and resource selection
+core/live_resources.py    Optional YouTube Data API discovery
+core/progress.py          Progress calculations
+core/storage.py           SQLite persistence
+core/schedule.py          Calendar schedule and .ics export
+core/voice.py             Speech transcription and speech output
+core/agents.py            Guide, Planner, Scout, Verifier, and Coach logic
+core/community.py         Membership and study-buddy features
+channels/telegram.py      Optional Telegram companion
+
+data/packs/*.json         16 provisional domain packs
+data/community.json       Community directory and home-group configuration
+docs/                     Setup guides
+tests/                    Automated tests
+tools/                    Pack and community setup utilities
 ```
