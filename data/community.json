@@ -1,0 +1,440 @@
+{
+  "homes": {
+    "all": {
+      "name": "DomainBridge community",
+      "telegram": "https://t.me/+1DNRzHYaBPgxZWQ0",
+      "discord": "",
+      "whatsapp": "",
+      "telegram_chat_id": "-1005931341715",
+      "note": "Create the group, then paste the invite link here.",
+      "telegram_topic_id": "30",
+      "topics": {
+        "announcements": 30,
+        "introductions": 31,
+        "questions": 32,
+        "buddies": 33,
+        "wins": 34
+      }
+    },
+    "data_ai_skills": {
+      "name": "DomainBridge community",
+      "telegram": "",
+      "discord": "",
+      "whatsapp": "",
+      "telegram_chat_id": "",
+      "note": "Create the group, then paste the invite link here.",
+      "telegram_topic_id": "37"
+    },
+    "web_frontend": {
+      "name": "DomainBridge community",
+      "telegram": "",
+      "discord": "",
+      "whatsapp": "",
+      "telegram_chat_id": "",
+      "note": "Create the group, then paste the invite link here.",
+      "telegram_topic_id": "44"
+    },
+    "web_backend": {
+      "name": "DomainBridge community",
+      "telegram": "",
+      "discord": "",
+      "whatsapp": "",
+      "telegram_chat_id": "",
+      "note": "Create the group, then paste the invite link here.",
+      "telegram_topic_id": "43"
+    },
+    "ux_ui_design": {
+      "name": "DomainBridge community",
+      "telegram": "",
+      "discord": "",
+      "whatsapp": "",
+      "telegram_chat_id": "",
+      "note": "Create the group, then paste the invite link here.",
+      "telegram_topic_id": "42"
+    },
+    "graphic_design": {
+      "name": "DomainBridge community",
+      "telegram": "",
+      "discord": "",
+      "whatsapp": "",
+      "telegram_chat_id": "",
+      "note": "Create the group, then paste the invite link here.",
+      "telegram_topic_id": "41"
+    },
+    "cybersecurity": {
+      "name": "DomainBridge community",
+      "telegram": "",
+      "discord": "",
+      "whatsapp": "",
+      "telegram_chat_id": "",
+      "note": "Create the group, then paste the invite link here.",
+      "telegram_topic_id": "36"
+    },
+    "data_science": {
+      "name": "DomainBridge community",
+      "telegram": "",
+      "discord": "",
+      "whatsapp": "",
+      "telegram_chat_id": "",
+      "note": "Create the group, then paste the invite link here.",
+      "telegram_topic_id": "38"
+    },
+    "ai_engineering": {
+      "name": "DomainBridge community",
+      "telegram": "",
+      "discord": "",
+      "whatsapp": "",
+      "telegram_chat_id": "",
+      "note": "Create the group, then paste the invite link here.",
+      "telegram_topic_id": "35"
+    },
+    "devops_cloud": {
+      "name": "DomainBridge community",
+      "telegram": "",
+      "discord": "",
+      "whatsapp": "",
+      "telegram_chat_id": "",
+      "note": "Create the group, then paste the invite link here.",
+      "telegram_topic_id": "39"
+    },
+    "digital_marketing": {
+      "name": "DomainBridge community",
+      "telegram": "",
+      "discord": "",
+      "whatsapp": "",
+      "telegram_chat_id": "",
+      "note": "Create the group, then paste the invite link here.",
+      "telegram_topic_id": "40"
+    }
+  },
+  "directory": [
+    {
+      "id": "fcc_forum",
+      "name": "freeCodeCamp forum",
+      "platform": "forum",
+      "url": "https://forum.freecodecamp.org",
+      "free": true,
+      "domains": [
+        "web_frontend",
+        "web_backend",
+        "data_ai_skills",
+        "data_science",
+        "all"
+      ],
+      "region": "global",
+      "level": "beginner",
+      "description": "Beginner-friendly help forum for people learning to code and work with data.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "learnprogramming",
+      "name": "r/learnprogramming",
+      "platform": "reddit",
+      "url": "https://www.reddit.com/r/learnprogramming/",
+      "free": true,
+      "domains": [
+        "web_frontend",
+        "web_backend",
+        "devops_cloud"
+      ],
+      "region": "global",
+      "level": "beginner",
+      "description": "Large community for people learning to program; good for 'I'm stuck' questions.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "webdev",
+      "name": "r/webdev",
+      "platform": "reddit",
+      "url": "https://www.reddit.com/r/webdev/",
+      "free": true,
+      "domains": [
+        "web_frontend",
+        "web_backend"
+      ],
+      "region": "global",
+      "level": "any",
+      "description": "Web developers of all levels sharing projects and advice.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "learnpython",
+      "name": "r/learnpython",
+      "platform": "reddit",
+      "url": "https://www.reddit.com/r/learnpython/",
+      "free": true,
+      "domains": [
+        "web_backend",
+        "data_ai_skills",
+        "data_science",
+        "ai_engineering",
+        "cybersecurity"
+      ],
+      "region": "global",
+      "level": "beginner",
+      "description": "Help and feedback for people learning Python.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "dataanalysis",
+      "name": "r/dataanalysis",
+      "platform": "reddit",
+      "url": "https://www.reddit.com/r/dataanalysis/",
+      "free": true,
+      "domains": [
+        "data_ai_skills",
+        "data_science"
+      ],
+      "region": "global",
+      "level": "beginner",
+      "description": "Data analysts discussing tools, careers and projects.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "kaggle",
+      "name": "Kaggle discussions and competitions",
+      "platform": "forum",
+      "url": "https://www.kaggle.com/discussions",
+      "free": true,
+      "domains": [
+        "data_ai_skills",
+        "data_science",
+        "ai_engineering"
+      ],
+      "region": "global",
+      "level": "beginner",
+      "description": "Learn by joining notebooks, datasets and beginner competitions with other learners.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "learnml",
+      "name": "r/learnmachinelearning",
+      "platform": "reddit",
+      "url": "https://www.reddit.com/r/learnmachinelearning/",
+      "free": true,
+      "domains": [
+        "data_science",
+        "ai_engineering"
+      ],
+      "region": "global",
+      "level": "beginner",
+      "description": "Questions and study groups for people learning machine learning.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "hf_forum",
+      "name": "Hugging Face forum",
+      "platform": "forum",
+      "url": "https://discuss.huggingface.co",
+      "free": true,
+      "domains": [
+        "ai_engineering",
+        "data_science"
+      ],
+      "region": "global",
+      "level": "any",
+      "description": "Help with open-source models and the Hugging Face tools.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "uxdesign",
+      "name": "r/UXDesign",
+      "platform": "reddit",
+      "url": "https://www.reddit.com/r/UXDesign/",
+      "free": true,
+      "domains": [
+        "ux_ui_design"
+      ],
+      "region": "global",
+      "level": "any",
+      "description": "UX designers discussing portfolios, research and careers.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "adplist",
+      "name": "ADPList",
+      "platform": "mentoring",
+      "url": "https://adplist.org",
+      "free": true,
+      "domains": [
+        "ux_ui_design",
+        "graphic_design"
+      ],
+      "region": "global",
+      "level": "beginner",
+      "description": "Free mentorship sessions with designers; good for portfolio feedback.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "graphicdesign",
+      "name": "r/graphic_design",
+      "platform": "reddit",
+      "url": "https://www.reddit.com/r/graphic_design/",
+      "free": true,
+      "domains": [
+        "graphic_design"
+      ],
+      "region": "global",
+      "level": "any",
+      "description": "Critique and advice for graphic designers.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "cybersec",
+      "name": "r/cybersecurity",
+      "platform": "reddit",
+      "url": "https://www.reddit.com/r/cybersecurity/",
+      "free": true,
+      "domains": [
+        "cybersecurity"
+      ],
+      "region": "global",
+      "level": "any",
+      "description": "Security professionals and learners; read the rules before posting.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "tryhackme_reddit",
+      "name": "r/tryhackme",
+      "platform": "reddit",
+      "url": "https://www.reddit.com/r/tryhackme/",
+      "free": true,
+      "domains": [
+        "cybersecurity"
+      ],
+      "region": "global",
+      "level": "beginner",
+      "description": "Learners working through TryHackMe rooms together.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "owasp_chapters",
+      "name": "OWASP chapters",
+      "platform": "local chapters",
+      "url": "https://owasp.org/chapters/",
+      "free": true,
+      "domains": [
+        "cybersecurity",
+        "web_backend"
+      ],
+      "region": "global",
+      "level": "any",
+      "description": "Local application-security meetups; find the chapter nearest you.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "devops",
+      "name": "r/devops",
+      "platform": "reddit",
+      "url": "https://www.reddit.com/r/devops/",
+      "free": true,
+      "domains": [
+        "devops_cloud"
+      ],
+      "region": "global",
+      "level": "any",
+      "description": "DevOps engineers discussing tools and careers.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "digimarketing",
+      "name": "r/digital_marketing",
+      "platform": "reddit",
+      "url": "https://www.reddit.com/r/digital_marketing/",
+      "free": true,
+      "domains": [
+        "digital_marketing"
+      ],
+      "region": "global",
+      "level": "any",
+      "description": "Marketers sharing tactics, tools and careers.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "devto",
+      "name": "DEV community",
+      "platform": "articles and forum",
+      "url": "https://dev.to",
+      "free": true,
+      "domains": [
+        "web_frontend",
+        "web_backend",
+        "devops_cloud",
+        "ai_engineering"
+      ],
+      "region": "global",
+      "level": "beginner",
+      "description": "Developers writing and discussing; a friendly place to share what you learn.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "gdg",
+      "name": "Google Developer Groups",
+      "platform": "local meetups",
+      "url": "https://gdg.community.dev",
+      "free": true,
+      "domains": [
+        "web_frontend",
+        "web_backend",
+        "ai_engineering",
+        "data_science",
+        "devops_cloud",
+        "all"
+      ],
+      "region": "global",
+      "level": "any",
+      "description": "Local developer communities; find a chapter in your city.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "dsn",
+      "name": "Data Science Nigeria",
+      "platform": "community",
+      "url": "https://www.datasciencenigeria.ai",
+      "free": true,
+      "domains": [
+        "data_ai_skills",
+        "data_science",
+        "ai_engineering"
+      ],
+      "region": "NG",
+      "level": "any",
+      "description": "Nigerian data and AI learning community.",
+      "verified": false,
+      "needs_link": false
+    },
+    {
+      "id": "local_partner",
+      "name": "Your local partner community (add a link)",
+      "platform": "community",
+      "url": null,
+      "free": true,
+      "domains": [
+        "all"
+      ],
+      "region": "NG",
+      "level": "beginner",
+      "description": "Add a Nigerian school, hub or community group that you trust and want learners to join.",
+      "verified": false,
+      "needs_link": true
+    }
+  ]
+}

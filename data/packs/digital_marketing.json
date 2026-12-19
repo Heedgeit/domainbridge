@@ -1,0 +1,1104 @@
+{
+  "domain_id": "digital_marketing",
+  "name": "Digital marketing",
+  "label": "Digital marketing",
+  "review_status": "UNREVIEWED: every value in this file is provisional until a practitioner in this field signs it off.",
+  "sources": [
+    {
+      "source_id": "src_expert",
+      "organisation": "Domain reviewer (to be assigned)",
+      "title": "Expert curation of entry-level requirements",
+      "source_type": "expert_curation",
+      "reliability": 0.65,
+      "dependency_group": "expert",
+      "url": null,
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "PROVISIONAL: replace with reviewed claims; add independent sources."
+    },
+    {
+      "source_id": "src_jobs_sample",
+      "organisation": "Job-posting sample (to be collected)",
+      "title": "20-30 entry-level postings for this role (to be collected)",
+      "source_type": "job_market_sample",
+      "reliability": 0.75,
+      "dependency_group": "jobs",
+      "url": null,
+      "date": null,
+      "last_checked": null,
+      "status": "pending",
+      "note": "Not yet collected, so excluded from corroboration counts until set to 'valid'."
+    },
+    {
+      "source_id": "src_youtube_live",
+      "organisation": "YouTube (live search)",
+      "title": "Live YouTube search results",
+      "source_type": "live_search",
+      "reliability": 0.55,
+      "dependency_group": "youtube",
+      "url": "https://www.youtube.com",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Candidates only, not reviewed. Quality is estimated from popularity and relevance."
+    },
+    {
+      "source_id": "src_canva",
+      "organisation": "Canva",
+      "title": "Canva Design School",
+      "source_type": "official_docs",
+      "reliability": 0.7,
+      "dependency_group": "canva",
+      "url": "https://www.canva.com/designschool/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_skillshop",
+      "organisation": "Google",
+      "title": "Google Skillshop",
+      "source_type": "vendor_training",
+      "reliability": 0.85,
+      "dependency_group": "skillshop",
+      "url": "https://skillshop.withgoogle.com",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_hubspot",
+      "organisation": "HubSpot",
+      "title": "HubSpot Academy",
+      "source_type": "vendor_training",
+      "reliability": 0.8,
+      "dependency_group": "hubspot",
+      "url": "https://academy.hubspot.com",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_blueprint",
+      "organisation": "Meta",
+      "title": "Meta Blueprint",
+      "source_type": "vendor_training",
+      "reliability": 0.75,
+      "dependency_group": "blueprint",
+      "url": "https://www.facebook.com/business/learn",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_ga",
+      "organisation": "Google",
+      "title": "Google Analytics help",
+      "source_type": "official_docs",
+      "reliability": 0.85,
+      "dependency_group": "ga",
+      "url": "https://support.google.com/analytics",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_seo",
+      "organisation": "Google",
+      "title": "Google Search Central: SEO starter guide",
+      "source_type": "official_docs",
+      "reliability": 0.9,
+      "dependency_group": "gsearch",
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    }
+  ],
+  "facts": [
+    {
+      "fact_id": "F_FUND",
+      "domain_id": "digital_marketing",
+      "statement": "Understanding the audience, offer and funnel comes before any channel tactics.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_hubspot",
+        "src_skillshop"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_SOCIAL",
+      "domain_id": "digital_marketing",
+      "statement": "Content and social media skills are the most common entry point into digital marketing.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_SEO",
+      "domain_id": "digital_marketing",
+      "statement": "Basic SEO is expected for content and web-facing marketing roles.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_seo"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_ANALYTICS",
+      "domain_id": "digital_marketing",
+      "statement": "Being able to read analytics and report results is expected of junior marketers.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_ga",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_COPY",
+      "domain_id": "digital_marketing",
+      "statement": "Clear copywriting is a core, directly testable skill.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_DESIGN",
+      "domain_id": "digital_marketing",
+      "statement": "Basic design in free tools such as Canva is enough for most junior marketing work.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_canva"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_EMAIL",
+      "domain_id": "digital_marketing",
+      "statement": "Email and messaging remain among the highest-return channels and are common in job descriptions.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_hubspot"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_ADS",
+      "domain_id": "digital_marketing",
+      "statement": "Paid ads basics are useful and recommended, but practising them costs money, so they come last for free-only learners.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_blueprint"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_PORT",
+      "domain_id": "digital_marketing",
+      "statement": "A campaign case study with real numbers is the strongest portfolio piece.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    }
+  ],
+  "skills": [
+    {
+      "skill_id": "marketing_fundamentals",
+      "name": "Marketing fundamentals (audience, offer, funnel)",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Define an audience, an offer and a simple funnel for a small business.",
+      "order": 1,
+      "askable": true,
+      "question_label": "marketing basics",
+      "search_query": "digital marketing fundamentals for beginners",
+      "concept": true
+    },
+    {
+      "skill_id": "content_social",
+      "name": "Content & social media marketing",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        60
+      ],
+      "prerequisites": [
+        {
+          "skill": "marketing_fundamentals",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Plan and publish two weeks of content for one channel and review what worked.",
+      "order": 2,
+      "askable": true,
+      "question_label": "social media marketing",
+      "search_query": "social media marketing for beginners",
+      "concept": true
+    },
+    {
+      "skill_id": "seo_basics",
+      "name": "SEO basics",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "prerequisites": [
+        {
+          "skill": "marketing_fundamentals",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Research keywords and improve one page so it is easier to find in search.",
+      "order": 3,
+      "askable": false,
+      "question_label": "SEO basics",
+      "search_query": "SEO for beginners",
+      "concept": true
+    },
+    {
+      "skill_id": "analytics_basics",
+      "name": "Web analytics & reporting",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "prerequisites": [
+        {
+          "skill": "marketing_fundamentals",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Read a Google Analytics report and write a one-page summary with actions.",
+      "order": 4,
+      "askable": false,
+      "question_label": "Web analytics & reporting",
+      "search_query": "Google Analytics 4 tutorial for beginners",
+      "concept": false
+    },
+    {
+      "skill_id": "copywriting",
+      "name": "Copywriting",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "prerequisites": [
+        {
+          "skill": "marketing_fundamentals",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Write a landing page and three ads that each have one clear message and call to action.",
+      "order": 5,
+      "askable": false,
+      "question_label": "Copywriting",
+      "search_query": "copywriting for beginners",
+      "concept": true
+    },
+    {
+      "skill_id": "design_basics",
+      "name": "Design basics for marketers",
+      "hours_by_level": [
+        0,
+        8,
+        20,
+        40
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Produce a branded social post, flyer and banner in Canva.",
+      "order": 6,
+      "askable": true,
+      "question_label": "design tools such as Canva",
+      "search_query": "Canva tutorial for beginners",
+      "concept": true
+    },
+    {
+      "skill_id": "email_marketing",
+      "name": "Email & messaging marketing",
+      "hours_by_level": [
+        0,
+        8,
+        20,
+        40
+      ],
+      "prerequisites": [
+        {
+          "skill": "marketing_fundamentals",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Build a three-message welcome sequence and measure open and click rates.",
+      "order": 7,
+      "askable": false,
+      "question_label": "Email & messaging marketing",
+      "search_query": "email marketing for beginners",
+      "concept": true
+    },
+    {
+      "skill_id": "paid_ads_basics",
+      "name": "Paid ads basics (Meta and Google)",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        60
+      ],
+      "prerequisites": [
+        {
+          "skill": "marketing_fundamentals",
+          "min_level": 1
+        },
+        {
+          "skill": "analytics_basics",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Run a small test campaign and report cost per result.",
+      "order": 8,
+      "askable": false,
+      "question_label": "Paid ads basics (Meta and Google)",
+      "search_query": "Facebook ads and Google ads for beginners",
+      "concept": false
+    },
+    {
+      "skill_id": "portfolio_campaign",
+      "name": "Campaign portfolio project",
+      "hours_by_level": [
+        0,
+        35,
+        70,
+        120
+      ],
+      "prerequisites": [
+        {
+          "skill": "marketing_fundamentals",
+          "min_level": 1
+        },
+        {
+          "skill": "content_social",
+          "min_level": 1
+        },
+        {
+          "skill": "analytics_basics",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Plan, run and report one campaign for a real or practice business.",
+      "order": 9,
+      "askable": false,
+      "question_label": "Campaign portfolio project",
+      "search_query": "digital marketing portfolio campaign",
+      "concept": true
+    }
+  ],
+  "roles": [
+    {
+      "role_id": "digital_marketer",
+      "name": "Junior Digital Marketer",
+      "aliases": [
+        "digital marketing",
+        "digital marketer",
+        "social media marketing",
+        "social media manager",
+        "seo",
+        "content marketing",
+        "marketer"
+      ],
+      "summary": "Helps businesses reach and keep customers through content, search, email and ads.",
+      "traits": {
+        "empathy": 0.7,
+        "visual": 0.5,
+        "data": 0.5,
+        "interactive": 0.3,
+        "logic": 0.2
+      },
+      "advisory": "",
+      "family": "marketing",
+      "family_label": "Digital marketer",
+      "requirements": [
+        {
+          "skill_id": "marketing_fundamentals",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_FUND"
+          ]
+        },
+        {
+          "skill_id": "content_social",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_SOCIAL"
+          ]
+        },
+        {
+          "skill_id": "seo_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_SEO"
+          ]
+        },
+        {
+          "skill_id": "analytics_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_ANALYTICS"
+          ]
+        },
+        {
+          "skill_id": "copywriting",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_COPY"
+          ]
+        },
+        {
+          "skill_id": "design_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_DESIGN"
+          ]
+        },
+        {
+          "skill_id": "email_marketing",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_EMAIL"
+          ]
+        },
+        {
+          "skill_id": "portfolio_campaign",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_PORT"
+          ]
+        },
+        {
+          "skill_id": "paid_ads_basics",
+          "target_level": 1,
+          "importance": "recommended",
+          "fact_ids": [
+            "F_ADS"
+          ]
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "res_skillshop",
+      "skill_id": "marketing_fundamentals",
+      "title": "Google Skillshop: digital marketing courses",
+      "provider": "Google",
+      "format": "interactive",
+      "unit_minutes": 25,
+      "total_minutes": 600,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "phone_ok",
+      "source_id": "src_skillshop",
+      "quality": 0.85,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://skillshop.withgoogle.com",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_hubspot",
+      "skill_id": "marketing_fundamentals",
+      "title": "HubSpot Academy: marketing courses",
+      "provider": "HubSpot",
+      "format": "interactive",
+      "unit_minutes": 25,
+      "total_minutes": 600,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "streaming",
+      "device_needs": "phone_ok",
+      "source_id": "src_hubspot",
+      "quality": 0.8,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://academy.hubspot.com",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_marketing_fundamentals_short",
+      "skill_id": "marketing_fundamentals",
+      "title": "Marketing fundamentals (audience, offer, funnel): short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_marketing_fundamentals_long",
+      "skill_id": "marketing_fundamentals",
+      "title": "Marketing fundamentals (audience, offer, funnel): long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_hubspot_social",
+      "skill_id": "content_social",
+      "title": "HubSpot Academy: social media marketing course",
+      "provider": "HubSpot",
+      "format": "interactive",
+      "unit_minutes": 25,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "streaming",
+      "device_needs": "phone_ok",
+      "source_id": "src_hubspot",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://academy.hubspot.com",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_content_social_short",
+      "skill_id": "content_social",
+      "title": "Content & social media marketing: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_content_social_long",
+      "skill_id": "content_social",
+      "title": "Content & social media marketing: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_seo_guide",
+      "skill_id": "seo_basics",
+      "title": "Google Search Central: SEO starter guide",
+      "provider": "Google",
+      "format": "reading",
+      "unit_minutes": 25,
+      "total_minutes": 180,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "phone_ok",
+      "source_id": "src_seo",
+      "quality": 0.9,
+      "confidence": 0.7,
+      "verified": false,
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_seo_basics_short",
+      "skill_id": "seo_basics",
+      "title": "SEO basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_seo_basics_long",
+      "skill_id": "seo_basics",
+      "title": "SEO basics: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_ga_help",
+      "skill_id": "analytics_basics",
+      "title": "Google Analytics help and training",
+      "provider": "Google",
+      "format": "reading",
+      "unit_minutes": 25,
+      "total_minutes": 420,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_ga",
+      "quality": 0.85,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://support.google.com/analytics",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_analytics_basics_short",
+      "skill_id": "analytics_basics",
+      "title": "Web analytics & reporting: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_analytics_basics_long",
+      "skill_id": "analytics_basics",
+      "title": "Web analytics & reporting: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_copywriting_short",
+      "skill_id": "copywriting",
+      "title": "Copywriting: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_copywriting_long",
+      "skill_id": "copywriting",
+      "title": "Copywriting: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_canva_mk",
+      "skill_id": "design_basics",
+      "title": "Canva Design School: tutorials",
+      "provider": "Canva",
+      "format": "interactive",
+      "unit_minutes": 15,
+      "total_minutes": 420,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "phone_ok",
+      "source_id": "src_canva",
+      "quality": 0.7,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://www.canva.com/designschool/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_design_basics_short",
+      "skill_id": "design_basics",
+      "title": "Design basics for marketers: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_design_basics_long",
+      "skill_id": "design_basics",
+      "title": "Design basics for marketers: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_hubspot_email",
+      "skill_id": "email_marketing",
+      "title": "HubSpot Academy: email marketing course",
+      "provider": "HubSpot",
+      "format": "interactive",
+      "unit_minutes": 25,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "streaming",
+      "device_needs": "phone_ok",
+      "source_id": "src_hubspot",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://academy.hubspot.com",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_email_marketing_short",
+      "skill_id": "email_marketing",
+      "title": "Email & messaging marketing: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_email_marketing_long",
+      "skill_id": "email_marketing",
+      "title": "Email & messaging marketing: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_blueprint",
+      "skill_id": "paid_ads_basics",
+      "title": "Meta Blueprint: free ads courses",
+      "provider": "Meta",
+      "format": "interactive",
+      "unit_minutes": 25,
+      "total_minutes": 420,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "streaming",
+      "device_needs": "phone_ok",
+      "source_id": "src_blueprint",
+      "quality": 0.75,
+      "confidence": 0.55,
+      "verified": false,
+      "url": "https://www.facebook.com/business/learn",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_paid_ads_basics_short",
+      "skill_id": "paid_ads_basics",
+      "title": "Paid ads basics (Meta and Google): short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_paid_ads_basics_long",
+      "skill_id": "paid_ads_basics",
+      "title": "Paid ads basics (Meta and Google): long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_portfolio_campaign_short",
+      "skill_id": "portfolio_campaign",
+      "title": "Campaign portfolio project: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_portfolio_campaign_long",
+      "skill_id": "portfolio_campaign",
+      "title": "Campaign portfolio project: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    }
+  ]
+}

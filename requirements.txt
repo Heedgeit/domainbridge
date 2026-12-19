@@ -1,0 +1,5 @@
+streamlit>=1.50          # web app (microphone input needs a recent version)
+python-dotenv>=1.0
+langgraph>=1.0           # agent graph; the app falls back to a built-in runner if it is missing
+edge-tts>=6.1            # optional: free text-to-speech for voice replies (English)
+pytest>=8.0

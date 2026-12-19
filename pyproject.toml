@@ -1,0 +1,24 @@
+[project]
+name = "domainbridge"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Heedgeit", email = "muhammadsuleimanfolorunsho@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "edge-tts>=6.1",
+    "groq>=0.9",
+    "langgraph>=1.0",
+    "pytest>=8.0",
+    "python-dotenv>=1.0",
+    "streamlit>=1.50",
+]
+
+[project.scripts]
+domainbridge = "domainbridge:main"
+
+[build-system]
+requires = ["uv_build>=0.12.18,<0.13.0"]
+build-backend = "uv_build"

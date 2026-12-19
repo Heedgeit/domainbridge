@@ -1,0 +1,864 @@
+{
+  "domain_id": "graphic_design",
+  "name": "Graphic design",
+  "label": "Graphic design",
+  "review_status": "UNREVIEWED: every value in this file is provisional until a practitioner in this field signs it off.",
+  "sources": [
+    {
+      "source_id": "src_expert",
+      "organisation": "Domain reviewer (to be assigned)",
+      "title": "Expert curation of entry-level requirements",
+      "source_type": "expert_curation",
+      "reliability": 0.65,
+      "dependency_group": "expert",
+      "url": null,
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "PROVISIONAL: replace with reviewed claims; add independent sources."
+    },
+    {
+      "source_id": "src_jobs_sample",
+      "organisation": "Job-posting sample (to be collected)",
+      "title": "20-30 entry-level postings for this role (to be collected)",
+      "source_type": "job_market_sample",
+      "reliability": 0.75,
+      "dependency_group": "jobs",
+      "url": null,
+      "date": null,
+      "last_checked": null,
+      "status": "pending",
+      "note": "Not yet collected, so excluded from corroboration counts until set to 'valid'."
+    },
+    {
+      "source_id": "src_youtube_live",
+      "organisation": "YouTube (live search)",
+      "title": "Live YouTube search results",
+      "source_type": "live_search",
+      "reliability": 0.55,
+      "dependency_group": "youtube",
+      "url": "https://www.youtube.com",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Candidates only, not reviewed. Quality is estimated from popularity and relevance."
+    },
+    {
+      "source_id": "src_canva",
+      "organisation": "Canva",
+      "title": "Canva Design School",
+      "source_type": "official_docs",
+      "reliability": 0.7,
+      "dependency_group": "canva",
+      "url": "https://www.canva.com/designschool/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_inkscape",
+      "organisation": "Inkscape",
+      "title": "Inkscape tutorials",
+      "source_type": "official_docs",
+      "reliability": 0.8,
+      "dependency_group": "inkscape",
+      "url": "https://inkscape.org/learn/tutorials/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_photopea",
+      "organisation": "Photopea",
+      "title": "Photopea learn",
+      "source_type": "official_docs",
+      "reliability": 0.7,
+      "dependency_group": "photopea",
+      "url": "https://www.photopea.com/learn/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    }
+  ],
+  "facts": [
+    {
+      "fact_id": "F_FUND",
+      "domain_id": "graphic_design",
+      "statement": "Layout, hierarchy, contrast and alignment are the base skills assessed in junior graphic design portfolios.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_TYPE",
+      "domain_id": "graphic_design",
+      "statement": "Typography and colour choices are among the first things hiring managers judge.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_TOOLS",
+      "domain_id": "graphic_design",
+      "statement": "Free tools such as Canva, Figma, Inkscape and Photopea are enough to build a beginner portfolio; paid Adobe software is not required to start.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_canva",
+        "src_inkscape"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_BRAND",
+      "domain_id": "graphic_design",
+      "statement": "Logo and brand identity projects are the most common portfolio pieces for junior graphic designers.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_PRINT",
+      "domain_id": "graphic_design",
+      "statement": "Knowing print and export basics is useful and recommended; it is not always required at entry level.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_PORT",
+      "domain_id": "graphic_design",
+      "statement": "Three complete, well-presented projects usually matter more than many unfinished ones.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    }
+  ],
+  "skills": [
+    {
+      "skill_id": "design_fundamentals",
+      "name": "Design principles (layout, hierarchy, contrast)",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Critique five posters and redesign one using clear hierarchy and alignment.",
+      "order": 1,
+      "askable": true,
+      "question_label": "design principles",
+      "search_query": "graphic design principles for beginners",
+      "concept": true
+    },
+    {
+      "skill_id": "typography_color",
+      "name": "Typography & colour",
+      "hours_by_level": [
+        0,
+        8,
+        20,
+        40
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Choose and justify a font pairing and colour palette for a brief.",
+      "order": 2,
+      "askable": false,
+      "question_label": "Typography & colour",
+      "search_query": "typography and color theory for beginners",
+      "concept": true
+    },
+    {
+      "skill_id": "design_tool_basics",
+      "name": "Free design tools (Canva / Figma / Photopea)",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Produce a social post, a flyer and a simple banner from scratch in a free tool.",
+      "order": 3,
+      "askable": true,
+      "question_label": "design tools such as Canva",
+      "search_query": "Canva tutorial for beginners",
+      "concept": false
+    },
+    {
+      "skill_id": "vector_illustration",
+      "name": "Vector graphics & logo drawing",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        60
+      ],
+      "prerequisites": [
+        {
+          "skill": "design_tool_basics",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Draw a scalable logo mark with paths and shapes and export it as SVG.",
+      "order": 4,
+      "askable": false,
+      "question_label": "Vector graphics & logo drawing",
+      "search_query": "Inkscape logo design tutorial",
+      "concept": false
+    },
+    {
+      "skill_id": "image_editing",
+      "name": "Photo editing & compositing",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        60
+      ],
+      "prerequisites": [
+        {
+          "skill": "design_tool_basics",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Retouch a photo and composite a simple poster with layers and masks.",
+      "order": 5,
+      "askable": false,
+      "question_label": "Photo editing & compositing",
+      "search_query": "Photopea photo editing tutorial for beginners",
+      "concept": false
+    },
+    {
+      "skill_id": "branding_basics",
+      "name": "Logo & brand identity basics",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        60
+      ],
+      "prerequisites": [
+        {
+          "skill": "typography_color",
+          "min_level": 1
+        },
+        {
+          "skill": "design_fundamentals",
+          "min_level": 1
+        },
+        {
+          "skill": "design_tool_basics",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Create a mini brand kit: logo, palette, typography and two applications.",
+      "order": 6,
+      "askable": false,
+      "question_label": "Logo & brand identity basics",
+      "search_query": "brand identity design basics",
+      "concept": false
+    },
+    {
+      "skill_id": "print_export_basics",
+      "name": "Print & export basics",
+      "hours_by_level": [
+        0,
+        4,
+        10,
+        20
+      ],
+      "prerequisites": [
+        {
+          "skill": "design_tool_basics",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Prepare one design correctly for screen and for print (size, resolution, colour mode).",
+      "order": 7,
+      "askable": false,
+      "question_label": "Print & export basics",
+      "search_query": "print design basics CMYK resolution",
+      "concept": true
+    },
+    {
+      "skill_id": "portfolio_graphics",
+      "name": "Graphic design portfolio",
+      "hours_by_level": [
+        0,
+        40,
+        80,
+        140
+      ],
+      "prerequisites": [
+        {
+          "skill": "branding_basics",
+          "min_level": 1
+        },
+        {
+          "skill": "design_tool_basics",
+          "min_level": 2
+        }
+      ],
+      "completion_criteria": "Publish a portfolio with three complete projects and short process notes.",
+      "order": 8,
+      "askable": false,
+      "question_label": "Graphic design portfolio",
+      "search_query": "graphic design portfolio for beginners",
+      "concept": false
+    }
+  ],
+  "roles": [
+    {
+      "role_id": "graphic_designer",
+      "name": "Junior Graphic Designer",
+      "aliases": [
+        "graphic design",
+        "graphic designer",
+        "graphics designer",
+        "graphics",
+        "logo design",
+        "logo designer",
+        "brand design",
+        "brand designer",
+        "visual designer",
+        "visual design",
+        "designer",
+        "design"
+      ],
+      "summary": "Creates visuals such as logos, posters, social media graphics and brand materials.",
+      "traits": {
+        "visual": 0.95,
+        "empathy": 0.3,
+        "interactive": 0.2,
+        "logic": 0.1
+      },
+      "advisory": "",
+      "family": "graphic",
+      "family_label": "Graphic designer",
+      "requirements": [
+        {
+          "skill_id": "design_fundamentals",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_FUND"
+          ]
+        },
+        {
+          "skill_id": "typography_color",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_TYPE"
+          ]
+        },
+        {
+          "skill_id": "design_tool_basics",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_TOOLS"
+          ]
+        },
+        {
+          "skill_id": "vector_illustration",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_BRAND"
+          ]
+        },
+        {
+          "skill_id": "image_editing",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_TOOLS"
+          ]
+        },
+        {
+          "skill_id": "branding_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_BRAND"
+          ]
+        },
+        {
+          "skill_id": "portfolio_graphics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_PORT"
+          ]
+        },
+        {
+          "skill_id": "print_export_basics",
+          "target_level": 1,
+          "importance": "recommended",
+          "fact_ids": [
+            "F_PRINT"
+          ]
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "res_canva_fund",
+      "skill_id": "design_fundamentals",
+      "title": "Canva Design School: design basics",
+      "provider": "Canva",
+      "format": "interactive",
+      "unit_minutes": 15,
+      "total_minutes": 300,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "phone_ok",
+      "source_id": "src_canva",
+      "quality": 0.7,
+      "confidence": 0.55,
+      "verified": false,
+      "url": "https://www.canva.com/designschool/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_design_fundamentals_short",
+      "skill_id": "design_fundamentals",
+      "title": "Design principles (layout, hierarchy, contrast): short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_design_fundamentals_long",
+      "skill_id": "design_fundamentals",
+      "title": "Design principles (layout, hierarchy, contrast): long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_typography_color_short",
+      "skill_id": "typography_color",
+      "title": "Typography & colour: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_typography_color_long",
+      "skill_id": "typography_color",
+      "title": "Typography & colour: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_canva_school",
+      "skill_id": "design_tool_basics",
+      "title": "Canva Design School: tutorials",
+      "provider": "Canva",
+      "format": "interactive",
+      "unit_minutes": 15,
+      "total_minutes": 420,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "phone_ok",
+      "source_id": "src_canva",
+      "quality": 0.7,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://www.canva.com/designschool/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_design_tool_basics_short",
+      "skill_id": "design_tool_basics",
+      "title": "Free design tools (Canva / Figma / Photopea): short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_design_tool_basics_long",
+      "skill_id": "design_tool_basics",
+      "title": "Free design tools (Canva / Figma / Photopea): long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_inkscape",
+      "skill_id": "vector_illustration",
+      "title": "Inkscape: official tutorials",
+      "provider": "Inkscape",
+      "format": "interactive",
+      "unit_minutes": 30,
+      "total_minutes": 480,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "offline_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_inkscape",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://inkscape.org/learn/tutorials/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_vector_illustration_short",
+      "skill_id": "vector_illustration",
+      "title": "Vector graphics & logo drawing: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_vector_illustration_long",
+      "skill_id": "vector_illustration",
+      "title": "Vector graphics & logo drawing: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_photopea",
+      "skill_id": "image_editing",
+      "title": "Photopea: learn",
+      "provider": "Photopea",
+      "format": "interactive",
+      "unit_minutes": 20,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_photopea",
+      "quality": 0.7,
+      "confidence": 0.55,
+      "verified": false,
+      "url": "https://www.photopea.com/learn/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_image_editing_short",
+      "skill_id": "image_editing",
+      "title": "Photo editing & compositing: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_image_editing_long",
+      "skill_id": "image_editing",
+      "title": "Photo editing & compositing: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_branding_basics_short",
+      "skill_id": "branding_basics",
+      "title": "Logo & brand identity basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_branding_basics_long",
+      "skill_id": "branding_basics",
+      "title": "Logo & brand identity basics: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_print_export_basics_short",
+      "skill_id": "print_export_basics",
+      "title": "Print & export basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_print_export_basics_long",
+      "skill_id": "print_export_basics",
+      "title": "Print & export basics: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_portfolio_graphics_short",
+      "skill_id": "portfolio_graphics",
+      "title": "Graphic design portfolio: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_portfolio_graphics_long",
+      "skill_id": "portfolio_graphics",
+      "title": "Graphic design portfolio: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    }
+  ]
+}

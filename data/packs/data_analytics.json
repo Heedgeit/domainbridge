@@ -1,0 +1,1227 @@
+{
+  "domain_id": "data_ai_skills",
+  "name": "Data & AI skills (entry-level analytics focus)",
+  "review_status": "UNREVIEWED: every value in this file is provisional until the domain reviewer signs it off.",
+  "sources": [
+    {
+      "source_id": "src_expert",
+      "organisation": "Domain reviewer (practitioner / educator)",
+      "title": "Expert curation of entry-level data analyst requirements",
+      "source_type": "expert_curation",
+      "reliability": 0.65,
+      "dependency_group": "expert",
+      "url": null,
+      "date": "2026-12-10",
+      "last_checked": null,
+      "status": "valid",
+      "note": "PROVISIONAL: replace with reviewed claims; add independent sources below."
+    },
+    {
+      "source_id": "src_jobs_sample",
+      "organisation": "Job-posting sample (to be collected)",
+      "title": "20-30 entry-level analyst postings (to be collected)",
+      "source_type": "job_market_sample",
+      "reliability": 0.75,
+      "dependency_group": "jobs",
+      "url": null,
+      "date": null,
+      "last_checked": null,
+      "status": "pending",
+      "note": "Not yet collected, so it is excluded from corroboration counts until you set status to 'valid'."
+    },
+    {
+      "source_id": "src_kaggle",
+      "organisation": "Kaggle",
+      "title": "Kaggle Learn",
+      "source_type": "learning_platform",
+      "reliability": 0.8,
+      "dependency_group": "kaggle",
+      "url": "https://www.kaggle.com/learn",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify course names, durations and links."
+    },
+    {
+      "source_id": "src_msft",
+      "organisation": "Microsoft",
+      "title": "Microsoft Learn / Power BI documentation",
+      "source_type": "official_docs",
+      "reliability": 0.85,
+      "dependency_group": "microsoft",
+      "url": "https://learn.microsoft.com/power-bi/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify path names and links."
+    },
+    {
+      "source_id": "src_sqlbolt",
+      "organisation": "SQLBolt",
+      "title": "SQLBolt interactive lessons",
+      "source_type": "learning_platform",
+      "reliability": 0.7,
+      "dependency_group": "sqlbolt",
+      "url": "https://sqlbolt.com",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify lesson coverage."
+    },
+    {
+      "source_id": "src_khan",
+      "organisation": "Khan Academy",
+      "title": "Statistics and probability",
+      "source_type": "learning_platform",
+      "reliability": 0.85,
+      "dependency_group": "khan",
+      "url": "https://www.khanacademy.org/math/statistics-probability",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify link."
+    },
+    {
+      "source_id": "src_fcc",
+      "organisation": "freeCodeCamp",
+      "title": "freeCodeCamp courses",
+      "source_type": "learning_platform",
+      "reliability": 0.75,
+      "dependency_group": "fcc",
+      "url": "https://www.freecodecamp.org",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify course names and links."
+    },
+    {
+      "source_id": "src_google",
+      "organisation": "Google",
+      "title": "Looker Studio help",
+      "source_type": "official_docs",
+      "reliability": 0.8,
+      "dependency_group": "google",
+      "url": "https://support.google.com/looker-studio",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify link."
+    },
+    {
+      "source_id": "src_youtube_live",
+      "organisation": "YouTube (live search)",
+      "title": "Live YouTube search results",
+      "source_type": "live_search",
+      "reliability": 0.55,
+      "dependency_group": "youtube",
+      "url": "https://www.youtube.com",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Candidates only, not reviewed. Quality is estimated from popularity and relevance."
+    }
+  ],
+  "facts": [
+    {
+      "fact_id": "F_SQL",
+      "domain_id": "data_ai_skills",
+      "statement": "Entry-level data analyst roles typically expect working SQL: SELECT, filtering, grouping, JOINs and aggregation.",
+      "type": "requirement",
+      "scope": "entry-level data analyst",
+      "source_ids": [
+        "src_expert",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_SHEETS",
+      "domain_id": "data_ai_skills",
+      "statement": "Spreadsheet proficiency (formulas, pivot tables, tidy tables) is typically expected for entry-level analyst work.",
+      "type": "requirement",
+      "scope": "entry-level data analyst",
+      "source_ids": [
+        "src_expert",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_VIZ",
+      "domain_id": "data_ai_skills",
+      "statement": "Building dashboards in a BI tool (Power BI, Looker Studio or similar) is a common entry-level requirement.",
+      "type": "requirement",
+      "scope": "entry-level data analyst",
+      "source_ids": [
+        "src_expert",
+        "src_msft",
+        "src_google"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_STATS",
+      "domain_id": "data_ai_skills",
+      "statement": "Descriptive statistics and basic inference are needed to interpret data correctly.",
+      "type": "requirement",
+      "scope": "entry-level data analyst",
+      "source_ids": [
+        "src_expert",
+        "src_khan"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_CLEAN",
+      "domain_id": "data_ai_skills",
+      "statement": "A large share of real analyst time goes into cleaning and preparing data, so cleaning skill is core, not optional.",
+      "type": "requirement",
+      "scope": "entry-level data analyst",
+      "source_ids": [
+        "src_expert"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_STORY",
+      "domain_id": "data_ai_skills",
+      "statement": "Communicating findings clearly to non-technical stakeholders is part of the junior analyst role.",
+      "type": "requirement",
+      "scope": "entry-level data analyst",
+      "source_ids": [
+        "src_expert",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_PORT",
+      "domain_id": "data_ai_skills",
+      "statement": "A published end-to-end project is a common way for beginners to demonstrate applied ability to employers.",
+      "type": "requirement",
+      "scope": "entry-level data analyst",
+      "source_ids": [
+        "src_expert"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_PY",
+      "domain_id": "data_ai_skills",
+      "statement": "Python (and pandas) is increasingly useful but is not always required at entry level, so it is recommended rather than core.",
+      "type": "requirement",
+      "scope": "entry-level data analyst",
+      "source_ids": [
+        "src_expert",
+        "src_fcc"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_PREREQ_SQL",
+      "domain_id": "data_ai_skills",
+      "statement": "JOINs and aggregation build on basic SELECT, WHERE and GROUP BY, so learn basic SQL first.",
+      "type": "prerequisite",
+      "scope": "entry-level data analyst",
+      "source_ids": [
+        "src_expert",
+        "src_sqlbolt"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_PREREQ_PANDAS",
+      "domain_id": "data_ai_skills",
+      "statement": "pandas assumes basic Python and some data-cleaning ideas.",
+      "type": "prerequisite",
+      "scope": "entry-level data analyst",
+      "source_ids": [
+        "src_expert",
+        "src_kaggle"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    }
+  ],
+  "skills": [
+    {
+      "skill_id": "spreadsheets_basic",
+      "name": "Spreadsheets (Excel / Google Sheets)",
+      "hours_by_level": [
+        0,
+        8,
+        20,
+        40
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Build a clean, formula-driven table with a pivot-table summary.",
+      "order": 1,
+      "askable": true,
+      "question_label": "spreadsheets (Excel / Google Sheets)",
+      "search_query": "Excel spreadsheet basics",
+      "concept": false
+    },
+    {
+      "skill_id": "data_cleaning",
+      "name": "Data cleaning & preparation",
+      "hours_by_level": [
+        0,
+        6,
+        15,
+        30
+      ],
+      "prerequisites": [
+        {
+          "skill": "spreadsheets_basic",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Clean a messy dataset (missing values, duplicates, inconsistent formats) and document each step.",
+      "order": 2,
+      "askable": false,
+      "question_label": "",
+      "search_query": "data cleaning in Excel",
+      "concept": false
+    },
+    {
+      "skill_id": "stats_basics",
+      "name": "Statistics basics",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Compute and explain mean/median, spread and correlation on a real dataset.",
+      "order": 3,
+      "askable": true,
+      "question_label": "statistics",
+      "search_query": "statistics for data analysis",
+      "concept": true
+    },
+    {
+      "skill_id": "sql_basics",
+      "name": "SQL basics",
+      "hours_by_level": [
+        0,
+        8,
+        20,
+        40
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Write SELECT queries with filtering, sorting and grouping on a practice database.",
+      "order": 4,
+      "askable": true,
+      "question_label": "SQL",
+      "search_query": "SQL",
+      "concept": false
+    },
+    {
+      "skill_id": "sql_joins_agg",
+      "name": "SQL joins & aggregation",
+      "hours_by_level": [
+        0,
+        6,
+        15,
+        30
+      ],
+      "prerequisites": [
+        {
+          "skill": "sql_basics",
+          "min_level": 2
+        }
+      ],
+      "completion_criteria": "Answer a business question using JOINs across three tables.",
+      "order": 5,
+      "askable": false,
+      "question_label": "",
+      "search_query": "SQL joins and aggregation",
+      "concept": false
+    },
+    {
+      "skill_id": "data_viz_bi",
+      "name": "Dashboards & visualisation (Power BI / Looker Studio)",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        55
+      ],
+      "prerequisites": [
+        {
+          "skill": "spreadsheets_basic",
+          "min_level": 1
+        },
+        {
+          "skill": "data_cleaning",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Publish a one-page dashboard with three or more charts and filters.",
+      "order": 6,
+      "askable": true,
+      "question_label": "dashboards / BI tools (Power BI, Tableau, Looker Studio)",
+      "search_query": "Power BI dashboard",
+      "concept": false
+    },
+    {
+      "skill_id": "data_storytelling",
+      "name": "Data storytelling",
+      "hours_by_level": [
+        0,
+        10,
+        20,
+        35
+      ],
+      "prerequisites": [
+        {
+          "skill": "data_viz_bi",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Present findings in a five-slide summary with a clear recommendation.",
+      "order": 7,
+      "askable": false,
+      "question_label": "",
+      "search_query": "data storytelling",
+      "concept": true
+    },
+    {
+      "skill_id": "portfolio_project",
+      "name": "Portfolio project",
+      "hours_by_level": [
+        0,
+        35,
+        70,
+        120
+      ],
+      "prerequisites": [
+        {
+          "skill": "sql_joins_agg",
+          "min_level": 1
+        },
+        {
+          "skill": "data_viz_bi",
+          "min_level": 1
+        },
+        {
+          "skill": "data_cleaning",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Publish one end-to-end analysis: question, data, cleaning, analysis, dashboard, write-up.",
+      "order": 8,
+      "askable": false,
+      "question_label": "",
+      "search_query": "data analyst portfolio project",
+      "concept": false
+    },
+    {
+      "skill_id": "python_basics",
+      "name": "Python basics",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        60
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Write functions and loops and read a CSV file.",
+      "order": 9,
+      "askable": true,
+      "question_label": "Python",
+      "search_query": "Python",
+      "concept": false
+    },
+    {
+      "skill_id": "pandas_analysis",
+      "name": "Data analysis with pandas",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        60
+      ],
+      "prerequisites": [
+        {
+          "skill": "python_basics",
+          "min_level": 1
+        },
+        {
+          "skill": "data_cleaning",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Load, clean, group and summarise a dataset with pandas.",
+      "order": 10,
+      "askable": false,
+      "question_label": "",
+      "search_query": "pandas Python data analysis",
+      "concept": false
+    }
+  ],
+  "roles": [
+    {
+      "role_id": "junior_data_analyst",
+      "name": "Junior Data Analyst",
+      "aliases": [
+        "data analyst",
+        "data analytics",
+        "business analyst",
+        "bi analyst",
+        "junior data analyst",
+        "analytics"
+      ],
+      "requirements": [
+        {
+          "skill_id": "spreadsheets_basic",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_SHEETS"
+          ]
+        },
+        {
+          "skill_id": "data_cleaning",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_CLEAN"
+          ]
+        },
+        {
+          "skill_id": "stats_basics",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_STATS"
+          ]
+        },
+        {
+          "skill_id": "sql_basics",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_SQL",
+            "F_PREREQ_SQL"
+          ]
+        },
+        {
+          "skill_id": "sql_joins_agg",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_SQL",
+            "F_PREREQ_SQL"
+          ]
+        },
+        {
+          "skill_id": "data_viz_bi",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_VIZ"
+          ]
+        },
+        {
+          "skill_id": "data_storytelling",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_STORY"
+          ]
+        },
+        {
+          "skill_id": "portfolio_project",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_PORT"
+          ]
+        },
+        {
+          "skill_id": "python_basics",
+          "target_level": 1,
+          "importance": "recommended",
+          "fact_ids": [
+            "F_PY"
+          ]
+        },
+        {
+          "skill_id": "pandas_analysis",
+          "target_level": 1,
+          "importance": "recommended",
+          "fact_ids": [
+            "F_PY",
+            "F_PREREQ_PANDAS"
+          ]
+        }
+      ],
+      "summary": "Turns raw data into clear answers using spreadsheets, SQL and dashboards.",
+      "traits": {
+        "data": 0.9,
+        "logic": 0.5,
+        "empathy": 0.4,
+        "visual": 0.3,
+        "interactive": 0.1,
+        "security": 0.1
+      },
+      "advisory": "",
+      "family": "data",
+      "family_label": "Data analyst"
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "res_sheets_shortvids",
+      "skill_id": "spreadsheets_basic",
+      "title": "Spreadsheet basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.6,
+      "confidence": 0.5,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose and add a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_excel_longcourse",
+      "skill_id": "spreadsheets_basic",
+      "title": "Beginner Excel: long-form video course",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.6,
+      "confidence": 0.5,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_sheets_interactive",
+      "skill_id": "spreadsheets_basic",
+      "title": "Hands-on spreadsheet practice workbooks",
+      "provider": "Practice workbooks",
+      "format": "interactive",
+      "unit_minutes": 25,
+      "total_minutes": 300,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "offline_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.65,
+      "confidence": 0.5,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: add your own workbooks.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_excel_workshop",
+      "skill_id": "spreadsheets_basic",
+      "title": "Instructor-led spreadsheet workshop (3-hour sessions)",
+      "provider": "Paid workshop",
+      "format": "live_workshop",
+      "unit_minutes": 180,
+      "total_minutes": 360,
+      "chunkable": false,
+      "cost_usd": 15,
+      "connectivity": "streaming",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "verified": false,
+      "url": null,
+      "note": "Example paid, long-session option.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_clean_shortvids",
+      "skill_id": "data_cleaning",
+      "title": "Data cleaning in spreadsheets: short videos (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 7,
+      "total_minutes": 180,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.6,
+      "confidence": 0.5,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_clean_project",
+      "skill_id": "data_cleaning",
+      "title": "Dirty-data practice assignment (messy sample dataset)",
+      "provider": "Practice assignment",
+      "format": "project",
+      "unit_minutes": 45,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "offline_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.75,
+      "confidence": 0.55,
+      "verified": false,
+      "url": null,
+      "note": "Use your own dirty-data assignment.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_clean_reading",
+      "skill_id": "data_cleaning",
+      "title": "Data cleaning checklist and worked examples (reading)",
+      "provider": "Articles",
+      "format": "reading",
+      "unit_minutes": 20,
+      "total_minutes": 120,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.5,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_khan_stats",
+      "skill_id": "stats_basics",
+      "title": "Khan Academy: Statistics and probability",
+      "provider": "Khan Academy",
+      "format": "interactive",
+      "unit_minutes": 12,
+      "total_minutes": 900,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "streaming",
+      "device_needs": "phone_ok",
+      "source_id": "src_khan",
+      "quality": 0.85,
+      "confidence": 0.7,
+      "verified": false,
+      "url": "https://www.khanacademy.org/math/statistics-probability",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_stats_shortvids",
+      "skill_id": "stats_basics",
+      "title": "Statistics essentials: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 9,
+      "total_minutes": 300,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.6,
+      "confidence": 0.5,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_stats_book",
+      "skill_id": "stats_basics",
+      "title": "Introductory statistics open textbook (reading)",
+      "provider": "Open textbook",
+      "format": "reading",
+      "unit_minutes": 30,
+      "total_minutes": 600,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "offline_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.7,
+      "confidence": 0.5,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific open textbook.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_sqlbolt",
+      "skill_id": "sql_basics",
+      "title": "SQLBolt: interactive SQL lessons",
+      "provider": "SQLBolt",
+      "format": "interactive",
+      "unit_minutes": 15,
+      "total_minutes": 180,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_sqlbolt",
+      "quality": 0.8,
+      "confidence": 0.7,
+      "verified": false,
+      "url": "https://sqlbolt.com",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_kaggle_sql",
+      "skill_id": "sql_basics",
+      "title": "Kaggle Learn: Intro to SQL",
+      "provider": "Kaggle",
+      "format": "interactive",
+      "unit_minutes": 30,
+      "total_minutes": 180,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_kaggle",
+      "quality": 0.8,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://www.kaggle.com/learn",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_sql_shortvids",
+      "skill_id": "sql_basics",
+      "title": "SQL basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 300,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.6,
+      "confidence": 0.5,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_sqlbolt_joins",
+      "skill_id": "sql_joins_agg",
+      "title": "SQLBolt: joins, aggregates and subqueries lessons",
+      "provider": "SQLBolt",
+      "format": "interactive",
+      "unit_minutes": 15,
+      "total_minutes": 150,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_sqlbolt",
+      "quality": 0.8,
+      "confidence": 0.7,
+      "verified": false,
+      "url": "https://sqlbolt.com",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_kaggle_sql_joins",
+      "skill_id": "sql_joins_agg",
+      "title": "Kaggle Learn: SQL joins and aggregation lessons",
+      "provider": "Kaggle",
+      "format": "interactive",
+      "unit_minutes": 30,
+      "total_minutes": 150,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_kaggle",
+      "quality": 0.75,
+      "confidence": 0.55,
+      "verified": false,
+      "url": "https://www.kaggle.com/learn",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_joins_shortvids",
+      "skill_id": "sql_joins_agg",
+      "title": "SQL joins and aggregation: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 200,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.6,
+      "confidence": 0.5,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_pbi_learn",
+      "skill_id": "data_viz_bi",
+      "title": "Microsoft Learn: Power BI getting-started path",
+      "provider": "Microsoft Learn",
+      "format": "interactive",
+      "unit_minutes": 25,
+      "total_minutes": 480,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "standard_laptop",
+      "source_id": "src_msft",
+      "quality": 0.85,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://learn.microsoft.com/power-bi/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_looker",
+      "skill_id": "data_viz_bi",
+      "title": "Looker Studio: build a dashboard in the browser",
+      "provider": "Google",
+      "format": "interactive",
+      "unit_minutes": 25,
+      "total_minutes": 300,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_google",
+      "quality": 0.75,
+      "confidence": 0.55,
+      "verified": false,
+      "url": "https://support.google.com/looker-studio",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_pbi_shortvids",
+      "skill_id": "data_viz_bi",
+      "title": "Power BI basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 9,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "standard_laptop",
+      "source_id": "src_expert",
+      "quality": 0.6,
+      "confidence": 0.5,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_story_shortvids",
+      "skill_id": "data_storytelling",
+      "title": "Data storytelling: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 150,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.5,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_story_reading",
+      "skill_id": "data_storytelling",
+      "title": "Presenting data to non-technical audiences (reading)",
+      "provider": "Articles",
+      "format": "reading",
+      "unit_minutes": 20,
+      "total_minutes": 180,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "offline_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.5,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_story_project",
+      "skill_id": "data_storytelling",
+      "title": "Practice brief: present findings in five slides",
+      "provider": "Practice brief",
+      "format": "project",
+      "unit_minutes": 60,
+      "total_minutes": 180,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "offline_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.7,
+      "confidence": 0.5,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_portfolio_guided",
+      "skill_id": "portfolio_project",
+      "title": "Guided end-to-end analysis project (public dataset)",
+      "provider": "Guided project",
+      "format": "project",
+      "unit_minutes": 60,
+      "total_minutes": 600,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "offline_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.7,
+      "confidence": 0.5,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_portfolio_micro",
+      "skill_id": "portfolio_project",
+      "title": "Portfolio project as daily micro-tasks (checklist)",
+      "provider": "Task checklist",
+      "format": "project",
+      "unit_minutes": 20,
+      "total_minutes": 600,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "offline_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.65,
+      "confidence": 0.5,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_portfolio_mentored",
+      "skill_id": "portfolio_project",
+      "title": "Mentored capstone with live feedback sessions",
+      "provider": "Paid mentoring",
+      "format": "live_workshop",
+      "unit_minutes": 90,
+      "total_minutes": 600,
+      "chunkable": false,
+      "cost_usd": 20,
+      "connectivity": "streaming",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.85,
+      "confidence": 0.6,
+      "verified": false,
+      "url": null,
+      "note": "Example paid, long-session option.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_kaggle_python",
+      "skill_id": "python_basics",
+      "title": "Kaggle Learn: Python",
+      "provider": "Kaggle",
+      "format": "interactive",
+      "unit_minutes": 20,
+      "total_minutes": 300,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_kaggle",
+      "quality": 0.8,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://www.kaggle.com/learn",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_fcc_python",
+      "skill_id": "python_basics",
+      "title": "freeCodeCamp: Python (long-form video)",
+      "provider": "freeCodeCamp",
+      "format": "long_video_course",
+      "unit_minutes": 240,
+      "total_minutes": 600,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_fcc",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://www.freecodecamp.org",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_python_shortvids",
+      "skill_id": "python_basics",
+      "title": "Python basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.6,
+      "confidence": 0.5,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_kaggle_pandas",
+      "skill_id": "pandas_analysis",
+      "title": "Kaggle Learn: Pandas",
+      "provider": "Kaggle",
+      "format": "interactive",
+      "unit_minutes": 20,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_kaggle",
+      "quality": 0.8,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://www.kaggle.com/learn",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_fcc_dataanalysis",
+      "skill_id": "pandas_analysis",
+      "title": "freeCodeCamp: Data analysis with Python (long-form video)",
+      "provider": "freeCodeCamp",
+      "format": "long_video_course",
+      "unit_minutes": 240,
+      "total_minutes": 600,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_fcc",
+      "quality": 0.75,
+      "confidence": 0.55,
+      "verified": false,
+      "url": "https://www.freecodecamp.org",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    }
+  ],
+  "label": "Data analytics"
+}

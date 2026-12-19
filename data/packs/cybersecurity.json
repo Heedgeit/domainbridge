@@ -1,0 +1,1300 @@
+{
+  "domain_id": "cybersecurity",
+  "name": "Cybersecurity",
+  "label": "Cybersecurity",
+  "review_status": "UNREVIEWED: every value in this file is provisional until a practitioner in this field signs it off.",
+  "sources": [
+    {
+      "source_id": "src_expert",
+      "organisation": "Domain reviewer (to be assigned)",
+      "title": "Expert curation of entry-level requirements",
+      "source_type": "expert_curation",
+      "reliability": 0.65,
+      "dependency_group": "expert",
+      "url": null,
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "PROVISIONAL: replace with reviewed claims; add independent sources."
+    },
+    {
+      "source_id": "src_jobs_sample",
+      "organisation": "Job-posting sample (to be collected)",
+      "title": "20-30 entry-level postings for this role (to be collected)",
+      "source_type": "job_market_sample",
+      "reliability": 0.75,
+      "dependency_group": "jobs",
+      "url": null,
+      "date": null,
+      "last_checked": null,
+      "status": "pending",
+      "note": "Not yet collected, so excluded from corroboration counts until set to 'valid'."
+    },
+    {
+      "source_id": "src_youtube_live",
+      "organisation": "YouTube (live search)",
+      "title": "Live YouTube search results",
+      "source_type": "live_search",
+      "reliability": 0.55,
+      "dependency_group": "youtube",
+      "url": "https://www.youtube.com",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Candidates only, not reviewed. Quality is estimated from popularity and relevance."
+    },
+    {
+      "source_id": "src_owasp",
+      "organisation": "OWASP",
+      "title": "OWASP Top Ten",
+      "source_type": "standards_body",
+      "reliability": 0.9,
+      "dependency_group": "owasp",
+      "url": "https://owasp.org/www-project-top-ten/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_portswigger",
+      "organisation": "PortSwigger",
+      "title": "Web Security Academy",
+      "source_type": "learning_platform",
+      "reliability": 0.85,
+      "dependency_group": "portswigger",
+      "url": "https://portswigger.net/web-security",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_tryhackme",
+      "organisation": "TryHackMe",
+      "title": "TryHackMe learning paths",
+      "source_type": "learning_platform",
+      "reliability": 0.75,
+      "dependency_group": "tryhackme",
+      "url": "https://tryhackme.com",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_messer",
+      "organisation": "Professor Messer",
+      "title": "Free CompTIA training videos",
+      "source_type": "learning_platform",
+      "reliability": 0.75,
+      "dependency_group": "messer",
+      "url": "https://www.professormesser.com",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_otw",
+      "organisation": "OverTheWire",
+      "title": "OverTheWire wargames",
+      "source_type": "learning_platform",
+      "reliability": 0.75,
+      "dependency_group": "otw",
+      "url": "https://overthewire.org/wargames/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_nist",
+      "organisation": "NIST",
+      "title": "NIST cybersecurity publications",
+      "source_type": "standards_body",
+      "reliability": 0.9,
+      "dependency_group": "nist",
+      "url": "https://www.nist.gov/cyberframework",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_atbs",
+      "organisation": "Al Sweigart",
+      "title": "Automate the Boring Stuff with Python",
+      "source_type": "learning_platform",
+      "reliability": 0.8,
+      "dependency_group": "atbs",
+      "url": "https://automatetheboringstuff.com",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    }
+  ],
+  "facts": [
+    {
+      "fact_id": "F_NET",
+      "domain_id": "cybersecurity",
+      "statement": "Networking fundamentals are the base for almost every entry-level security role.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_messer",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_LINUX",
+      "domain_id": "cybersecurity",
+      "statement": "Comfort with Linux and the command line is expected for both defensive and offensive security work.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_otw"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_FUND",
+      "domain_id": "cybersecurity",
+      "statement": "Core security concepts (CIA triad, threats, controls, frameworks) are tested in most entry-level interviews and certifications.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_nist",
+        "src_messer"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_WEB",
+      "domain_id": "cybersecurity",
+      "statement": "Knowledge of the OWASP Top 10 is a baseline for web-focused security testing.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_owasp",
+        "src_portswigger"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_SOC",
+      "domain_id": "cybersecurity",
+      "statement": "SOC analyst roles centre on monitoring, triaging alerts and reading logs, typically in a SIEM.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_IR",
+      "domain_id": "cybersecurity",
+      "statement": "Junior defenders are expected to understand the phases of incident response.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_nist"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_PEN",
+      "domain_id": "cybersecurity",
+      "statement": "Entry-level penetration testing requires comfort with scanning tools and web testing in legal lab environments.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_portswigger",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_SCRIPT",
+      "domain_id": "cybersecurity",
+      "statement": "Python scripting is useful in both defensive and offensive roles and is recommended, not strictly core.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_LABS",
+      "domain_id": "cybersecurity",
+      "statement": "Published lab write-ups are a common way for beginners to show practical ability.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_ETHICS",
+      "domain_id": "cybersecurity",
+      "statement": "Security techniques must only be practised on systems you own or have written permission to test.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_owasp"
+      ],
+      "confidence": 0.9,
+      "version": 1,
+      "reviewed": false
+    }
+  ],
+  "skills": [
+    {
+      "skill_id": "networking_basics",
+      "name": "Networking fundamentals (TCP/IP, DNS, HTTP)",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        60
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Explain what happens when you open a website, and read a packet capture at a basic level.",
+      "order": 1,
+      "askable": true,
+      "question_label": "networking",
+      "search_query": "networking basics for cybersecurity beginners",
+      "concept": true
+    },
+    {
+      "skill_id": "linux_cli",
+      "name": "Linux & the command line",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Navigate, search, manage permissions and use pipes on a Linux machine.",
+      "order": 2,
+      "askable": true,
+      "question_label": "the Linux command line",
+      "search_query": "Linux command line for beginners",
+      "concept": false
+    },
+    {
+      "skill_id": "security_fundamentals",
+      "name": "Security fundamentals (CIA triad, threats, controls)",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Classify ten example incidents by threat type and the control that would have helped.",
+      "order": 3,
+      "askable": true,
+      "question_label": "security fundamentals",
+      "search_query": "cybersecurity fundamentals for beginners",
+      "concept": true
+    },
+    {
+      "skill_id": "web_security_basics",
+      "name": "Web security basics (OWASP Top 10)",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        60
+      ],
+      "prerequisites": [
+        {
+          "skill": "networking_basics",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Find and explain an injection and an access-control flaw in a practice lab.",
+      "order": 4,
+      "askable": false,
+      "question_label": "Web security basics (OWASP Top 10)",
+      "search_query": "OWASP Top 10 explained for beginners",
+      "concept": false
+    },
+    {
+      "skill_id": "log_analysis_siem",
+      "name": "Log analysis & SIEM basics",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        60
+      ],
+      "prerequisites": [
+        {
+          "skill": "networking_basics",
+          "min_level": 1
+        },
+        {
+          "skill": "linux_cli",
+          "min_level": 1
+        },
+        {
+          "skill": "security_fundamentals",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Investigate a suspicious login pattern in sample logs and write up what happened.",
+      "order": 5,
+      "askable": false,
+      "question_label": "Log analysis & SIEM basics",
+      "search_query": "SOC analyst log analysis SIEM beginners",
+      "concept": false
+    },
+    {
+      "skill_id": "incident_response_basics",
+      "name": "Incident response basics",
+      "hours_by_level": [
+        0,
+        8,
+        20,
+        40
+      ],
+      "prerequisites": [
+        {
+          "skill": "security_fundamentals",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Walk through the phases of incident response on a practice scenario and write a short report.",
+      "order": 6,
+      "askable": false,
+      "question_label": "Incident response basics",
+      "search_query": "incident response basics for beginners",
+      "concept": true
+    },
+    {
+      "skill_id": "vuln_assessment_tools",
+      "name": "Vulnerability scanning & testing tools (nmap, Burp)",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        60
+      ],
+      "prerequisites": [
+        {
+          "skill": "networking_basics",
+          "min_level": 2
+        },
+        {
+          "skill": "linux_cli",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Scan a lab machine with nmap and test a lab web app with Burp Suite Community.",
+      "order": 7,
+      "askable": false,
+      "question_label": "Vulnerability scanning & testing tools (nmap, Burp)",
+      "search_query": "nmap and Burp Suite tutorial for beginners",
+      "concept": false
+    },
+    {
+      "skill_id": "python_scripting_sec",
+      "name": "Python scripting for security",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        60
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Write a script that parses a log file and flags suspicious entries.",
+      "order": 8,
+      "askable": false,
+      "question_label": "Python scripting for security",
+      "search_query": "Python for cybersecurity beginners",
+      "concept": false
+    },
+    {
+      "skill_id": "labs_writeups",
+      "name": "Hands-on labs & write-ups",
+      "hours_by_level": [
+        0,
+        30,
+        60,
+        100
+      ],
+      "prerequisites": [
+        {
+          "skill": "linux_cli",
+          "min_level": 1
+        },
+        {
+          "skill": "networking_basics",
+          "min_level": 1
+        },
+        {
+          "skill": "security_fundamentals",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Publish five lab write-ups that show your method and what you learned.",
+      "order": 9,
+      "askable": false,
+      "question_label": "Hands-on labs & write-ups",
+      "search_query": "TryHackMe beginner walkthrough",
+      "concept": false
+    }
+  ],
+  "roles": [
+    {
+      "role_id": "soc_analyst",
+      "name": "Junior Security Analyst (SOC / defence)",
+      "aliases": [
+        "soc analyst",
+        "security analyst",
+        "blue team",
+        "cyber defense",
+        "cyber defence",
+        "defensive security",
+        "cybersecurity analyst",
+        "cyber security analyst",
+        "threat analyst",
+        "cybersecurity",
+        "cyber security",
+        "security",
+        "infosec",
+        "information security",
+        "cyber"
+      ],
+      "summary": "Watches systems for attacks, investigates alerts and helps respond to incidents.",
+      "traits": {
+        "security": 0.8,
+        "data": 0.6,
+        "logic": 0.5,
+        "empathy": 0.2,
+        "interactive": 0.1
+      },
+      "advisory": "Practise security techniques only in legal lab environments or on systems you own or have written permission to test.",
+      "family": "soc",
+      "family_label": "Security analyst (defence)",
+      "requirements": [
+        {
+          "skill_id": "networking_basics",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_NET"
+          ]
+        },
+        {
+          "skill_id": "linux_cli",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_LINUX"
+          ]
+        },
+        {
+          "skill_id": "security_fundamentals",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_FUND",
+            "F_ETHICS"
+          ]
+        },
+        {
+          "skill_id": "log_analysis_siem",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_SOC"
+          ]
+        },
+        {
+          "skill_id": "incident_response_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_IR"
+          ]
+        },
+        {
+          "skill_id": "labs_writeups",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_LABS"
+          ]
+        },
+        {
+          "skill_id": "python_scripting_sec",
+          "target_level": 1,
+          "importance": "recommended",
+          "fact_ids": [
+            "F_SCRIPT"
+          ]
+        }
+      ]
+    },
+    {
+      "role_id": "pentester",
+      "name": "Junior Penetration Tester (ethical hacker)",
+      "aliases": [
+        "penetration tester",
+        "pentester",
+        "pen tester",
+        "pen testing",
+        "penetration testing",
+        "ethical hacker",
+        "ethical hacking",
+        "red team",
+        "bug bounty",
+        "hacker",
+        "cybersecurity",
+        "cyber security",
+        "security",
+        "infosec",
+        "information security",
+        "cyber"
+      ],
+      "summary": "Legally tests systems for weaknesses so they can be fixed before real attackers find them.",
+      "traits": {
+        "security": 0.95,
+        "logic": 0.7,
+        "data": 0.2,
+        "interactive": 0.2,
+        "empathy": 0.1
+      },
+      "advisory": "Practise security techniques only in legal lab environments or on systems you own or have written permission to test.",
+      "family": "pentest",
+      "family_label": "Penetration tester (offence)",
+      "requirements": [
+        {
+          "skill_id": "networking_basics",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_NET"
+          ]
+        },
+        {
+          "skill_id": "linux_cli",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_LINUX"
+          ]
+        },
+        {
+          "skill_id": "security_fundamentals",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_FUND",
+            "F_ETHICS"
+          ]
+        },
+        {
+          "skill_id": "web_security_basics",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_WEB"
+          ]
+        },
+        {
+          "skill_id": "vuln_assessment_tools",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_PEN"
+          ]
+        },
+        {
+          "skill_id": "labs_writeups",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_LABS"
+          ]
+        },
+        {
+          "skill_id": "python_scripting_sec",
+          "target_level": 1,
+          "importance": "recommended",
+          "fact_ids": [
+            "F_SCRIPT"
+          ]
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "res_messer_net",
+      "skill_id": "networking_basics",
+      "title": "Professor Messer: free CompTIA Network+ course videos",
+      "provider": "Professor Messer",
+      "format": "short_video",
+      "unit_minutes": 12,
+      "total_minutes": 1500,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_messer",
+      "quality": 0.8,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://www.professormesser.com",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_thm_presec",
+      "skill_id": "networking_basics",
+      "title": "TryHackMe: Pre Security path (free rooms)",
+      "provider": "TryHackMe",
+      "format": "interactive",
+      "unit_minutes": 25,
+      "total_minutes": 600,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_tryhackme",
+      "quality": 0.75,
+      "confidence": 0.55,
+      "verified": false,
+      "url": "https://tryhackme.com",
+      "note": "Some rooms may need a subscription; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_networking_basics_short",
+      "skill_id": "networking_basics",
+      "title": "Networking fundamentals (TCP/IP, DNS, HTTP): short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_networking_basics_long",
+      "skill_id": "networking_basics",
+      "title": "Networking fundamentals (TCP/IP, DNS, HTTP): long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_otw_bandit",
+      "skill_id": "linux_cli",
+      "title": "OverTheWire: Bandit wargame",
+      "provider": "OverTheWire",
+      "format": "interactive",
+      "unit_minutes": 20,
+      "total_minutes": 600,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_otw",
+      "quality": 0.75,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://overthewire.org/wargames/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_linux_cli_short",
+      "skill_id": "linux_cli",
+      "title": "Linux & the command line: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_linux_cli_long",
+      "skill_id": "linux_cli",
+      "title": "Linux & the command line: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_messer_sec",
+      "skill_id": "security_fundamentals",
+      "title": "Professor Messer: free CompTIA Security+ course videos",
+      "provider": "Professor Messer",
+      "format": "short_video",
+      "unit_minutes": 12,
+      "total_minutes": 1800,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_messer",
+      "quality": 0.8,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://www.professormesser.com",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_nist_csf",
+      "skill_id": "security_fundamentals",
+      "title": "NIST Cybersecurity Framework: overview materials",
+      "provider": "NIST",
+      "format": "reading",
+      "unit_minutes": 25,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "offline_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_nist",
+      "quality": 0.9,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://www.nist.gov/cyberframework",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_security_fundamentals_short",
+      "skill_id": "security_fundamentals",
+      "title": "Security fundamentals (CIA triad, threats, controls): short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_security_fundamentals_long",
+      "skill_id": "security_fundamentals",
+      "title": "Security fundamentals (CIA triad, threats, controls): long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_psw",
+      "skill_id": "web_security_basics",
+      "title": "PortSwigger Web Security Academy (free labs)",
+      "provider": "PortSwigger",
+      "format": "interactive",
+      "unit_minutes": 30,
+      "total_minutes": 900,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_portswigger",
+      "quality": 0.85,
+      "confidence": 0.7,
+      "verified": false,
+      "url": "https://portswigger.net/web-security",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_owasp_top10",
+      "skill_id": "web_security_basics",
+      "title": "OWASP Top Ten (reading)",
+      "provider": "OWASP",
+      "format": "reading",
+      "unit_minutes": 25,
+      "total_minutes": 300,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "phone_ok",
+      "source_id": "src_owasp",
+      "quality": 0.9,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://owasp.org/www-project-top-ten/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_web_security_basics_short",
+      "skill_id": "web_security_basics",
+      "title": "Web security basics (OWASP Top 10): short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_web_security_basics_long",
+      "skill_id": "web_security_basics",
+      "title": "Web security basics (OWASP Top 10): long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_thm_soc",
+      "skill_id": "log_analysis_siem",
+      "title": "TryHackMe: SOC Level 1 path",
+      "provider": "TryHackMe",
+      "format": "interactive",
+      "unit_minutes": 30,
+      "total_minutes": 900,
+      "chunkable": true,
+      "cost_usd": 10,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_tryhackme",
+      "quality": 0.8,
+      "confidence": 0.55,
+      "verified": false,
+      "url": "https://tryhackme.com",
+      "note": "May need a paid subscription; verify cost.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_log_analysis_siem_short",
+      "skill_id": "log_analysis_siem",
+      "title": "Log analysis & SIEM basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_log_analysis_siem_long",
+      "skill_id": "log_analysis_siem",
+      "title": "Log analysis & SIEM basics: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_nist_ir",
+      "skill_id": "incident_response_basics",
+      "title": "NIST: computer security incident handling guide",
+      "provider": "NIST",
+      "format": "reading",
+      "unit_minutes": 30,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "offline_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_nist",
+      "quality": 0.9,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://www.nist.gov/cyberframework",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_incident_response_basics_short",
+      "skill_id": "incident_response_basics",
+      "title": "Incident response basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_incident_response_basics_long",
+      "skill_id": "incident_response_basics",
+      "title": "Incident response basics: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_vuln_assessment_tools_short",
+      "skill_id": "vuln_assessment_tools",
+      "title": "Vulnerability scanning & testing tools (nmap, Burp): short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_vuln_assessment_tools_long",
+      "skill_id": "vuln_assessment_tools",
+      "title": "Vulnerability scanning & testing tools (nmap, Burp): long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_atbs_sec",
+      "skill_id": "python_scripting_sec",
+      "title": "Automate the Boring Stuff with Python (free online book)",
+      "provider": "Al Sweigart",
+      "format": "reading",
+      "unit_minutes": 25,
+      "total_minutes": 900,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "offline_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_atbs",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://automatetheboringstuff.com",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_python_scripting_sec_short",
+      "skill_id": "python_scripting_sec",
+      "title": "Python scripting for security: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_python_scripting_sec_long",
+      "skill_id": "python_scripting_sec",
+      "title": "Python scripting for security: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_thm_labs",
+      "skill_id": "labs_writeups",
+      "title": "TryHackMe: beginner rooms and write-ups",
+      "provider": "TryHackMe",
+      "format": "interactive",
+      "unit_minutes": 45,
+      "total_minutes": 900,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_tryhackme",
+      "quality": 0.75,
+      "confidence": 0.55,
+      "verified": false,
+      "url": "https://tryhackme.com",
+      "note": "Some rooms may need a subscription; verify.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_psw_labs",
+      "skill_id": "labs_writeups",
+      "title": "PortSwigger Web Security Academy labs",
+      "provider": "PortSwigger",
+      "format": "interactive",
+      "unit_minutes": 45,
+      "total_minutes": 900,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_portswigger",
+      "quality": 0.85,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://portswigger.net/web-security",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_labs_writeups_short",
+      "skill_id": "labs_writeups",
+      "title": "Hands-on labs & write-ups: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_labs_writeups_long",
+      "skill_id": "labs_writeups",
+      "title": "Hands-on labs & write-ups: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    }
+  ]
+}

@@ -1,0 +1,1370 @@
+{
+  "domain_id": "ai_engineering",
+  "name": "AI engineering (LLM applications)",
+  "label": "AI engineering",
+  "review_status": "UNREVIEWED: every value in this file is provisional until a practitioner in this field signs it off.",
+  "sources": [
+    {
+      "source_id": "src_expert",
+      "organisation": "Domain reviewer (to be assigned)",
+      "title": "Expert curation of entry-level requirements",
+      "source_type": "expert_curation",
+      "reliability": 0.65,
+      "dependency_group": "expert",
+      "url": null,
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "PROVISIONAL: replace with reviewed claims; add independent sources."
+    },
+    {
+      "source_id": "src_jobs_sample",
+      "organisation": "Job-posting sample (to be collected)",
+      "title": "20-30 entry-level postings for this role (to be collected)",
+      "source_type": "job_market_sample",
+      "reliability": 0.75,
+      "dependency_group": "jobs",
+      "url": null,
+      "date": null,
+      "last_checked": null,
+      "status": "pending",
+      "note": "Not yet collected, so excluded from corroboration counts until set to 'valid'."
+    },
+    {
+      "source_id": "src_youtube_live",
+      "organisation": "YouTube (live search)",
+      "title": "Live YouTube search results",
+      "source_type": "live_search",
+      "reliability": 0.55,
+      "dependency_group": "youtube",
+      "url": "https://www.youtube.com",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Candidates only, not reviewed. Quality is estimated from popularity and relevance."
+    },
+    {
+      "source_id": "src_gitbook",
+      "organisation": "Git",
+      "title": "Pro Git book",
+      "source_type": "official_docs",
+      "reliability": 0.9,
+      "dependency_group": "git",
+      "url": "https://git-scm.com/book",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_pydocs",
+      "organisation": "Python Software Foundation",
+      "title": "The Python Tutorial",
+      "source_type": "official_docs",
+      "reliability": 0.9,
+      "dependency_group": "python",
+      "url": "https://docs.python.org/3/tutorial/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_cs50",
+      "organisation": "Harvard University",
+      "title": "CS50 courses",
+      "source_type": "university_course",
+      "reliability": 0.9,
+      "dependency_group": "cs50",
+      "url": "https://cs50.harvard.edu",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_fastapi",
+      "organisation": "FastAPI",
+      "title": "FastAPI tutorial",
+      "source_type": "official_docs",
+      "reliability": 0.85,
+      "dependency_group": "fastapi",
+      "url": "https://fastapi.tiangolo.com/tutorial/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_docker",
+      "organisation": "Docker",
+      "title": "Docker: Get started",
+      "source_type": "official_docs",
+      "reliability": 0.85,
+      "dependency_group": "docker",
+      "url": "https://docs.docker.com/get-started/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_kaggle",
+      "organisation": "Kaggle",
+      "title": "Kaggle Learn",
+      "source_type": "learning_platform",
+      "reliability": 0.8,
+      "dependency_group": "kaggle",
+      "url": "https://www.kaggle.com/learn",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_hf",
+      "organisation": "Hugging Face",
+      "title": "Hugging Face learn",
+      "source_type": "learning_platform",
+      "reliability": 0.85,
+      "dependency_group": "hf",
+      "url": "https://huggingface.co/learn",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_langgraph",
+      "organisation": "LangChain",
+      "title": "LangGraph documentation",
+      "source_type": "official_docs",
+      "reliability": 0.85,
+      "dependency_group": "langgraph",
+      "url": "https://langchain-ai.github.io/langgraph/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_dlai",
+      "organisation": "DeepLearning.AI",
+      "title": "DeepLearning.AI short courses",
+      "source_type": "learning_platform",
+      "reliability": 0.8,
+      "dependency_group": "dlai",
+      "url": "https://www.deeplearning.ai/short-courses/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_prompting",
+      "organisation": "DAIR.AI",
+      "title": "Prompt Engineering Guide",
+      "source_type": "learning_platform",
+      "reliability": 0.7,
+      "dependency_group": "prompting",
+      "url": "https://www.promptingguide.ai",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_groq",
+      "organisation": "Groq",
+      "title": "Groq API documentation",
+      "source_type": "official_docs",
+      "reliability": 0.85,
+      "dependency_group": "groq",
+      "url": "https://console.groq.com/docs",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    }
+  ],
+  "facts": [
+    {
+      "fact_id": "F_PY",
+      "domain_id": "ai_engineering",
+      "statement": "Python is the main language for AI engineering roles.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_pydocs",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_API",
+      "domain_id": "ai_engineering",
+      "statement": "AI engineers spend most of their time integrating models through APIs, so API skills are core.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_fastapi",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_LLM",
+      "domain_id": "ai_engineering",
+      "statement": "Understanding how LLMs behave (context, randomness, limits) is needed to build reliable applications.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_hf",
+        "src_dlai"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_APPS",
+      "domain_id": "ai_engineering",
+      "statement": "Retrieval-augmented generation and tool calling are the standard building blocks of current LLM applications.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_dlai",
+        "src_hf"
+      ],
+      "confidence": 0.55,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_AGENTS",
+      "domain_id": "ai_engineering",
+      "statement": "Agent frameworks such as LangGraph are increasingly requested; confirm against local postings.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_langgraph",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.5,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_EVAL",
+      "domain_id": "ai_engineering",
+      "statement": "Evaluation and guardrails are what separate a demo from a dependable product.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_ML",
+      "domain_id": "ai_engineering",
+      "statement": "Classical machine learning basics are recommended background but not always required.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_kaggle"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_PORT",
+      "domain_id": "ai_engineering",
+      "statement": "A working, deployed AI application is the most convincing portfolio piece.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    }
+  ],
+  "skills": [
+    {
+      "skill_id": "python_basics",
+      "name": "Python basics",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        60
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Write functions, classes and modules, and use virtual environments.",
+      "order": 1,
+      "askable": true,
+      "question_label": "Python",
+      "search_query": "Python",
+      "concept": false
+    },
+    {
+      "skill_id": "git_basics",
+      "name": "Git & GitHub basics",
+      "hours_by_level": [
+        0,
+        4,
+        8,
+        16
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Create a repository, commit, branch and push to GitHub.",
+      "order": 2,
+      "askable": true,
+      "question_label": "Git",
+      "search_query": "Git and GitHub",
+      "concept": false
+    },
+    {
+      "skill_id": "http_apis",
+      "name": "APIs & JSON",
+      "hours_by_level": [
+        0,
+        6,
+        14,
+        28
+      ],
+      "prerequisites": [
+        {
+          "skill": "python_basics",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Call a public REST API from Python, handle errors and parse JSON.",
+      "order": 3,
+      "askable": false,
+      "question_label": "APIs & JSON",
+      "search_query": "Python requests REST API JSON tutorial",
+      "concept": false
+    },
+    {
+      "skill_id": "fastapi_basics",
+      "name": "Building APIs with FastAPI",
+      "hours_by_level": [
+        0,
+        15,
+        35,
+        70
+      ],
+      "prerequisites": [
+        {
+          "skill": "python_basics",
+          "min_level": 2
+        },
+        {
+          "skill": "http_apis",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Build and document a small API with validation and tests.",
+      "order": 4,
+      "askable": false,
+      "question_label": "Building APIs with FastAPI",
+      "search_query": "FastAPI tutorial for beginners",
+      "concept": false
+    },
+    {
+      "skill_id": "llm_fundamentals",
+      "name": "How LLMs work & prompting",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Explain tokens, context windows and temperature, and write prompts that give reliable output.",
+      "order": 5,
+      "askable": false,
+      "question_label": "How LLMs work & prompting",
+      "search_query": "how large language models work prompt engineering",
+      "concept": true
+    },
+    {
+      "skill_id": "llm_apps",
+      "name": "Building LLM apps (API calls, tools, RAG)",
+      "hours_by_level": [
+        0,
+        20,
+        45,
+        90
+      ],
+      "prerequisites": [
+        {
+          "skill": "python_basics",
+          "min_level": 2
+        },
+        {
+          "skill": "llm_fundamentals",
+          "min_level": 1
+        },
+        {
+          "skill": "http_apis",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Build an app that calls a model, uses a tool and answers from your own documents.",
+      "order": 6,
+      "askable": false,
+      "question_label": "Building LLM apps (API calls, tools, RAG)",
+      "search_query": "build LLM app with API tool calling RAG tutorial",
+      "concept": false
+    },
+    {
+      "skill_id": "agents_orchestration",
+      "name": "AI agents & orchestration (LangGraph)",
+      "hours_by_level": [
+        0,
+        15,
+        35,
+        70
+      ],
+      "prerequisites": [
+        {
+          "skill": "llm_apps",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Build an agent graph with tools, state and a loop that checks its own output.",
+      "order": 7,
+      "askable": false,
+      "question_label": "AI agents & orchestration (LangGraph)",
+      "search_query": "LangGraph agents tutorial",
+      "concept": false
+    },
+    {
+      "skill_id": "evaluation_guardrails",
+      "name": "Evaluation, safety & guardrails",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "prerequisites": [
+        {
+          "skill": "llm_apps",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Write a test set for your app, measure it, and add validation so bad output is caught.",
+      "order": 8,
+      "askable": false,
+      "question_label": "Evaluation, safety & guardrails",
+      "search_query": "evaluating LLM applications guardrails",
+      "concept": false
+    },
+    {
+      "skill_id": "ml_basics",
+      "name": "Machine learning basics",
+      "hours_by_level": [
+        0,
+        20,
+        45,
+        90
+      ],
+      "prerequisites": [
+        {
+          "skill": "python_basics",
+          "min_level": 2
+        }
+      ],
+      "completion_criteria": "Train and evaluate a simple model with scikit-learn.",
+      "order": 9,
+      "askable": false,
+      "question_label": "Machine learning basics",
+      "search_query": "machine learning for beginners",
+      "concept": false
+    },
+    {
+      "skill_id": "deploy_docker",
+      "name": "Deployment & Docker basics",
+      "hours_by_level": [
+        0,
+        8,
+        20,
+        40
+      ],
+      "prerequisites": [
+        {
+          "skill": "git_basics",
+          "min_level": 1
+        },
+        {
+          "skill": "python_basics",
+          "min_level": 2
+        }
+      ],
+      "completion_criteria": "Containerise an API and deploy it to a free host.",
+      "order": 10,
+      "askable": false,
+      "question_label": "Deployment & Docker basics",
+      "search_query": "Docker and deploy FastAPI app",
+      "concept": false
+    },
+    {
+      "skill_id": "portfolio_ai",
+      "name": "AI project portfolio",
+      "hours_by_level": [
+        0,
+        40,
+        80,
+        140
+      ],
+      "prerequisites": [
+        {
+          "skill": "llm_apps",
+          "min_level": 1
+        },
+        {
+          "skill": "fastapi_basics",
+          "min_level": 1
+        },
+        {
+          "skill": "git_basics",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Publish one working AI application with a README, a demo and an evaluation.",
+      "order": 11,
+      "askable": false,
+      "question_label": "AI project portfolio",
+      "search_query": "AI engineer portfolio project",
+      "concept": false
+    }
+  ],
+  "roles": [
+    {
+      "role_id": "ai_engineer",
+      "name": "Junior AI Engineer (LLM applications)",
+      "aliases": [
+        "ai engineer",
+        "ai engineering",
+        "llm engineer",
+        "generative ai",
+        "ai developer",
+        "machine learning engineer",
+        "ml engineer",
+        "artificial intelligence"
+      ],
+      "summary": "Builds applications that use language models, tools and your own data.",
+      "traits": {
+        "logic": 0.9,
+        "data": 0.5,
+        "interactive": 0.4,
+        "security": 0.2,
+        "empathy": 0.1,
+        "visual": 0.1
+      },
+      "advisory": "",
+      "family": "ai",
+      "family_label": "AI engineer",
+      "requirements": [
+        {
+          "skill_id": "python_basics",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_PY"
+          ]
+        },
+        {
+          "skill_id": "git_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": []
+        },
+        {
+          "skill_id": "http_apis",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_API"
+          ]
+        },
+        {
+          "skill_id": "fastapi_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_API"
+          ]
+        },
+        {
+          "skill_id": "llm_fundamentals",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_LLM"
+          ]
+        },
+        {
+          "skill_id": "llm_apps",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_APPS"
+          ]
+        },
+        {
+          "skill_id": "agents_orchestration",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_AGENTS"
+          ]
+        },
+        {
+          "skill_id": "evaluation_guardrails",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_EVAL"
+          ]
+        },
+        {
+          "skill_id": "portfolio_ai",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_PORT"
+          ]
+        },
+        {
+          "skill_id": "ml_basics",
+          "target_level": 1,
+          "importance": "recommended",
+          "fact_ids": [
+            "F_ML"
+          ]
+        },
+        {
+          "skill_id": "deploy_docker",
+          "target_level": 1,
+          "importance": "recommended",
+          "fact_ids": []
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "res_pydocs_ai",
+      "skill_id": "python_basics",
+      "title": "The Python Tutorial (official)",
+      "provider": "python.org",
+      "format": "reading",
+      "unit_minutes": 25,
+      "total_minutes": 600,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "offline_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_pydocs",
+      "quality": 0.9,
+      "confidence": 0.7,
+      "verified": false,
+      "url": "https://docs.python.org/3/tutorial/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_cs50p_ai",
+      "skill_id": "python_basics",
+      "title": "CS50's Introduction to Programming with Python",
+      "provider": "Harvard CS50",
+      "format": "long_video_course",
+      "unit_minutes": 60,
+      "total_minutes": 900,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_cs50",
+      "quality": 0.9,
+      "confidence": 0.7,
+      "verified": false,
+      "url": "https://cs50.harvard.edu/python/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_python_basics_short",
+      "skill_id": "python_basics",
+      "title": "Python basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_python_basics_long",
+      "skill_id": "python_basics",
+      "title": "Python basics: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_progit_ai",
+      "skill_id": "git_basics",
+      "title": "Pro Git book (first chapters)",
+      "provider": "git-scm.com",
+      "format": "reading",
+      "unit_minutes": 25,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "offline_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_gitbook",
+      "quality": 0.9,
+      "confidence": 0.7,
+      "verified": false,
+      "url": "https://git-scm.com/book",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_git_basics_short",
+      "skill_id": "git_basics",
+      "title": "Git & GitHub basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_git_basics_long",
+      "skill_id": "git_basics",
+      "title": "Git & GitHub basics: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_http_apis_short",
+      "skill_id": "http_apis",
+      "title": "APIs & JSON: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_http_apis_long",
+      "skill_id": "http_apis",
+      "title": "APIs & JSON: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_fastapi_ai",
+      "skill_id": "fastapi_basics",
+      "title": "FastAPI official tutorial",
+      "provider": "FastAPI",
+      "format": "interactive",
+      "unit_minutes": 30,
+      "total_minutes": 600,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_fastapi",
+      "quality": 0.85,
+      "confidence": 0.7,
+      "verified": false,
+      "url": "https://fastapi.tiangolo.com/tutorial/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_fastapi_basics_short",
+      "skill_id": "fastapi_basics",
+      "title": "Building APIs with FastAPI: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_fastapi_basics_long",
+      "skill_id": "fastapi_basics",
+      "title": "Building APIs with FastAPI: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_prompting",
+      "skill_id": "llm_fundamentals",
+      "title": "Prompt Engineering Guide",
+      "provider": "DAIR.AI",
+      "format": "reading",
+      "unit_minutes": 20,
+      "total_minutes": 300,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "phone_ok",
+      "source_id": "src_prompting",
+      "quality": 0.7,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://www.promptingguide.ai",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_hf_learn",
+      "skill_id": "llm_fundamentals",
+      "title": "Hugging Face: LLM and NLP courses",
+      "provider": "Hugging Face",
+      "format": "interactive",
+      "unit_minutes": 25,
+      "total_minutes": 900,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_hf",
+      "quality": 0.85,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://huggingface.co/learn",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_llm_fundamentals_short",
+      "skill_id": "llm_fundamentals",
+      "title": "How LLMs work & prompting: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_llm_fundamentals_long",
+      "skill_id": "llm_fundamentals",
+      "title": "How LLMs work & prompting: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_dlai",
+      "skill_id": "llm_apps",
+      "title": "DeepLearning.AI short courses (free)",
+      "provider": "DeepLearning.AI",
+      "format": "interactive",
+      "unit_minutes": 30,
+      "total_minutes": 600,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "streaming",
+      "device_needs": "low_laptop",
+      "source_id": "src_dlai",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://www.deeplearning.ai/short-courses/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_groq_docs",
+      "skill_id": "llm_apps",
+      "title": "Groq API documentation and quickstart",
+      "provider": "Groq",
+      "format": "reading",
+      "unit_minutes": 20,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_groq",
+      "quality": 0.85,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://console.groq.com/docs",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_llm_apps_short",
+      "skill_id": "llm_apps",
+      "title": "Building LLM apps (API calls, tools, RAG): short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_llm_apps_long",
+      "skill_id": "llm_apps",
+      "title": "Building LLM apps (API calls, tools, RAG): long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_langgraph",
+      "skill_id": "agents_orchestration",
+      "title": "LangGraph documentation and tutorials",
+      "provider": "LangChain",
+      "format": "reading",
+      "unit_minutes": 30,
+      "total_minutes": 480,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_langgraph",
+      "quality": 0.85,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://langchain-ai.github.io/langgraph/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_agents_orchestration_short",
+      "skill_id": "agents_orchestration",
+      "title": "AI agents & orchestration (LangGraph): short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_agents_orchestration_long",
+      "skill_id": "agents_orchestration",
+      "title": "AI agents & orchestration (LangGraph): long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_evaluation_guardrails_short",
+      "skill_id": "evaluation_guardrails",
+      "title": "Evaluation, safety & guardrails: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_evaluation_guardrails_long",
+      "skill_id": "evaluation_guardrails",
+      "title": "Evaluation, safety & guardrails: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_kaggle_ml_ai",
+      "skill_id": "ml_basics",
+      "title": "Kaggle Learn: Intro to Machine Learning",
+      "provider": "Kaggle",
+      "format": "interactive",
+      "unit_minutes": 25,
+      "total_minutes": 300,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_kaggle",
+      "quality": 0.8,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://www.kaggle.com/learn",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_ml_basics_short",
+      "skill_id": "ml_basics",
+      "title": "Machine learning basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_ml_basics_long",
+      "skill_id": "ml_basics",
+      "title": "Machine learning basics: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_docker_ai",
+      "skill_id": "deploy_docker",
+      "title": "Docker: Get started",
+      "provider": "Docker",
+      "format": "interactive",
+      "unit_minutes": 25,
+      "total_minutes": 300,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_docker",
+      "quality": 0.85,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://docs.docker.com/get-started/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_deploy_docker_short",
+      "skill_id": "deploy_docker",
+      "title": "Deployment & Docker basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_deploy_docker_long",
+      "skill_id": "deploy_docker",
+      "title": "Deployment & Docker basics: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_portfolio_ai_short",
+      "skill_id": "portfolio_ai",
+      "title": "AI project portfolio: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_portfolio_ai_long",
+      "skill_id": "portfolio_ai",
+      "title": "AI project portfolio: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    }
+  ]
+}

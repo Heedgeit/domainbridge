@@ -1,0 +1,1017 @@
+{
+  "domain_id": "ux_ui_design",
+  "name": "UI/UX design",
+  "label": "UI/UX design",
+  "review_status": "UNREVIEWED: every value in this file is provisional until a practitioner in this field signs it off.",
+  "sources": [
+    {
+      "source_id": "src_expert",
+      "organisation": "Domain reviewer (to be assigned)",
+      "title": "Expert curation of entry-level requirements",
+      "source_type": "expert_curation",
+      "reliability": 0.65,
+      "dependency_group": "expert",
+      "url": null,
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "PROVISIONAL: replace with reviewed claims; add independent sources."
+    },
+    {
+      "source_id": "src_jobs_sample",
+      "organisation": "Job-posting sample (to be collected)",
+      "title": "20-30 entry-level postings for this role (to be collected)",
+      "source_type": "job_market_sample",
+      "reliability": 0.75,
+      "dependency_group": "jobs",
+      "url": null,
+      "date": null,
+      "last_checked": null,
+      "status": "pending",
+      "note": "Not yet collected, so excluded from corroboration counts until set to 'valid'."
+    },
+    {
+      "source_id": "src_youtube_live",
+      "organisation": "YouTube (live search)",
+      "title": "Live YouTube search results",
+      "source_type": "live_search",
+      "reliability": 0.55,
+      "dependency_group": "youtube",
+      "url": "https://www.youtube.com",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Candidates only, not reviewed. Quality is estimated from popularity and relevance."
+    },
+    {
+      "source_id": "src_a11y",
+      "organisation": "W3C",
+      "title": "Web Accessibility Initiative: fundamentals",
+      "source_type": "standards_body",
+      "reliability": 0.9,
+      "dependency_group": "w3c",
+      "url": "https://www.w3.org/WAI/fundamentals/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_nng",
+      "organisation": "Nielsen Norman Group",
+      "title": "NN/g UX articles",
+      "source_type": "research_org",
+      "reliability": 0.85,
+      "dependency_group": "nng",
+      "url": "https://www.nngroup.com/articles/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_figma",
+      "organisation": "Figma",
+      "title": "Figma help and learning resources",
+      "source_type": "official_docs",
+      "reliability": 0.8,
+      "dependency_group": "figma",
+      "url": "https://help.figma.com",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_material",
+      "organisation": "Google",
+      "title": "Material Design guidelines",
+      "source_type": "official_docs",
+      "reliability": 0.85,
+      "dependency_group": "material",
+      "url": "https://m3.material.io",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_canva",
+      "organisation": "Canva",
+      "title": "Canva Design School",
+      "source_type": "official_docs",
+      "reliability": 0.7,
+      "dependency_group": "canva",
+      "url": "https://www.canva.com/designschool/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    }
+  ],
+  "facts": [
+    {
+      "fact_id": "F_FUND",
+      "domain_id": "ux_ui_design",
+      "statement": "Visual hierarchy, spacing, typography and colour are the foundation of UI work and are assessed in most junior portfolios.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_material",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_RESEARCH",
+      "domain_id": "ux_ui_design",
+      "statement": "Junior UX roles are expected to understand basic user research and usability testing.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_nng",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_FLOWS",
+      "domain_id": "ux_ui_design",
+      "statement": "Designers are expected to move from user flows to wireframes before high-fidelity visuals.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_nng"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_FIGMA",
+      "domain_id": "ux_ui_design",
+      "statement": "Figma is the most commonly requested design tool in current job postings; confirm against local postings.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_figma",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.55,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_SYSTEMS",
+      "domain_id": "ux_ui_design",
+      "statement": "Working with components and design systems is expected, even at junior level.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_material"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_PROTO",
+      "domain_id": "ux_ui_design",
+      "statement": "Clickable prototypes tested with real users are a standard deliverable.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_nng"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_A11Y",
+      "domain_id": "ux_ui_design",
+      "statement": "Accessibility is increasingly expected of designers and is recommended for beginners.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_a11y"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_PORT",
+      "domain_id": "ux_ui_design",
+      "statement": "Hiring managers judge junior designers mainly by case studies that show process, not only final screens.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    }
+  ],
+  "skills": [
+    {
+      "skill_id": "design_fundamentals",
+      "name": "Visual design fundamentals",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Redesign a poor screen using hierarchy, spacing, contrast and alignment, and explain each choice.",
+      "order": 1,
+      "askable": true,
+      "question_label": "visual design basics",
+      "search_query": "UI design principles for beginners",
+      "concept": true
+    },
+    {
+      "skill_id": "ux_research_basics",
+      "name": "UX research basics",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Interview five users, synthesise findings and write a short problem statement.",
+      "order": 2,
+      "askable": false,
+      "question_label": "UX research basics",
+      "search_query": "UX research for beginners",
+      "concept": true
+    },
+    {
+      "skill_id": "flows_wireframes",
+      "name": "User flows & wireframing",
+      "hours_by_level": [
+        0,
+        8,
+        20,
+        40
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Map a user flow and produce low-fidelity wireframes for a core task.",
+      "order": 3,
+      "askable": false,
+      "question_label": "User flows & wireframing",
+      "search_query": "user flows and wireframing tutorial",
+      "concept": false
+    },
+    {
+      "skill_id": "figma_basics",
+      "name": "Figma fundamentals",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Build a multi-screen design with frames, auto layout and components.",
+      "order": 4,
+      "askable": true,
+      "question_label": "Figma",
+      "search_query": "Figma tutorial for beginners",
+      "concept": false
+    },
+    {
+      "skill_id": "ui_components_systems",
+      "name": "UI components & design systems",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        60
+      ],
+      "prerequisites": [
+        {
+          "skill": "design_fundamentals",
+          "min_level": 1
+        },
+        {
+          "skill": "figma_basics",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Create a small reusable component library with variants and styles.",
+      "order": 5,
+      "askable": false,
+      "question_label": "UI components & design systems",
+      "search_query": "Figma design system components tutorial",
+      "concept": false
+    },
+    {
+      "skill_id": "prototyping_testing",
+      "name": "Prototyping & usability testing",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "prerequisites": [
+        {
+          "skill": "figma_basics",
+          "min_level": 1
+        },
+        {
+          "skill": "ux_research_basics",
+          "min_level": 1
+        },
+        {
+          "skill": "flows_wireframes",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Build a clickable prototype and run a usability test with five people.",
+      "order": 6,
+      "askable": false,
+      "question_label": "Prototyping & usability testing",
+      "search_query": "Figma prototype usability testing",
+      "concept": false
+    },
+    {
+      "skill_id": "accessibility_design",
+      "name": "Accessible design",
+      "hours_by_level": [
+        0,
+        5,
+        12,
+        25
+      ],
+      "prerequisites": [
+        {
+          "skill": "design_fundamentals",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Check a design for contrast, target size and readable text against WCAG basics.",
+      "order": 7,
+      "askable": false,
+      "question_label": "Accessible design",
+      "search_query": "accessible UI design WCAG basics",
+      "concept": true
+    },
+    {
+      "skill_id": "portfolio_case_study",
+      "name": "UX case study portfolio",
+      "hours_by_level": [
+        0,
+        40,
+        80,
+        140
+      ],
+      "prerequisites": [
+        {
+          "skill": "figma_basics",
+          "min_level": 2
+        },
+        {
+          "skill": "ux_research_basics",
+          "min_level": 1
+        },
+        {
+          "skill": "flows_wireframes",
+          "min_level": 1
+        },
+        {
+          "skill": "prototyping_testing",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Publish one end-to-end case study: problem, research, flows, design, test, result.",
+      "order": 8,
+      "askable": false,
+      "question_label": "UX case study portfolio",
+      "search_query": "UX case study portfolio",
+      "concept": false
+    }
+  ],
+  "roles": [
+    {
+      "role_id": "ux_ui_designer",
+      "name": "Junior UI/UX Designer",
+      "aliases": [
+        "ui/ux",
+        "ui ux",
+        "ux/ui",
+        "ux designer",
+        "ui designer",
+        "ux ui",
+        "product designer",
+        "user experience",
+        "user interface design",
+        "ux design",
+        "ui design",
+        "ux",
+        "ui",
+        "designer",
+        "design"
+      ],
+      "summary": "Designs how apps and websites look and feel, based on what users need.",
+      "traits": {
+        "empathy": 0.9,
+        "visual": 0.7,
+        "interactive": 0.5,
+        "data": 0.3,
+        "logic": 0.2
+      },
+      "advisory": "",
+      "family": "ux",
+      "family_label": "UI/UX designer",
+      "requirements": [
+        {
+          "skill_id": "design_fundamentals",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_FUND"
+          ]
+        },
+        {
+          "skill_id": "ux_research_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_RESEARCH"
+          ]
+        },
+        {
+          "skill_id": "flows_wireframes",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_FLOWS"
+          ]
+        },
+        {
+          "skill_id": "figma_basics",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_FIGMA"
+          ]
+        },
+        {
+          "skill_id": "ui_components_systems",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_SYSTEMS"
+          ]
+        },
+        {
+          "skill_id": "prototyping_testing",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_PROTO"
+          ]
+        },
+        {
+          "skill_id": "portfolio_case_study",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_PORT"
+          ]
+        },
+        {
+          "skill_id": "accessibility_design",
+          "target_level": 1,
+          "importance": "recommended",
+          "fact_ids": [
+            "F_A11Y"
+          ]
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "res_canva_basics",
+      "skill_id": "design_fundamentals",
+      "title": "Canva Design School: design basics",
+      "provider": "Canva",
+      "format": "interactive",
+      "unit_minutes": 15,
+      "total_minutes": 300,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "phone_ok",
+      "source_id": "src_canva",
+      "quality": 0.7,
+      "confidence": 0.55,
+      "verified": false,
+      "url": "https://www.canva.com/designschool/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_material_found",
+      "skill_id": "design_fundamentals",
+      "title": "Material Design: foundations",
+      "provider": "Google",
+      "format": "reading",
+      "unit_minutes": 20,
+      "total_minutes": 300,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "phone_ok",
+      "source_id": "src_material",
+      "quality": 0.85,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://m3.material.io",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_design_fundamentals_short",
+      "skill_id": "design_fundamentals",
+      "title": "Visual design fundamentals: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_design_fundamentals_long",
+      "skill_id": "design_fundamentals",
+      "title": "Visual design fundamentals: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_nng_research",
+      "skill_id": "ux_research_basics",
+      "title": "NN/g: UX research articles",
+      "provider": "Nielsen Norman Group",
+      "format": "reading",
+      "unit_minutes": 15,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "phone_ok",
+      "source_id": "src_nng",
+      "quality": 0.85,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://www.nngroup.com/articles/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_ux_research_basics_short",
+      "skill_id": "ux_research_basics",
+      "title": "UX research basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_ux_research_basics_long",
+      "skill_id": "ux_research_basics",
+      "title": "UX research basics: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_nng_flows",
+      "skill_id": "flows_wireframes",
+      "title": "NN/g: user flows and wireframing articles",
+      "provider": "Nielsen Norman Group",
+      "format": "reading",
+      "unit_minutes": 15,
+      "total_minutes": 200,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "phone_ok",
+      "source_id": "src_nng",
+      "quality": 0.85,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://www.nngroup.com/articles/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_flows_wireframes_short",
+      "skill_id": "flows_wireframes",
+      "title": "User flows & wireframing: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_flows_wireframes_long",
+      "skill_id": "flows_wireframes",
+      "title": "User flows & wireframing: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_figma_help",
+      "skill_id": "figma_basics",
+      "title": "Figma: help centre getting-started guides",
+      "provider": "Figma",
+      "format": "interactive",
+      "unit_minutes": 20,
+      "total_minutes": 420,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "standard_laptop",
+      "source_id": "src_figma",
+      "quality": 0.8,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://help.figma.com",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_figma_basics_short",
+      "skill_id": "figma_basics",
+      "title": "Figma fundamentals: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_figma_basics_long",
+      "skill_id": "figma_basics",
+      "title": "Figma fundamentals: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_material_comp",
+      "skill_id": "ui_components_systems",
+      "title": "Material Design: components and styles",
+      "provider": "Google",
+      "format": "reading",
+      "unit_minutes": 20,
+      "total_minutes": 420,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "phone_ok",
+      "source_id": "src_material",
+      "quality": 0.85,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://m3.material.io",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_ui_components_systems_short",
+      "skill_id": "ui_components_systems",
+      "title": "UI components & design systems: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_ui_components_systems_long",
+      "skill_id": "ui_components_systems",
+      "title": "UI components & design systems: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_nng_testing",
+      "skill_id": "prototyping_testing",
+      "title": "NN/g: usability testing articles",
+      "provider": "Nielsen Norman Group",
+      "format": "reading",
+      "unit_minutes": 15,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "phone_ok",
+      "source_id": "src_nng",
+      "quality": 0.85,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://www.nngroup.com/articles/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_prototyping_testing_short",
+      "skill_id": "prototyping_testing",
+      "title": "Prototyping & usability testing: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_prototyping_testing_long",
+      "skill_id": "prototyping_testing",
+      "title": "Prototyping & usability testing: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_wai_ux",
+      "skill_id": "accessibility_design",
+      "title": "W3C WAI: accessibility fundamentals for designers",
+      "provider": "W3C",
+      "format": "reading",
+      "unit_minutes": 20,
+      "total_minutes": 180,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "phone_ok",
+      "source_id": "src_a11y",
+      "quality": 0.9,
+      "confidence": 0.7,
+      "verified": false,
+      "url": "https://www.w3.org/WAI/fundamentals/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_accessibility_design_short",
+      "skill_id": "accessibility_design",
+      "title": "Accessible design: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_accessibility_design_long",
+      "skill_id": "accessibility_design",
+      "title": "Accessible design: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_portfolio_case_study_short",
+      "skill_id": "portfolio_case_study",
+      "title": "UX case study portfolio: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_portfolio_case_study_long",
+      "skill_id": "portfolio_case_study",
+      "title": "UX case study portfolio: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    }
+  ]
+}

@@ -1,0 +1,1571 @@
+{
+  "domain_id": "web_backend",
+  "name": "Web backend development (Python or JavaScript)",
+  "label": "Backend",
+  "review_status": "UNREVIEWED: every value in this file is provisional until a practitioner in this field signs it off.",
+  "sources": [
+    {
+      "source_id": "src_expert",
+      "organisation": "Domain reviewer (to be assigned)",
+      "title": "Expert curation of entry-level requirements",
+      "source_type": "expert_curation",
+      "reliability": 0.65,
+      "dependency_group": "expert",
+      "url": null,
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "PROVISIONAL: replace with reviewed claims; add independent sources."
+    },
+    {
+      "source_id": "src_jobs_sample",
+      "organisation": "Job-posting sample (to be collected)",
+      "title": "20-30 entry-level postings for this role (to be collected)",
+      "source_type": "job_market_sample",
+      "reliability": 0.75,
+      "dependency_group": "jobs",
+      "url": null,
+      "date": null,
+      "last_checked": null,
+      "status": "pending",
+      "note": "Not yet collected, so excluded from corroboration counts until set to 'valid'."
+    },
+    {
+      "source_id": "src_youtube_live",
+      "organisation": "YouTube (live search)",
+      "title": "Live YouTube search results",
+      "source_type": "live_search",
+      "reliability": 0.55,
+      "dependency_group": "youtube",
+      "url": "https://www.youtube.com",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Candidates only, not reviewed. Quality is estimated from popularity and relevance."
+    },
+    {
+      "source_id": "src_mdn",
+      "organisation": "Mozilla",
+      "title": "MDN Web Docs: Learn web development",
+      "source_type": "official_docs",
+      "reliability": 0.9,
+      "dependency_group": "mdn",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_fcc",
+      "organisation": "freeCodeCamp",
+      "title": "freeCodeCamp curriculum",
+      "source_type": "learning_platform",
+      "reliability": 0.75,
+      "dependency_group": "fcc",
+      "url": "https://www.freecodecamp.org",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_jsinfo",
+      "organisation": "javascript.info",
+      "title": "The Modern JavaScript Tutorial",
+      "source_type": "learning_platform",
+      "reliability": 0.85,
+      "dependency_group": "jsinfo",
+      "url": "https://javascript.info",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_gitbook",
+      "organisation": "Git",
+      "title": "Pro Git book",
+      "source_type": "official_docs",
+      "reliability": 0.9,
+      "dependency_group": "git",
+      "url": "https://git-scm.com/book",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_pydocs",
+      "organisation": "Python Software Foundation",
+      "title": "The Python Tutorial",
+      "source_type": "official_docs",
+      "reliability": 0.9,
+      "dependency_group": "python",
+      "url": "https://docs.python.org/3/tutorial/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_cs50",
+      "organisation": "Harvard University",
+      "title": "CS50 courses",
+      "source_type": "university_course",
+      "reliability": 0.9,
+      "dependency_group": "cs50",
+      "url": "https://cs50.harvard.edu",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_fastapi",
+      "organisation": "FastAPI",
+      "title": "FastAPI tutorial",
+      "source_type": "official_docs",
+      "reliability": 0.85,
+      "dependency_group": "fastapi",
+      "url": "https://fastapi.tiangolo.com/tutorial/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_nodejs",
+      "organisation": "OpenJS Foundation",
+      "title": "Learn Node.js",
+      "source_type": "official_docs",
+      "reliability": 0.85,
+      "dependency_group": "nodejs",
+      "url": "https://nodejs.org/en/learn",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_sqlbolt",
+      "organisation": "SQLBolt",
+      "title": "SQLBolt interactive lessons",
+      "source_type": "learning_platform",
+      "reliability": 0.7,
+      "dependency_group": "sqlbolt",
+      "url": "https://sqlbolt.com",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_docker",
+      "organisation": "Docker",
+      "title": "Docker: Get started",
+      "source_type": "official_docs",
+      "reliability": 0.85,
+      "dependency_group": "docker",
+      "url": "https://docs.docker.com/get-started/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_owasp",
+      "organisation": "OWASP",
+      "title": "OWASP Top Ten",
+      "source_type": "standards_body",
+      "reliability": 0.9,
+      "dependency_group": "owasp",
+      "url": "https://owasp.org/www-project-top-ten/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_atbs",
+      "organisation": "Al Sweigart",
+      "title": "Automate the Boring Stuff with Python",
+      "source_type": "learning_platform",
+      "reliability": 0.8,
+      "dependency_group": "atbs",
+      "url": "https://automatetheboringstuff.com",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    }
+  ],
+  "facts": [
+    {
+      "fact_id": "F_LANG",
+      "domain_id": "web_backend",
+      "statement": "Entry-level backend roles usually centre on one language and framework; Python and JavaScript (Node.js) are both common, so the choice should follow local job demand.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.55,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_HTTP",
+      "domain_id": "web_backend",
+      "statement": "Understanding HTTP and REST is a baseline for building and consuming APIs.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_mdn"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_SQL",
+      "domain_id": "web_backend",
+      "statement": "Working SQL is typically expected for backend roles that touch relational databases.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_sqlbolt",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_FRAMEWORK",
+      "domain_id": "web_backend",
+      "statement": "Being able to build a CRUD API with a mainstream framework is the core entry-level task.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_fastapi",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_AUTH",
+      "domain_id": "web_backend",
+      "statement": "Basic authentication and common API security risks are expected knowledge, not optional.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_owasp"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_TEST",
+      "domain_id": "web_backend",
+      "statement": "Writing basic automated tests is expected in professional teams.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_DEPLOY",
+      "domain_id": "web_backend",
+      "statement": "Docker and deployment are useful but usually learned on the job, so they are recommended rather than core.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_docker"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_PORT",
+      "domain_id": "web_backend",
+      "statement": "A deployed, documented API project is a common way for beginners to demonstrate backend ability.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    }
+  ],
+  "skills": [
+    {
+      "skill_id": "python_basics",
+      "name": "Python basics",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        60
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Write functions, loops and classes, and read and write files.",
+      "order": 1,
+      "askable": true,
+      "question_label": "Python",
+      "search_query": "Python",
+      "concept": false
+    },
+    {
+      "skill_id": "js_basics",
+      "name": "JavaScript fundamentals",
+      "hours_by_level": [
+        0,
+        20,
+        45,
+        90
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Solve small problems with functions, arrays, objects and modules.",
+      "order": 2,
+      "askable": true,
+      "question_label": "JavaScript",
+      "search_query": "JavaScript",
+      "concept": false
+    },
+    {
+      "skill_id": "git_basics",
+      "name": "Git & GitHub basics",
+      "hours_by_level": [
+        0,
+        4,
+        8,
+        16
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Create a repository, commit, branch, merge and push to GitHub.",
+      "order": 3,
+      "askable": true,
+      "question_label": "Git",
+      "search_query": "Git and GitHub",
+      "concept": false
+    },
+    {
+      "skill_id": "http_rest_basics",
+      "name": "HTTP & REST API concepts",
+      "hours_by_level": [
+        0,
+        6,
+        14,
+        28
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Explain requests, responses, status codes and REST, and call an API with a tool.",
+      "order": 4,
+      "askable": false,
+      "question_label": "HTTP & REST API concepts",
+      "search_query": "HTTP and REST API explained",
+      "concept": true
+    },
+    {
+      "skill_id": "sql_basics",
+      "name": "SQL basics",
+      "hours_by_level": [
+        0,
+        8,
+        20,
+        40
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Write SELECT, INSERT, UPDATE and JOIN queries on a practice database.",
+      "order": 5,
+      "askable": true,
+      "question_label": "SQL",
+      "search_query": "SQL",
+      "concept": false
+    },
+    {
+      "skill_id": "python_web_framework",
+      "name": "Python web APIs (FastAPI / Flask)",
+      "hours_by_level": [
+        0,
+        15,
+        35,
+        70
+      ],
+      "prerequisites": [
+        {
+          "skill": "python_basics",
+          "min_level": 2
+        },
+        {
+          "skill": "http_rest_basics",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Build a CRUD API with validation and automatic docs.",
+      "order": 6,
+      "askable": false,
+      "question_label": "Python web APIs (FastAPI / Flask)",
+      "search_query": "FastAPI tutorial for beginners",
+      "concept": false
+    },
+    {
+      "skill_id": "node_express",
+      "name": "Node.js & Express APIs",
+      "hours_by_level": [
+        0,
+        15,
+        35,
+        70
+      ],
+      "prerequisites": [
+        {
+          "skill": "js_basics",
+          "min_level": 2
+        },
+        {
+          "skill": "http_rest_basics",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Build a CRUD REST API with Express and JSON.",
+      "order": 7,
+      "askable": false,
+      "question_label": "Node.js & Express APIs",
+      "search_query": "Node.js Express REST API tutorial",
+      "concept": false
+    },
+    {
+      "skill_id": "databases_orm",
+      "name": "Databases from code (ORM & migrations)",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        45
+      ],
+      "prerequisites": [
+        {
+          "skill": "sql_basics",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Connect an API to a database and run a schema migration.",
+      "order": 8,
+      "askable": false,
+      "question_label": "Databases from code (ORM & migrations)",
+      "search_query": "database ORM migrations tutorial",
+      "concept": false
+    },
+    {
+      "skill_id": "auth_basics",
+      "name": "Authentication & API security basics",
+      "hours_by_level": [
+        0,
+        6,
+        15,
+        30
+      ],
+      "prerequisites": [
+        {
+          "skill": "http_rest_basics",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Add login, password hashing and token-protected routes to an API.",
+      "order": 9,
+      "askable": false,
+      "question_label": "Authentication & API security basics",
+      "search_query": "API authentication JWT password hashing",
+      "concept": true
+    },
+    {
+      "skill_id": "testing_basics",
+      "name": "Automated testing basics",
+      "hours_by_level": [
+        0,
+        5,
+        12,
+        25
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Write unit and API tests and run them automatically.",
+      "order": 10,
+      "askable": false,
+      "question_label": "Automated testing basics",
+      "search_query": "unit testing API testing basics",
+      "concept": false
+    },
+    {
+      "skill_id": "deployment_basics",
+      "name": "Deployment & Docker basics",
+      "hours_by_level": [
+        0,
+        8,
+        20,
+        40
+      ],
+      "prerequisites": [
+        {
+          "skill": "git_basics",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Containerise an API and deploy it to a free host.",
+      "order": 11,
+      "askable": false,
+      "question_label": "Deployment & Docker basics",
+      "search_query": "Docker and deploy API beginners",
+      "concept": false
+    },
+    {
+      "skill_id": "portfolio_api",
+      "name": "Backend portfolio project (API)",
+      "hours_by_level": [
+        0,
+        40,
+        80,
+        140
+      ],
+      "prerequisites": [
+        {
+          "skill": "git_basics",
+          "min_level": 1
+        },
+        {
+          "skill": "http_rest_basics",
+          "min_level": 1
+        },
+        {
+          "skill": "databases_orm",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Deploy one documented API with a database, auth and tests.",
+      "order": 12,
+      "askable": false,
+      "question_label": "Backend portfolio project (API)",
+      "search_query": "backend API portfolio project",
+      "concept": false
+    }
+  ],
+  "roles": [
+    {
+      "role_id": "backend_python",
+      "name": "Junior Backend Developer (Python)",
+      "aliases": [
+        "backend python",
+        "python backend",
+        "python developer",
+        "django",
+        "fastapi",
+        "flask",
+        "python api",
+        "backend",
+        "back end",
+        "back-end",
+        "backend developer",
+        "back end developer",
+        "api developer",
+        "server side",
+        "server-side",
+        "developer",
+        "programming",
+        "coding",
+        "learn to code",
+        "software engineer",
+        "software engineering",
+        "programmer",
+        "software developer"
+      ],
+      "summary": "Builds the servers, databases and APIs behind apps, using Python.",
+      "traits": {
+        "logic": 0.9,
+        "interactive": 0.3,
+        "data": 0.4,
+        "security": 0.3,
+        "empathy": 0.1
+      },
+      "advisory": "",
+      "family": "backend",
+      "family_label": "Backend developer",
+      "requirements": [
+        {
+          "skill_id": "python_basics",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_LANG"
+          ]
+        },
+        {
+          "skill_id": "git_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": []
+        },
+        {
+          "skill_id": "http_rest_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_HTTP"
+          ]
+        },
+        {
+          "skill_id": "sql_basics",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_SQL"
+          ]
+        },
+        {
+          "skill_id": "python_web_framework",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_FRAMEWORK"
+          ]
+        },
+        {
+          "skill_id": "databases_orm",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_SQL"
+          ]
+        },
+        {
+          "skill_id": "auth_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_AUTH"
+          ]
+        },
+        {
+          "skill_id": "testing_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_TEST"
+          ]
+        },
+        {
+          "skill_id": "portfolio_api",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_PORT"
+          ]
+        },
+        {
+          "skill_id": "deployment_basics",
+          "target_level": 1,
+          "importance": "recommended",
+          "fact_ids": [
+            "F_DEPLOY"
+          ]
+        }
+      ]
+    },
+    {
+      "role_id": "backend_node",
+      "name": "Junior Backend Developer (JavaScript / Node.js)",
+      "aliases": [
+        "backend node",
+        "node backend",
+        "node.js",
+        "nodejs",
+        "node",
+        "express.js",
+        "javascript backend",
+        "backend javascript",
+        "backend",
+        "back end",
+        "back-end",
+        "backend developer",
+        "back end developer",
+        "api developer",
+        "server side",
+        "server-side",
+        "developer",
+        "programming",
+        "coding",
+        "learn to code",
+        "software engineer",
+        "software engineering",
+        "programmer",
+        "software developer"
+      ],
+      "summary": "Builds the servers, databases and APIs behind apps, using JavaScript.",
+      "traits": {
+        "logic": 0.9,
+        "interactive": 0.3,
+        "data": 0.4,
+        "security": 0.3,
+        "empathy": 0.1
+      },
+      "advisory": "",
+      "family": "backend",
+      "family_label": "Backend developer",
+      "requirements": [
+        {
+          "skill_id": "js_basics",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_LANG"
+          ]
+        },
+        {
+          "skill_id": "git_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": []
+        },
+        {
+          "skill_id": "http_rest_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_HTTP"
+          ]
+        },
+        {
+          "skill_id": "sql_basics",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_SQL"
+          ]
+        },
+        {
+          "skill_id": "node_express",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_FRAMEWORK"
+          ]
+        },
+        {
+          "skill_id": "databases_orm",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_SQL"
+          ]
+        },
+        {
+          "skill_id": "auth_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_AUTH"
+          ]
+        },
+        {
+          "skill_id": "testing_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_TEST"
+          ]
+        },
+        {
+          "skill_id": "portfolio_api",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_PORT"
+          ]
+        },
+        {
+          "skill_id": "deployment_basics",
+          "target_level": 1,
+          "importance": "recommended",
+          "fact_ids": [
+            "F_DEPLOY"
+          ]
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "res_pydocs",
+      "skill_id": "python_basics",
+      "title": "The Python Tutorial (official)",
+      "provider": "python.org",
+      "format": "reading",
+      "unit_minutes": 25,
+      "total_minutes": 600,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "offline_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_pydocs",
+      "quality": 0.9,
+      "confidence": 0.7,
+      "verified": false,
+      "url": "https://docs.python.org/3/tutorial/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_cs50p",
+      "skill_id": "python_basics",
+      "title": "CS50's Introduction to Programming with Python",
+      "provider": "Harvard CS50",
+      "format": "long_video_course",
+      "unit_minutes": 60,
+      "total_minutes": 900,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_cs50",
+      "quality": 0.9,
+      "confidence": 0.7,
+      "verified": false,
+      "url": "https://cs50.harvard.edu/python/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_atbs",
+      "skill_id": "python_basics",
+      "title": "Automate the Boring Stuff with Python (free online book)",
+      "provider": "Al Sweigart",
+      "format": "reading",
+      "unit_minutes": 25,
+      "total_minutes": 900,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "offline_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_atbs",
+      "quality": 0.8,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://automatetheboringstuff.com",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_python_basics_short",
+      "skill_id": "python_basics",
+      "title": "Python basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_python_basics_long",
+      "skill_id": "python_basics",
+      "title": "Python basics: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_jsinfo_b",
+      "skill_id": "js_basics",
+      "title": "The Modern JavaScript Tutorial",
+      "provider": "javascript.info",
+      "format": "reading",
+      "unit_minutes": 25,
+      "total_minutes": 1500,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_jsinfo",
+      "quality": 0.85,
+      "confidence": 0.7,
+      "verified": false,
+      "url": "https://javascript.info",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_fcc_js_b",
+      "skill_id": "js_basics",
+      "title": "freeCodeCamp: JavaScript algorithms and data structures",
+      "provider": "freeCodeCamp",
+      "format": "interactive",
+      "unit_minutes": 20,
+      "total_minutes": 1800,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_fcc",
+      "quality": 0.8,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://www.freecodecamp.org",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_js_basics_short",
+      "skill_id": "js_basics",
+      "title": "JavaScript fundamentals: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_js_basics_long",
+      "skill_id": "js_basics",
+      "title": "JavaScript fundamentals: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_progit_b",
+      "skill_id": "git_basics",
+      "title": "Pro Git book (first chapters)",
+      "provider": "git-scm.com",
+      "format": "reading",
+      "unit_minutes": 25,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "offline_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_gitbook",
+      "quality": 0.9,
+      "confidence": 0.7,
+      "verified": false,
+      "url": "https://git-scm.com/book",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_git_basics_short",
+      "skill_id": "git_basics",
+      "title": "Git & GitHub basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_git_basics_long",
+      "skill_id": "git_basics",
+      "title": "Git & GitHub basics: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_mdn_http",
+      "skill_id": "http_rest_basics",
+      "title": "MDN: HTTP overview and guides",
+      "provider": "MDN",
+      "format": "reading",
+      "unit_minutes": 20,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "phone_ok",
+      "source_id": "src_mdn",
+      "quality": 0.9,
+      "confidence": 0.7,
+      "verified": false,
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_http_rest_basics_short",
+      "skill_id": "http_rest_basics",
+      "title": "HTTP & REST API concepts: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_http_rest_basics_long",
+      "skill_id": "http_rest_basics",
+      "title": "HTTP & REST API concepts: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_sqlbolt_b",
+      "skill_id": "sql_basics",
+      "title": "SQLBolt: interactive SQL lessons",
+      "provider": "SQLBolt",
+      "format": "interactive",
+      "unit_minutes": 15,
+      "total_minutes": 180,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_sqlbolt",
+      "quality": 0.8,
+      "confidence": 0.7,
+      "verified": false,
+      "url": "https://sqlbolt.com",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_sql_basics_short",
+      "skill_id": "sql_basics",
+      "title": "SQL basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_sql_basics_long",
+      "skill_id": "sql_basics",
+      "title": "SQL basics: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_fastapi_tut",
+      "skill_id": "python_web_framework",
+      "title": "FastAPI official tutorial",
+      "provider": "FastAPI",
+      "format": "interactive",
+      "unit_minutes": 30,
+      "total_minutes": 600,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_fastapi",
+      "quality": 0.85,
+      "confidence": 0.7,
+      "verified": false,
+      "url": "https://fastapi.tiangolo.com/tutorial/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_python_web_framework_short",
+      "skill_id": "python_web_framework",
+      "title": "Python web APIs (FastAPI / Flask): short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_python_web_framework_long",
+      "skill_id": "python_web_framework",
+      "title": "Python web APIs (FastAPI / Flask): long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_node_learn",
+      "skill_id": "node_express",
+      "title": "Learn Node.js (official)",
+      "provider": "OpenJS Foundation",
+      "format": "reading",
+      "unit_minutes": 25,
+      "total_minutes": 480,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_nodejs",
+      "quality": 0.85,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://nodejs.org/en/learn",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_node_express_short",
+      "skill_id": "node_express",
+      "title": "Node.js & Express APIs: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_node_express_long",
+      "skill_id": "node_express",
+      "title": "Node.js & Express APIs: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_databases_orm_short",
+      "skill_id": "databases_orm",
+      "title": "Databases from code (ORM & migrations): short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_databases_orm_long",
+      "skill_id": "databases_orm",
+      "title": "Databases from code (ORM & migrations): long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_owasp_auth",
+      "skill_id": "auth_basics",
+      "title": "OWASP Top Ten (authentication and access control sections)",
+      "provider": "OWASP",
+      "format": "reading",
+      "unit_minutes": 25,
+      "total_minutes": 180,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "phone_ok",
+      "source_id": "src_owasp",
+      "quality": 0.9,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://owasp.org/www-project-top-ten/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_auth_basics_short",
+      "skill_id": "auth_basics",
+      "title": "Authentication & API security basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_auth_basics_long",
+      "skill_id": "auth_basics",
+      "title": "Authentication & API security basics: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_testing_basics_short",
+      "skill_id": "testing_basics",
+      "title": "Automated testing basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_testing_basics_long",
+      "skill_id": "testing_basics",
+      "title": "Automated testing basics: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_docker_start",
+      "skill_id": "deployment_basics",
+      "title": "Docker: Get started",
+      "provider": "Docker",
+      "format": "interactive",
+      "unit_minutes": 25,
+      "total_minutes": 300,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_docker",
+      "quality": 0.85,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://docs.docker.com/get-started/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_deployment_basics_short",
+      "skill_id": "deployment_basics",
+      "title": "Deployment & Docker basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_deployment_basics_long",
+      "skill_id": "deployment_basics",
+      "title": "Deployment & Docker basics: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_portfolio_api_short",
+      "skill_id": "portfolio_api",
+      "title": "Backend portfolio project (API): short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_portfolio_api_long",
+      "skill_id": "portfolio_api",
+      "title": "Backend portfolio project (API): long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    }
+  ]
+}

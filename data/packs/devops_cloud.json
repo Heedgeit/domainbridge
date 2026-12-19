@@ -1,0 +1,1276 @@
+{
+  "domain_id": "devops_cloud",
+  "name": "DevOps and cloud",
+  "label": "DevOps and cloud",
+  "review_status": "UNREVIEWED: every value in this file is provisional until a practitioner in this field signs it off.",
+  "sources": [
+    {
+      "source_id": "src_expert",
+      "organisation": "Domain reviewer (to be assigned)",
+      "title": "Expert curation of entry-level requirements",
+      "source_type": "expert_curation",
+      "reliability": 0.65,
+      "dependency_group": "expert",
+      "url": null,
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "PROVISIONAL: replace with reviewed claims; add independent sources."
+    },
+    {
+      "source_id": "src_jobs_sample",
+      "organisation": "Job-posting sample (to be collected)",
+      "title": "20-30 entry-level postings for this role (to be collected)",
+      "source_type": "job_market_sample",
+      "reliability": 0.75,
+      "dependency_group": "jobs",
+      "url": null,
+      "date": null,
+      "last_checked": null,
+      "status": "pending",
+      "note": "Not yet collected, so excluded from corroboration counts until set to 'valid'."
+    },
+    {
+      "source_id": "src_youtube_live",
+      "organisation": "YouTube (live search)",
+      "title": "Live YouTube search results",
+      "source_type": "live_search",
+      "reliability": 0.55,
+      "dependency_group": "youtube",
+      "url": "https://www.youtube.com",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Candidates only, not reviewed. Quality is estimated from popularity and relevance."
+    },
+    {
+      "source_id": "src_gitbook",
+      "organisation": "Git",
+      "title": "Pro Git book",
+      "source_type": "official_docs",
+      "reliability": 0.9,
+      "dependency_group": "git",
+      "url": "https://git-scm.com/book",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_docker",
+      "organisation": "Docker",
+      "title": "Docker: Get started",
+      "source_type": "official_docs",
+      "reliability": 0.85,
+      "dependency_group": "docker",
+      "url": "https://docs.docker.com/get-started/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_otw",
+      "organisation": "OverTheWire",
+      "title": "OverTheWire wargames",
+      "source_type": "learning_platform",
+      "reliability": 0.75,
+      "dependency_group": "otw",
+      "url": "https://overthewire.org/wargames/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_k8s",
+      "organisation": "Kubernetes",
+      "title": "Kubernetes tutorials",
+      "source_type": "official_docs",
+      "reliability": 0.9,
+      "dependency_group": "k8s",
+      "url": "https://kubernetes.io/docs/tutorials/",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_ghactions",
+      "organisation": "GitHub",
+      "title": "GitHub Actions documentation",
+      "source_type": "official_docs",
+      "reliability": 0.9,
+      "dependency_group": "github",
+      "url": "https://docs.github.com/actions",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_terraform",
+      "organisation": "HashiCorp",
+      "title": "Terraform tutorials",
+      "source_type": "official_docs",
+      "reliability": 0.85,
+      "dependency_group": "terraform",
+      "url": "https://developer.hashicorp.com/terraform/tutorials",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_aws",
+      "organisation": "Amazon Web Services",
+      "title": "AWS Skill Builder",
+      "source_type": "vendor_training",
+      "reliability": 0.8,
+      "dependency_group": "aws",
+      "url": "https://skillbuilder.aws",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    },
+    {
+      "source_id": "src_gcloud",
+      "organisation": "Google Cloud",
+      "title": "Google Cloud Skills Boost",
+      "source_type": "vendor_training",
+      "reliability": 0.8,
+      "dependency_group": "gcloud",
+      "url": "https://www.cloudskillsboost.google",
+      "date": null,
+      "last_checked": null,
+      "status": "valid",
+      "note": "Verify the link and the content before the demo."
+    }
+  ],
+  "facts": [
+    {
+      "fact_id": "F_LINUX",
+      "domain_id": "devops_cloud",
+      "statement": "Linux and the command line are the daily working environment for DevOps and cloud roles.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_otw",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_NET",
+      "domain_id": "devops_cloud",
+      "statement": "Networking fundamentals are needed to troubleshoot almost every deployment problem.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_GIT",
+      "domain_id": "devops_cloud",
+      "statement": "Version control with Git is assumed in every engineering team.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_gitbook"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_DOCKER",
+      "domain_id": "devops_cloud",
+      "statement": "Containers are the standard way to package and ship applications.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_docker",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_CICD",
+      "domain_id": "devops_cloud",
+      "statement": "Automated build, test and deploy pipelines are the core DevOps deliverable.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_ghactions"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_CLOUD",
+      "domain_id": "devops_cloud",
+      "statement": "Cloud fundamentals on at least one major provider are expected, even for junior roles.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_aws",
+        "src_gcloud",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_MON",
+      "domain_id": "devops_cloud",
+      "statement": "Monitoring and logging basics are expected for anyone who deploys software.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_IAC",
+      "domain_id": "devops_cloud",
+      "statement": "Infrastructure as code and Kubernetes are common but usually learned on the job, so they are recommended.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_terraform",
+        "src_k8s"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    },
+    {
+      "fact_id": "F_PORT",
+      "domain_id": "devops_cloud",
+      "statement": "A repository showing an automated deployment is the best portfolio evidence.",
+      "type": "requirement",
+      "scope": "entry-level",
+      "source_ids": [
+        "src_expert",
+        "src_jobs_sample"
+      ],
+      "confidence": 0.6,
+      "version": 1,
+      "reviewed": false
+    }
+  ],
+  "skills": [
+    {
+      "skill_id": "linux_cli",
+      "name": "Linux & the command line",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        50
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Navigate, manage permissions and processes, and write a small shell script.",
+      "order": 1,
+      "askable": true,
+      "question_label": "the Linux command line",
+      "search_query": "Linux command line for beginners",
+      "concept": false
+    },
+    {
+      "skill_id": "networking_basics",
+      "name": "Networking fundamentals",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        60
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Explain IP addressing, DNS, ports and HTTP, and troubleshoot a connection.",
+      "order": 2,
+      "askable": true,
+      "question_label": "networking",
+      "search_query": "networking basics for DevOps beginners",
+      "concept": true
+    },
+    {
+      "skill_id": "git_basics",
+      "name": "Git & GitHub basics",
+      "hours_by_level": [
+        0,
+        4,
+        8,
+        16
+      ],
+      "prerequisites": [],
+      "completion_criteria": "Create a repository, commit, branch, merge and push to GitHub.",
+      "order": 3,
+      "askable": true,
+      "question_label": "Git",
+      "search_query": "Git and GitHub",
+      "concept": false
+    },
+    {
+      "skill_id": "scripting",
+      "name": "Scripting (Bash and Python)",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        60
+      ],
+      "prerequisites": [
+        {
+          "skill": "linux_cli",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Automate a repetitive task with a script that handles errors.",
+      "order": 4,
+      "askable": false,
+      "question_label": "Scripting (Bash and Python)",
+      "search_query": "Bash and Python scripting for DevOps",
+      "concept": false
+    },
+    {
+      "skill_id": "docker_containers",
+      "name": "Docker & containers",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        45
+      ],
+      "prerequisites": [
+        {
+          "skill": "linux_cli",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Containerise an app and run it with Docker Compose.",
+      "order": 5,
+      "askable": true,
+      "question_label": "Docker",
+      "search_query": "Docker tutorial for beginners",
+      "concept": false
+    },
+    {
+      "skill_id": "ci_cd",
+      "name": "CI/CD with GitHub Actions",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        45
+      ],
+      "prerequisites": [
+        {
+          "skill": "git_basics",
+          "min_level": 1
+        },
+        {
+          "skill": "docker_containers",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Build a pipeline that tests, builds and deploys an app on every push.",
+      "order": 6,
+      "askable": false,
+      "question_label": "CI/CD with GitHub Actions",
+      "search_query": "GitHub Actions CI/CD tutorial",
+      "concept": false
+    },
+    {
+      "skill_id": "cloud_fundamentals",
+      "name": "Cloud fundamentals (compute, storage, IAM)",
+      "hours_by_level": [
+        0,
+        12,
+        30,
+        60
+      ],
+      "prerequisites": [
+        {
+          "skill": "networking_basics",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Deploy a simple app on a major cloud's free tier and explain the services you used.",
+      "order": 7,
+      "askable": false,
+      "question_label": "Cloud fundamentals (compute, storage, IAM)",
+      "search_query": "cloud computing fundamentals AWS beginners",
+      "concept": true
+    },
+    {
+      "skill_id": "monitoring_basics",
+      "name": "Monitoring & logging",
+      "hours_by_level": [
+        0,
+        8,
+        20,
+        40
+      ],
+      "prerequisites": [
+        {
+          "skill": "linux_cli",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Set up logs and one alert for a running service and explain what it tells you.",
+      "order": 8,
+      "askable": false,
+      "question_label": "Monitoring & logging",
+      "search_query": "monitoring and logging basics Prometheus Grafana",
+      "concept": false
+    },
+    {
+      "skill_id": "iac_terraform",
+      "name": "Infrastructure as code (Terraform)",
+      "hours_by_level": [
+        0,
+        10,
+        25,
+        45
+      ],
+      "prerequisites": [
+        {
+          "skill": "cloud_fundamentals",
+          "min_level": 1
+        },
+        {
+          "skill": "linux_cli",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Provision a small environment from code and tear it down again.",
+      "order": 9,
+      "askable": false,
+      "question_label": "Infrastructure as code (Terraform)",
+      "search_query": "Terraform tutorial for beginners",
+      "concept": false
+    },
+    {
+      "skill_id": "kubernetes_basics",
+      "name": "Kubernetes basics",
+      "hours_by_level": [
+        0,
+        15,
+        35,
+        70
+      ],
+      "prerequisites": [
+        {
+          "skill": "docker_containers",
+          "min_level": 2
+        }
+      ],
+      "completion_criteria": "Deploy and expose an app on a local Kubernetes cluster.",
+      "order": 10,
+      "askable": false,
+      "question_label": "Kubernetes basics",
+      "search_query": "Kubernetes tutorial for beginners",
+      "concept": false
+    },
+    {
+      "skill_id": "portfolio_devops",
+      "name": "DevOps portfolio project",
+      "hours_by_level": [
+        0,
+        40,
+        80,
+        140
+      ],
+      "prerequisites": [
+        {
+          "skill": "ci_cd",
+          "min_level": 1
+        },
+        {
+          "skill": "docker_containers",
+          "min_level": 1
+        },
+        {
+          "skill": "cloud_fundamentals",
+          "min_level": 1
+        }
+      ],
+      "completion_criteria": "Publish a repository that deploys an app automatically, with documentation.",
+      "order": 11,
+      "askable": false,
+      "question_label": "DevOps portfolio project",
+      "search_query": "DevOps portfolio project",
+      "concept": false
+    }
+  ],
+  "roles": [
+    {
+      "role_id": "devops_engineer",
+      "name": "Junior DevOps / Cloud Engineer",
+      "aliases": [
+        "devops",
+        "devops engineer",
+        "cloud engineer",
+        "cloud computing",
+        "site reliability",
+        "sre",
+        "cloud"
+      ],
+      "summary": "Builds and runs the pipelines and cloud infrastructure that ship software reliably.",
+      "traits": {
+        "logic": 0.7,
+        "security": 0.4,
+        "data": 0.2,
+        "interactive": 0.1,
+        "empathy": 0.1
+      },
+      "advisory": "",
+      "family": "devops",
+      "family_label": "DevOps / cloud engineer",
+      "requirements": [
+        {
+          "skill_id": "linux_cli",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_LINUX"
+          ]
+        },
+        {
+          "skill_id": "networking_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_NET"
+          ]
+        },
+        {
+          "skill_id": "git_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_GIT"
+          ]
+        },
+        {
+          "skill_id": "scripting",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_LINUX"
+          ]
+        },
+        {
+          "skill_id": "docker_containers",
+          "target_level": 2,
+          "importance": "core",
+          "fact_ids": [
+            "F_DOCKER"
+          ]
+        },
+        {
+          "skill_id": "ci_cd",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_CICD"
+          ]
+        },
+        {
+          "skill_id": "cloud_fundamentals",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_CLOUD"
+          ]
+        },
+        {
+          "skill_id": "monitoring_basics",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_MON"
+          ]
+        },
+        {
+          "skill_id": "portfolio_devops",
+          "target_level": 1,
+          "importance": "core",
+          "fact_ids": [
+            "F_PORT"
+          ]
+        },
+        {
+          "skill_id": "iac_terraform",
+          "target_level": 1,
+          "importance": "recommended",
+          "fact_ids": [
+            "F_IAC"
+          ]
+        },
+        {
+          "skill_id": "kubernetes_basics",
+          "target_level": 1,
+          "importance": "recommended",
+          "fact_ids": [
+            "F_IAC"
+          ]
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "resource_id": "res_otw_do",
+      "skill_id": "linux_cli",
+      "title": "OverTheWire: Bandit wargame",
+      "provider": "OverTheWire",
+      "format": "interactive",
+      "unit_minutes": 20,
+      "total_minutes": 600,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_otw",
+      "quality": 0.75,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://overthewire.org/wargames/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_linux_cli_short",
+      "skill_id": "linux_cli",
+      "title": "Linux & the command line: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_linux_cli_long",
+      "skill_id": "linux_cli",
+      "title": "Linux & the command line: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_networking_basics_short",
+      "skill_id": "networking_basics",
+      "title": "Networking fundamentals: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_networking_basics_long",
+      "skill_id": "networking_basics",
+      "title": "Networking fundamentals: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_progit_do",
+      "skill_id": "git_basics",
+      "title": "Pro Git book (first chapters)",
+      "provider": "git-scm.com",
+      "format": "reading",
+      "unit_minutes": 25,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "offline_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_gitbook",
+      "quality": 0.9,
+      "confidence": 0.7,
+      "verified": false,
+      "url": "https://git-scm.com/book",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_git_basics_short",
+      "skill_id": "git_basics",
+      "title": "Git & GitHub basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_git_basics_long",
+      "skill_id": "git_basics",
+      "title": "Git & GitHub basics: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_scripting_short",
+      "skill_id": "scripting",
+      "title": "Scripting (Bash and Python): short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_scripting_long",
+      "skill_id": "scripting",
+      "title": "Scripting (Bash and Python): long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_docker_do",
+      "skill_id": "docker_containers",
+      "title": "Docker: Get started",
+      "provider": "Docker",
+      "format": "interactive",
+      "unit_minutes": 25,
+      "total_minutes": 300,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_docker",
+      "quality": 0.85,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://docs.docker.com/get-started/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_docker_containers_short",
+      "skill_id": "docker_containers",
+      "title": "Docker & containers: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_docker_containers_long",
+      "skill_id": "docker_containers",
+      "title": "Docker & containers: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_gha",
+      "skill_id": "ci_cd",
+      "title": "GitHub Actions documentation",
+      "provider": "GitHub",
+      "format": "reading",
+      "unit_minutes": 25,
+      "total_minutes": 300,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_ghactions",
+      "quality": 0.9,
+      "confidence": 0.65,
+      "verified": false,
+      "url": "https://docs.github.com/actions",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_ci_cd_short",
+      "skill_id": "ci_cd",
+      "title": "CI/CD with GitHub Actions: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_ci_cd_long",
+      "skill_id": "ci_cd",
+      "title": "CI/CD with GitHub Actions: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_aws",
+      "skill_id": "cloud_fundamentals",
+      "title": "AWS Skill Builder: cloud essentials",
+      "provider": "AWS",
+      "format": "interactive",
+      "unit_minutes": 30,
+      "total_minutes": 600,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_aws",
+      "quality": 0.8,
+      "confidence": 0.55,
+      "verified": false,
+      "url": "https://skillbuilder.aws",
+      "note": "Free accounts may ask for a payment card for identity; check before relying on it.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_gcloud",
+      "skill_id": "cloud_fundamentals",
+      "title": "Google Cloud Skills Boost: introductory content",
+      "provider": "Google Cloud",
+      "format": "interactive",
+      "unit_minutes": 30,
+      "total_minutes": 600,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_gcloud",
+      "quality": 0.8,
+      "confidence": 0.55,
+      "verified": false,
+      "url": "https://www.cloudskillsboost.google",
+      "note": "Free accounts may ask for a payment card for identity; check before relying on it.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_cloud_fundamentals_short",
+      "skill_id": "cloud_fundamentals",
+      "title": "Cloud fundamentals (compute, storage, IAM): short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_cloud_fundamentals_long",
+      "skill_id": "cloud_fundamentals",
+      "title": "Cloud fundamentals (compute, storage, IAM): long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "phone_ok",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_monitoring_basics_short",
+      "skill_id": "monitoring_basics",
+      "title": "Monitoring & logging: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_monitoring_basics_long",
+      "skill_id": "monitoring_basics",
+      "title": "Monitoring & logging: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_tf",
+      "skill_id": "iac_terraform",
+      "title": "Terraform tutorials",
+      "provider": "HashiCorp",
+      "format": "interactive",
+      "unit_minutes": 25,
+      "total_minutes": 420,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "low_laptop",
+      "source_id": "src_terraform",
+      "quality": 0.85,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://developer.hashicorp.com/terraform/tutorials",
+      "note": "Free accounts may ask for a payment card for identity; check before relying on it.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_iac_terraform_short",
+      "skill_id": "iac_terraform",
+      "title": "Infrastructure as code (Terraform): short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_iac_terraform_long",
+      "skill_id": "iac_terraform",
+      "title": "Infrastructure as code (Terraform): long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_k8s",
+      "skill_id": "kubernetes_basics",
+      "title": "Kubernetes tutorials",
+      "provider": "Kubernetes",
+      "format": "interactive",
+      "unit_minutes": 30,
+      "total_minutes": 600,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "light",
+      "device_needs": "standard_laptop",
+      "source_id": "src_k8s",
+      "quality": 0.9,
+      "confidence": 0.6,
+      "verified": false,
+      "url": "https://kubernetes.io/docs/tutorials/",
+      "note": "Duration and fit are estimates; verify before the demo.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_kubernetes_basics_short",
+      "skill_id": "kubernetes_basics",
+      "title": "Kubernetes basics: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_kubernetes_basics_long",
+      "skill_id": "kubernetes_basics",
+      "title": "Kubernetes basics: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_portfolio_devops_short",
+      "skill_id": "portfolio_devops",
+      "title": "DevOps portfolio project: short video series (pick a free playlist)",
+      "provider": "YouTube",
+      "format": "short_video",
+      "unit_minutes": 8,
+      "total_minutes": 240,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific playlist.",
+      "origin": "curated",
+      "published": null
+    },
+    {
+      "resource_id": "res_portfolio_devops_long",
+      "skill_id": "portfolio_devops",
+      "title": "DevOps portfolio project: long-form video course (pick a free course)",
+      "provider": "YouTube",
+      "format": "long_video_course",
+      "unit_minutes": 120,
+      "total_minutes": 360,
+      "chunkable": true,
+      "cost_usd": 0,
+      "connectivity": "download_ok",
+      "device_needs": "low_laptop",
+      "source_id": "src_expert",
+      "quality": 0.55,
+      "confidence": 0.45,
+      "verified": false,
+      "url": null,
+      "note": "PLACEHOLDER: choose a specific course.",
+      "origin": "curated",
+      "published": null
+    }
+  ]
+}
