@@ -6,13 +6,14 @@ and how they actually learn. A standard browser frontend (with the original Stre
 ## What it does
 
 - **Goal discovery** for people who don't know what they want: a warm conversation first, then optional guided cards that build on what they already shared, followed by 2-3 possible directions with reasons. Everyday cues include writing/copywriting, content creation, design, event planning, helping people, tracking results and practical problem-solving.
-- **10 domains**: data analytics, data science, AI engineering, web frontend, web backend (Python or JavaScript), UI/UX design, graphic design, cybersecurity (defence and offence), DevOps/cloud, digital marketing.
+- **16 domains**: data analytics, data science, AI engineering, web frontend, web backend, UI/UX design, graphic design, cybersecurity, DevOps/cloud, digital marketing, video editing, product management, business analysis, technical writing, software QA/testing, and no-code workflow automation. The six added packs are provisional and need practitioner and evidence review; they are not presented as validated job-market requirements.
 - **A feasible plan**: skills in order, a rhythm that fits the person (5-25 minute bites for short-burst learners, long blocks for others), real resources with links, and clear reasons for every choice. Concept-first or practice-first learners get steps that start the way they prefer.
-- **More sources**: live YouTube videos (links checked), curated courses, social "quick explainer" search links (TikTok, Instagram, X, Facebook, DEV), and curated creators.
+- **More sources**: direct resource links from domain packs, optional live YouTube recommendations when `YOUTUBE_API_KEY` is configured, social quick-explainer searches, and curated creators. Live YouTube videos are API-returned direct links, not guaranteed to remain available or reviewed; results are filtered to 5–15 minutes. Curated links and search links remain as fallback when live search is unavailable or has no matching videos.
 - **Calendar**: download a standard `.ics` file; every session has an alarm. Works in Google, Apple and Outlook calendars.
 - **Voice**: speak your answers (Groq Whisper) and hear replies (free text-to-speech, English). Starting a recording or sending a reply stops current speech; a stop control is also available.
 - **Community**: free communities matched to the domain and country, plus a DomainBridge community (nickname + PIN sign-in, a home group per domain, study-buddy matching).
-- **Progress tracking**: log study time, mark steps complete, and see percent done, weekly minutes, streak and whether you're ahead, on track or behind. Plans and progress are saved to a free nickname + PIN account (the profile can stay private) and restored on any device.
+- **Progress tracking**: a visual progress view shows plan completion, credited hours, weekly minutes, streak, pace, per-skill progress, and self-reported skill levels. A brief starting-level check updates estimates from the learner's choices; it is not a validated exam. Log study time and mark steps complete with a private nickname + PIN account.
+- **Plan export**: download the learning plan as Markdown with schedule estimates, completion criteria, and resource links; it opens in VS Code or another text editor.
 - **Telegram companion (free, optional)**: members who link Telegram get study-buddy invitations with Accept/Decline buttons, session reminders with Done/Snooze/Skip, and the weekly prompt is posted in the home groups. It is a notifier for the community, not a second chat app.
 - **Agents**: Guide (interviews and discovery), Planner, Scout and Verifier (a LangGraph state graph), and a Coach (weekly check-in that adapts the plan to what the learner actually did).
 
@@ -109,6 +110,6 @@ core/progress.py     progress monitoring   core/diagnostics.py   the setup check
 core/schedule.py     slots and .ics     core/voice.py       speech-to-text and text-to-speech
 core/notifications.py  scheduled reminders and prompts   channels/telegram.py   Telegram companion   run_telegram.py
 core/decision.py, pathway.py, questions.py, context*.py, live_resources.py, linkcheck.py, storage.py, audit.py, packcheck.py
-data/packs/*.json    10 domain packs    data/community.json   directory and home groups
+data/packs/*.json    16 domain packs    data/community.json   directory and home groups
 tools/draft_pack.py  pack-builder agent   tools/setup_group.py  real Telegram community group   docs/   setup guides   tests/   the test suite
 ```

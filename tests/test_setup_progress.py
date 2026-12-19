@@ -184,6 +184,9 @@ def test_progress_needs_an_account_then_saves_logs_and_restores_the_plan_later()
         if not r.choices or not r.choices[0].id.startswith("ans:"):
             break
         r = e.on_choice(s, r.choices[0].id)
+    download = e.on_choice(s, "plan:download")
+    assert download.attachments and download.attachments[0].filename == "domainbridge-learning-plan.md"
+    assert b"# Learning plan:" in download.attachments[0].data and b"Complete when:" in download.attachments[0].data
     r = e.on_choice(s, "progress")
     assert {c.id for c in r.choices} == {"community:join", "community:signin", "menu"} and "nickname and PIN" in r.messages[0]
     e.on_choice(s, "community:join"); e.on_text(s, "Ada_01"); e.on_text(s, "1234"); e.on_choice(s, "community:vis:no")
@@ -202,6 +205,31 @@ def test_progress_needs_an_account_then_saves_logs_and_restores_the_plan_later()
     assert e.progress_data(t)["steps"][0]["status"] == "done" and any("Progress:" in m for m in r.messages)
     e.on_choice(t, "community:leave")
     assert e.storage.load_profile("m:ada_01") is None and e.storage.completed_skills("m:ada_01") == set()      # leaving deletes everything
+
+
+def test_skill_check_records_self_assessed_levels_and_updates_saved_plan():
+    e = Engine(provider=RulesProvider(), storage=Storage(":memory:"))
+    s = e.open("web:skill-check", "web")
+    r = e.on_text(s, "I want to be a frontend developer in 8 months, about 10 hours a week, no budget, unreliable internet, old laptop.")
+    for _ in range(12):
+        if s.pathway:
+            break
+        answer = next((c for c in r.choices if c.id.startswith("ans:")), None)
+        if not answer:
+            break
+        r = e.on_choice(s, answer.id)
+    e.on_choice(s, "community:join"); e.on_text(s, "Learner02"); e.on_text(s, "5678"); e.on_choice(s, "community:vis:no")
+    r = e.on_choice(s, "progress:test")
+    assert s.pending["kind"] == "progress_test" and "self-assessment" in r.messages[0]
+    assert {c.id for c in r.choices} == {"progress:rate:0", "progress:rate:1", "progress:rate:2", "progress:rate:3"}
+    skills = list(s.pending["skills"])
+    for index, level in enumerate((2, 1, 3)):
+        r = e.on_choice(s, f"progress:rate:{level}")
+        if index < len(skills) - 1:
+            assert s.pending["kind"] == "progress_test"
+    assert s.pending is None and "self-reported estimates" in r.messages[-1]
+    assert [s.store.values()[f"skill:{sid}"] for sid in skills] == [2, 1, 3]
+    assert e.storage.load_profile("m:learner02")
 
 
 def test_private_members_are_not_offered_as_buddies():

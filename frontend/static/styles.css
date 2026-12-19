@@ -58,6 +58,27 @@ body{font-size:16px;background:radial-gradient(ellipse at 75% 10%,#e8f0e7 0,tran
 .journey-open .content-grid{grid-template-columns:minmax(0,1.6fr) minmax(280px,.72fr);max-width:1500px;gap:28px}
 .journey-open .journey-panel{display:block;border-left:1px solid #e6eae5;padding-left:24px}
 .sidebar-scrim{display:none}
+.progress-card{margin-top:15px;padding:18px;background:#fff;border:1px solid #e5ebe5;border-radius:14px;box-shadow:0 8px 24px #28463807}
+.progress-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.progress-card-head h3{font:700 19px var(--serif);margin:5px 0 0}
+.progress-percent{font:800 26px var(--serif);color:var(--green)}
+.progress-track{height:9px;border-radius:99px;background:#edf1ed;overflow:hidden}
+.progress-track>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#45a376,#1b7051);border-radius:inherit;transition:width .35s ease}
+.progress-hint{font-size:12px;color:#748078;line-height:1.5;margin:10px 0 14px}
+.progress-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.progress-stats>div{padding:10px;background:#f6f8f5;border-radius:9px;min-width:0}
+.progress-stats strong{display:block;color:#2a6549;font-size:14px}
+.progress-stats span{display:block;margin-top:4px;color:#829087;font-size:10px}
+.progress-steps{display:grid;gap:10px;margin-top:14px}
+.progress-step{padding:10px 0;border-top:1px solid #edf0ec}
+.progress-step-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:7px}
+.progress-step-head strong{font-size:11px;color:#415148}
+.progress-step-head span{font-size:9px;color:#63806d;background:#eef4ef;padding:4px 7px;border-radius:20px;white-space:nowrap}
+.step-progress-track{height:6px}
+.progress-step small{display:block;color:#8a968e;font-size:9px;margin-top:5px;text-transform:capitalize}
+.skill-check-button{width:100%;margin-top:14px;border:1px solid #bfd5c4;background:#eef7f0;color:#236547;border-radius:9px;padding:11px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.skill-check-button:hover:not(:disabled){background:#e2f1e5}
+.skill-check-button:disabled{opacity:.48;cursor:not-allowed}
 #stop-speaking{margin-left:auto}#voice-toggle{margin-left:0}
 @media(max-width:850px){.sidebar{width:62px}.main-area{margin-left:62px}.sidebar-expanded .sidebar{width:225px}.sidebar-expanded .main-area{margin-left:225px}.journey-open .content-grid{grid-template-columns:minmax(0,1.3fr) minmax(250px,.8fr);gap:18px}.journey-open .journey-panel{padding-left:17px}}
 @media(max-width:640px){.sidebar{display:none}.main-area,.sidebar-expanded .main-area{margin-left:0;padding-inline:15px}.sidebar-expanded .sidebar{display:flex;position:fixed;inset:0 auto 0 0;width:min(280px,84vw);padding:22px 18px;z-index:12;box-shadow:15px 0 40px #15251d24}.sidebar-expanded .sidebar .brand{justify-content:flex-start}.sidebar-expanded .sidebar .brand>span:last-child,.sidebar-expanded .sidebar .sidebar-label,.sidebar-expanded .sidebar .nav-text,.sidebar-expanded .sidebar .model-card>div,.sidebar-expanded .sidebar .sidebar-reset span,.sidebar-expanded .sidebar .sidebar-foot>span:last-child{display:block}.sidebar-expanded .sidebar .nav-item{justify-content:flex-start;padding:12px}.sidebar-expanded .sidebar .model-card{justify-content:flex-start;padding:13px 11px}.sidebar-expanded .sidebar .sidebar-reset{text-align:left}.sidebar-expanded .sidebar .sidebar-foot{justify-content:flex-start}.sidebar-expanded .sidebar-scrim{display:block;position:fixed;inset:0;z-index:11;border:0;background:#14201966}.topbar{height:60px;gap:8px}.topbar-leading{gap:9px}.top-actions{gap:6px}.secure-label{display:none}.panel-toggle{min-height:34px;padding:0 9px;font-size:11px}.journey-toggle .toggle-label{display:none}.content-grid,.journey-open .content-grid{grid-template-columns:minmax(0,1fr);margin-top:16px;gap:16px}.journey-open .journey-panel{border:0;border-top:1px solid #e6eae5;padding:17px 0 0}.chat-card{min-height:66vh}.messages{min-height:27vh;max-height:42vh}.conversation-heading{margin-bottom:12px}.guide-orb{display:none}.page-footer{margin-top:18px}}
