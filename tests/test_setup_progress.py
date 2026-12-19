@@ -43,6 +43,21 @@ def test_router_remembers_the_providers_own_message(tmp_path):
     assert r.chat("s", "u") is None and "Invalid API Key" in r.last_error and "401" in r.last_error
 
 
+def test_router_fails_over_when_a_reasoning_model_returns_empty_content(tmp_path):
+    seen = []
+
+    def transport(url, headers, payload, timeout):
+        seen.append((payload["model"], payload["max_tokens"]))
+        content = None if payload["model"] == "reasoning-model" else "OK"
+        return {"choices": [{"message": {"content": content}}]}
+
+    r = LLMRouter(keys={"groq": "k"}, models={"groq": "reasoning-model,working-model"}, transport=transport,
+                  usage_path=tmp_path / "u.json", cache_path=tmp_path / "c.json")
+    assert r.chat("s", "u", max_tokens=128) == "OK"
+    assert seen == [("reasoning-model", 128), ("working-model", 128)]
+    assert "empty chat response" in r.errors["groq:reasoning-model"]
+
+
 # ------------------------------------------------------------------ setup check
 def test_setup_check_reports_pass_fail_skip_with_fixes(tmp_path):
     ok = router(tmp_path, lambda u, h, p, t: {"choices": [{"message": {"content": "OK"}}]})

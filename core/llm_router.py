@@ -153,6 +153,8 @@ class LLMRouter:
                 try:
                     data = self.transport(self.base_urls[provider] + "/chat/completions", {"Authorization": f"Bearer {self.keys[provider]}"}, payload, self.timeout)
                     text = data["choices"][0]["message"]["content"]
+                    if not isinstance(text, str) or not text.strip():
+                        raise ValueError("Groq returned an empty chat response")
                     self._count(key)
                     self.last_endpoint = key
                     if use_cache and text:
