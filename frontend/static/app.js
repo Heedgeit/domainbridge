@@ -1,0 +1,118 @@
+const $ = (selector) => document.querySelector(selector);
+const sessionKey = 'domainbridge-session';
+let state = null;
+let busy = false;
+let toastTimer;
+
+function escapeText(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+function safeUrl(value) {
+  try { const url = new URL(value, window.location.origin); return ['http:', 'https:'].includes(url.protocol) ? url.href : ''; }
+  catch { return ''; }
+}
+function toast(message) {
+  const el = $('#toast'); el.textContent = message; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3300);
+}
+function appendMessage(text, type='assistant') {
+  if (!text) return;
+  const row = document.createElement('div'); row.className = `message ${type}`; row.textContent = text;
+  $('#messages').appendChild(row); $('#messages').scrollTop = $('#messages').scrollHeight;
+}
+function renderChoices(choices) {
+  const box = $('#choices'); box.replaceChildren();
+  (choices || []).forEach((choice) => {
+    const button = document.createElement('button'); button.type = 'button'; button.className = 'choice-button';
+    button.textContent = choice.label; button.addEventListener('click', () => perform('/api/choice', {choice_id: choice.id})); box.appendChild(button);
+  });
+}
+function renderPathway(pathway) {
+  const empty = $('#pathway-empty'), content = $('#pathway-content'), status = $('#plan-status');
+  content.replaceChildren();
+  if (!pathway) { empty.classList.remove('hidden'); content.classList.add('hidden'); status.textContent = 'WAITING FOR YOU'; status.classList.remove('ready'); return; }
+  empty.classList.add('hidden'); content.classList.remove('hidden'); status.textContent = pathway.feasible ? 'YOUR PLAN IS READY' : 'PLAN NEEDS A TWEAK'; status.classList.add('ready');
+  const summary = document.createElement('section'); summary.className = 'summary-card';
+  const duration = Number(pathway.weeks_needed || 0);
+  const rhythm = pathway.session_plan || {};
+  const cadence = rhythm.style === 'daily micro-sessions' ? `About ${rhythm.minutes_per_day} minutes a day, ${rhythm.days_per_week} days a week.` : `${rhythm.sessions_per_week || 'A few'} sessions a week of about ${rhythm.session_minutes || 45} minutes.`;
+  summary.innerHTML = `<h3 class="summary-title">${escapeText(pathway.role_name)}</h3><div class="summary-sub">${pathway.feasible ? 'This pathway fits' : 'This pathway currently needs'} your timeframe · ${duration} weeks estimated</div><div class="metrics"><div class="metric"><strong>${escapeText(Math.round(pathway.core_hours || 0))}</strong><span>Core hours</span></div><div class="metric"><strong>${escapeText(Math.round((pathway.confidence || 0)*100))}%</strong><span>Confidence</span></div><div class="metric"><strong>${escapeText(pathway.risk_level)}/3</strong><span>Risk level</span></div></div><p class="rhythm">✦ &nbsp;${escapeText(cadence)}</p>`;
+  content.appendChild(summary);
+  if (pathway.advisory) { const note = document.createElement('div'); note.className = 'advisory'; note.textContent = pathway.advisory; content.appendChild(note); }
+  (pathway.steps || []).forEach((step, i) => {
+    const card = document.createElement('article'); card.className = 'step-card';
+    const head = document.createElement('div'); head.className = 'step-head';
+    head.innerHTML = `<span class="step-index">${String(i+1).padStart(2,'0')}</span><div><h3>${escapeText(step.skill_name)}${step.beyond_timeframe ? ' · Later' : ''}</h3><small>Weeks ${escapeText(step.start_week)}–${escapeText(step.end_week)} · ${escapeText(Math.round(step.hours || 0))} study hours</small></div>`;
+    card.appendChild(head);
+    const body = document.createElement('div'); body.className = 'step-body';
+    const resource = step.resource;
+    if (resource) {
+      const href = safeUrl(resource.url);
+      const title = href ? `<a href="${escapeText(href)}" target="_blank" rel="noopener noreferrer">${escapeText(resource.title)} ↗</a>` : escapeText(resource.title);
+      body.innerHTML += `<p><span class="resource-label">Start here:</span> ${title} <span class="muted">· ${escapeText(resource.provider || '')}</span></p>`;
+      if (step.study_note) body.innerHTML += `<p>${escapeText(step.study_note)}</p>`;
+    } else body.innerHTML += '<p>No single resource meets all your constraints yet — try the alternatives below.</p>';
+    if (step.completion_criteria) body.innerHTML += `<p><span class="resource-label">You’re ready to move on when:</span> ${escapeText(step.completion_criteria)}</p>`;
+    const links = [...(step.alternatives || []), ...(step.search_links || [])].slice(0, 3);
+    links.forEach((item) => { const href = safeUrl(item.url); if (href) body.innerHTML += `<p><a href="${escapeText(href)}" target="_blank" rel="noopener noreferrer">${escapeText(item.title || item.label || 'More learning resources')} ↗</a></p>`; });
+    card.appendChild(body);
+    const foot = document.createElement('div'); foot.className = 'step-foot'; foot.textContent = step.beyond_timeframe ? 'Optional stretch goal' : 'One focused step at a time'; card.appendChild(foot);
+    content.appendChild(card);
+  });
+  (pathway.notes || []).forEach((text) => { const note=document.createElement('div'); note.className='summary-sub'; note.textContent=text; content.appendChild(note); });
+}
+function update(stateData, append=true) {
+  state = stateData;
+  if (state.session_id) localStorage.setItem(sessionKey, state.session_id);
+  if (append) (state.messages || []).forEach((message) => appendMessage(message));
+  if (append && state.voice_replies && state.messages?.length && 'speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(state.messages.join('. '));
+    utterance.lang = 'en-NG'; window.speechSynthesis.speak(utterance);
+  }
+  renderChoices(state.choices);
+  renderPathway(state.pathway);
+  $('#crumb-goal').textContent = state.goal?.name || 'Find your direction';
+  const known = $('#known-items'); known.replaceChildren();
+  (state.known || []).forEach((item) => { const chip=document.createElement('span'); chip.className='known-chip'; chip.innerHTML=`${escapeText(item.label)} <b>${escapeText(item.value)}</b>`; known.appendChild(chip); });
+  $('#context-count').textContent = String((state.known || []).length);
+  if (!state.known?.length) { const empty=document.createElement('span'); empty.className='muted'; empty.textContent='Your answers will appear here as we chat.'; known.appendChild(empty); }
+  const model = state.model || {};
+  $('#model-name').textContent = model.enabled ? 'Groq key configured' : 'Rule-based guide';
+  $('#model-detail').textContent = model.enabled ? `${model.used_today}/${model.daily_budget} model calls today` : 'Set GROQ_API_KEY to enable AI';
+  $('#typing-status').textContent = model.enabled ? 'Your answers are used to personalize your plan' : 'You can explore without an API key';
+  $('#voice-toggle').classList.toggle('on', Boolean(state.voice_replies));
+}
+async function perform(endpoint, payload) {
+  if (busy || !state?.session_id) return;
+  busy = true; document.body.classList.add('loading');
+  try {
+    const response = await fetch(endpoint, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:state.session_id,...payload})});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || 'Something went wrong. Please try again.');
+    update(data);
+  } catch (error) { toast(error.message || 'Could not connect to DomainBridge.'); }
+  finally { busy=false; document.body.classList.remove('loading'); $('#message-input').focus(); }
+}
+$('#composer').addEventListener('submit', (event) => {
+  event.preventDefault(); const input=$('#message-input'); const text=input.value.trim();
+  if (!text || busy) return; appendMessage(text,'user'); input.value=''; input.style.height='auto'; perform('/api/message',{text});
+});
+$('#message-input').addEventListener('input', (event) => { const el=event.currentTarget; el.style.height='auto'; el.style.height=`${Math.min(el.scrollHeight,100)}px`; });
+$('#message-input').addEventListener('keydown',(event)=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();$('#composer').requestSubmit();}});
+$('#voice-toggle').addEventListener('click', async () => {
+  if (!state?.session_id) return;
+  const next = !state.voice_replies;
+  await perform('/api/choice',{choice_id:`voice:${next?'on':'off'}`});
+});
+$('#reset-button').addEventListener('click',()=>{localStorage.removeItem(sessionKey);window.location.reload();});
+$('#nav-chat').addEventListener('click',()=>$('#message-input').focus());
+$('#mobile-menu').addEventListener('click',()=>document.querySelector('.journey-panel').scrollIntoView({behavior:'smooth'}));
+
+(async function start() {
+  try {
+    const sid=localStorage.getItem(sessionKey);
+    const response=await fetch(`/api/session${sid?`?session_id=${encodeURIComponent(sid)}`:''}`);
+    const data=await response.json(); update(data);
+  } catch { toast('Could not reach the app server. Check that the local server is running.'); }
+})();

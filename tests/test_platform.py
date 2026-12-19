@@ -453,6 +453,11 @@ def test_reminders_for_linked_members_are_scheduled_sent_and_tracked():
 def test_weekly_prompt_goes_to_configured_home_groups_once_per_monday():
     from core import notifications
     e, bot, sent = telegram_setup()
+    # Use an isolated fixture: the checked-in community directory may contain live
+    # group/topic ids, but this test is about the one group configured below.
+    for home in e.community.homes.values():
+        home["telegram_chat_id"] = ""
+        home["telegram_topic_id"] = ""
     e.community.homes["web_frontend"]["telegram_chat_id"] = "-100123"
     monday = datetime(2026, 12, 14, 9, 0, tzinfo=timezone.utc).timestamp()
     out = []

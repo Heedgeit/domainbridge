@@ -197,6 +197,12 @@ def test_auto_mode_and_a_failed_model_list_fall_back_gracefully(tmp_path):
                    usage_path=tmp_path / "u2.json", cache_path=tmp_path / "c2.json")
     assert r2.chat("s", "u") == "OK" and [m for _, m in r2.chain] == ["a", "b"] and "1010" in r2.last_error      # the configured list still works
 
+    # Auto mode must also keep working when Groq's model catalogue is inaccessible.
+    r3 = LLMRouter(keys={"groq": "k"}, models={"groq": "auto"},
+                   transport=lambda u, h, p, t: {"choices": [{"message": {"content": "OK"}}]},
+                   getter=broken, discover=True, usage_path=tmp_path / "u3.json", cache_path=tmp_path / "c3.json")
+    assert r3.chat("s", "u") == "OK" and r3.chain and "1010" in r3.last_error
+
 
 def test_the_setup_check_lists_the_models_it_is_using(tmp_path):
     listing = {"data": [{"id": "openai/gpt-oss-20b"}]}

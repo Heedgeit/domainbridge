@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>DomainBridge — your path into tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="DomainBridge home"><span class="brand-mark">D<span>↗</span></span><span>domainbridge<small>YOUR NEXT CHAPTER</small></span></a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <button class="nav-item active" id="nav-chat"><span class="nav-icon">✳</span> Your guide</button>
+      <a class="nav-item" href="#journey"><span class="nav-icon">▤</span> Learning plan</a>
+      <div class="sidebar-spacer"></div>
+      <div class="model-card"><span class="live-dot"></span><div><strong id="model-name">Connecting…</strong><small id="model-detail">Checking your AI setup</small></div></div>
+      <button class="sidebar-reset" id="reset-button">↺ <span>Start a new conversation</span></button>
+      <div class="sidebar-foot"><span class="avatar">DB</span><span><strong>Your private workspace</strong><small>No account needed to explore</small></span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div class="crumb">YOUR GUIDE <span>/</span> <strong id="crumb-goal">Find your direction</strong></div><div class="top-actions"><span class="secure-label"><span>◈</span> Your answers stay private</span><button class="mobile-menu" id="mobile-menu" aria-label="Toggle menu">☰</button></div></header>
+      <div class="content-grid">
+        <section class="conversation-panel">
+          <div class="conversation-heading"><div><div class="eyebrow">A LITTLE CLARITY GOES A LONG WAY</div><h1>Find your path<br><em>into tech.</em></h1><p>Let's make a plan that works for your life, not just on paper.</p></div><div class="guide-orb" aria-hidden="true"><span>✳</span></div></div>
+          <div class="chat-card">
+            <div class="chat-top"><span class="assistant-avatar">✳</span><div><strong>Your DomainBridge guide</strong><small><span class="live-dot"></span> Here to help, at your pace</small></div><button class="icon-button" id="voice-toggle" title="Toggle spoken replies" aria-label="Toggle voice replies">◖</button></div>
+            <div class="messages" id="messages" aria-live="polite"></div>
+            <div class="choice-list" id="choices"></div>
+            <form class="composer" id="composer"><textarea id="message-input" rows="1" placeholder="Tell me what you're hoping to do…" aria-label="Your message"></textarea><button class="send-button" type="submit" aria-label="Send message">↑</button></form>
+            <div class="composer-foot"><span>↵ Send your message</span><span id="typing-status">A good plan starts with a conversation</span></div>
+          </div>
+          <div class="privacy-note"><span>✦</span> No pressure to have it all figured out. We'll work it out together.</div>
+        </section>
+
+        <aside class="journey-panel" id="journey">
+          <div class="journey-header"><div><div class="eyebrow">BUILT AROUND YOU</div><h2>Your learning path</h2></div><span class="plan-status" id="plan-status">WAITING FOR YOU</span></div>
+          <div id="pathway-empty" class="empty-plan"><div class="empty-illustration"><span>✦</span><span>⌁</span><span>↗</span><div>◎</div></div><h3>Your next step is closer than you think.</h3><p>Tell your guide what interests you. Your personal pathway will take shape right here.</p><div class="empty-points"><span>01 <b>Your goal</b></span><span>02 <b>Your reality</b></span><span>03 <b>Your plan</b></span></div></div>
+          <div id="pathway-content" class="pathway-content hidden"></div>
+          <div class="context-card" id="context-card"><div class="context-title"><span>✧</span> WHAT YOUR GUIDE KNOWS <span class="context-count" id="context-count">0</span></div><div id="known-items" class="known-items"><span class="muted">Your answers will appear here as we chat.</span></div></div>
+          <div class="side-note"><span>✦</span><p><strong>Made for real life.</strong> Your plan adapts to your time, budget, internet and the way you learn best.</p></div>
+        </aside>
+      </div>
+      <footer class="page-footer"><span>DOMAINBRIDGE <b>·</b> SMALL STEPS. REAL MOMENTUM.</span><a href="https://github.com/Heedgeit/domainbridge" target="_blank" rel="noreferrer">Open source <span>↗</span></a></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

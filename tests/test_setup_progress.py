@@ -237,6 +237,11 @@ def test_weekly_prompts_go_to_each_domains_own_topic_in_the_shared_group(tmp_pat
     from core.community import Community
     path = tmp_path / "community.json"
     data = json.loads(open(config.COMMUNITY_PATH).read())
+    # Live community config can contain additional topic ids; keep this fixture
+    # intentionally scoped to announcements and the two topics under test.
+    for domain_id, home in data["homes"].items():
+        if domain_id not in {"all", "web_frontend", "cybersecurity"}:
+            home["telegram_topic_id"] = ""
     data["homes"]["all"].update({"telegram": "https://t.me/+x", "telegram_chat_id": "-1009876", "telegram_topic_id": "11"})
     data["homes"]["web_frontend"]["telegram_topic_id"] = "22"
     data["homes"]["cybersecurity"]["telegram_topic_id"] = "33"
