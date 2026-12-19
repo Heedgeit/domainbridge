@@ -1,7 +1,7 @@
 # DomainBridge (web app MVP, free tier)
 
 Helps people find a path into tech and builds a plan that fits their real life: time, budget, internet, device, electricity,
-and how they actually learn. One Streamlit web app, Groq as the only language model, everything on free tiers.
+and how they actually learn. A standard browser frontend (with the original Streamlit UI still available), Groq as the only language model, and free-tier-first services.
 
 ## What it does
 
@@ -16,20 +16,26 @@ and how they actually learn. One Streamlit web app, Groq as the only language mo
 - **Telegram companion (free, optional)**: members who link Telegram get study-buddy invitations with Accept/Decline buttons, session reminders with Done/Snooze/Skip, and the weekly prompt is posted in the home groups. It is a notifier for the community, not a second chat app.
 - **Agents**: Guide (interviews and discovery), Planner, Scout and Verifier (a LangGraph state graph), and a Coach (weekly check-in that adapts the plan to what the learner actually did).
 
-## Run it
+## Run it locally
 
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env                                     # then add the keys you have
-streamlit run app_streamlit.py
-python run_telegram.py        # optional second terminal: the Telegram companion (needs TELEGRAM_BOT_TOKEN)
-python -m pytest -q tests
-python check_setup.py            # proves each key and service works
+cp .env.example .env                                     # add GROQ_API_KEY for Groq-powered features
+uvicorn frontend.server:app --reload --host 0.0.0.0 --port 8000
 ```
 
-It runs with **no keys** (rule-based, curated resources, YouTube search links). Add `GROQ_API_KEY` for better reading of free text,
-video rating and voice input, and `YOUTUBE_API_KEY` for live video recommendations (free key from Google Cloud: enable "YouTube Data API v3").
+Open **http://localhost:8000** in your browser (or VS Code's Simple Browser). The standard HTML/CSS/JavaScript frontend is served by a small FastAPI adapter and uses the same conversation engine and planning logic as before. It has no Node/npm build step. Your `.env` stays on the backend; the Groq key is never sent to the browser. The existing Streamlit interface is still available with `streamlit run app_streamlit.py`.
+
+Optional commands:
+
+```bash
+python run_telegram.py        # second terminal: the Telegram companion (needs TELEGRAM_BOT_TOKEN)
+python -m pytest -q tests
+python check_setup.py         # tests your configured keys and services
+```
+
+The app runs with **no keys** (rule-based guide, curated resources, YouTube search links). Add `GROQ_API_KEY` for model-assisted free-text understanding and voice input. `GROQ_MODELS=auto` asks Groq which models are enabled for your key; if model discovery is blocked, the router tries the comma-separated `GROQ_FALLBACK_MODELS` list instead. If Groq still fails, run `python check_setup.py` for the provider error and next steps. Add `YOUTUBE_API_KEY` for live video recommendations (free key from Google Cloud: enable "YouTube Data API v3").
 
 ### Built for the free tier
 
@@ -94,8 +100,9 @@ Every pack is **provisional** (`reviewed: false`). Data analytics is your field;
 ## Layout
 
 ```
-app_streamlit.py     the web app (thin adapter)         build.py   wires everything from .env
-core/engine.py       conversation engine (Guide agent)  core/agents.py   Planner, Scout, Verifier on LangGraph
+frontend/            standard HTML/CSS/JS frontend + FastAPI API   app_streamlit.py   alternate UI
+build.py             wires everything from .env         core/engine.py   conversation engine (Guide agent)
+core/agents.py       Planner, Scout, Verifier on LangGraph
 core/llm_router.py   Groq free-tier router: model rotation, per-model quotas, cache, budget
 core/discovery.py    goal discovery     core/community.py   directory, sign-in, study buddies
 core/progress.py     progress monitoring   core/diagnostics.py   the setup check

@@ -43,6 +43,21 @@ def test_router_remembers_the_providers_own_message(tmp_path):
     assert r.chat("s", "u") is None and "Invalid API Key" in r.last_error and "401" in r.last_error
 
 
+def test_router_fails_over_when_a_reasoning_model_returns_empty_content(tmp_path):
+    seen = []
+
+    def transport(url, headers, payload, timeout):
+        seen.append((payload["model"], payload["max_tokens"]))
+        content = None if payload["model"] == "reasoning-model" else "OK"
+        return {"choices": [{"message": {"content": content}}]}
+
+    r = LLMRouter(keys={"groq": "k"}, models={"groq": "reasoning-model,working-model"}, transport=transport,
+                  usage_path=tmp_path / "u.json", cache_path=tmp_path / "c.json")
+    assert r.chat("s", "u", max_tokens=128) == "OK"
+    assert seen == [("reasoning-model", 128), ("working-model", 128)]
+    assert "empty chat response" in r.errors["groq:reasoning-model"]
+
+
 # ------------------------------------------------------------------ setup check
 def test_setup_check_reports_pass_fail_skip_with_fixes(tmp_path):
     ok = router(tmp_path, lambda u, h, p, t: {"choices": [{"message": {"content": "OK"}}]})
@@ -237,6 +252,11 @@ def test_weekly_prompts_go_to_each_domains_own_topic_in_the_shared_group(tmp_pat
     from core.community import Community
     path = tmp_path / "community.json"
     data = json.loads(open(config.COMMUNITY_PATH).read())
+    # Live community config can contain additional topic ids; keep this fixture
+    # intentionally scoped to announcements and the two topics under test.
+    for domain_id, home in data["homes"].items():
+        if domain_id not in {"all", "web_frontend", "cybersecurity"}:
+            home["telegram_topic_id"] = ""
     data["homes"]["all"].update({"telegram": "https://t.me/+x", "telegram_chat_id": "-1009876", "telegram_topic_id": "11"})
     data["homes"]["web_frontend"]["telegram_topic_id"] = "22"
     data["homes"]["cybersecurity"]["telegram_topic_id"] = "33"
