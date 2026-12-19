@@ -173,14 +173,13 @@ def test_discovery_conversation_for_someone_who_does_not_know():
     e = make_engine()
     s = e.open("tg:2", "telegram")
     r = e.on_text(s, "I'm not sure what I want to do")
-    assert r.choices and r.choices[0].id.startswith("disc:")
-    for _ in range(8):
-        if not r.choices or not r.choices[0].id.startswith("disc:"):
-            break
-        r = e.on_choice(s, r.choices[0].id)
-    assert any(c.id.startswith("rec:") for c in r.choices)
-    r = e.on_choice(s, r.choices[0].id)
-    assert s.store.goal_role or s.pending                                      # a goal, or a language/side choice to make
+    assert s.pending == {"kind": "discover_chat", "stage": "permission"}
+    assert "many different kinds" in r.messages[0]
+    assert r.choices[0].id == "discover:continue"
+    r = e.on_choice(s, "discover:continue")
+    assert s.pending == {"kind": "discover_chat", "stage": "interest"}
+    assert "What are some things you enjoy doing" in r.messages[0]
+    assert not any(c.id.startswith("disc:") for c in r.choices)
 
 
 def test_typed_answers_and_corrections_update_the_plan():

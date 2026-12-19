@@ -9,14 +9,16 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+import base64
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from build import build_engine
-from core import config
+from core import config, voice
 from core.engine import Engine, Reply, Session
+from core.llm_router import LLMRouter
 
 app = FastAPI(title="DomainBridge", version="1.0.0")
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -95,6 +97,10 @@ def _state(session_id: str, session: Session, reply: Reply | None = None) -> dic
         "session_id": session_id,
         "messages": list(reply.messages) if reply else [],
         "choices": [{"id": choice.id, "label": choice.label} for choice in (reply.choices if reply else [])],
+        "attachments": [
+            {"filename": item.filename, "mime": item.mime, "data": base64.b64encode(item.data).decode("ascii")}
+            for item in (reply.attachments if reply else [])
+        ],
         "goal": {"id": role.role_id, "name": role.name} if role else None,
         "roles": [{"id": r.role_id, "name": r.name} for r in engine.registry.all_roles()],
         "known": [
@@ -136,6 +142,20 @@ def send_message(body: MessageInput):
     except Exception as exc:
         raise HTTPException(400, f"Could not process that message ({type(exc).__name__}).") from exc
     return _state(body.session_id, session, reply)
+
+
+@app.post("/api/transcribe")
+async def transcribe_audio(session_id: str = Form(...), audio: UploadFile = File(...)):
+    if session_id not in sessions:
+        raise HTTPException(404, "Session expired. Refresh the page to start a new session.")
+    recording = await audio.read(15 * 1024 * 1024 + 1)
+    if len(recording) > 15 * 1024 * 1024:
+        raise HTTPException(413, "That recording is too large. Please record a shorter answer.")
+    router = getattr(engine.provider, "router", None) or LLMRouter()
+    text, error = voice.transcribe_ex(recording, audio.filename or "answer.webm", router=router)
+    if not text:
+        raise HTTPException(422, error or "I couldn't transcribe that recording. Please try again or type your answer.")
+    return {"text": text}
 
 
 @app.post("/api/choice")

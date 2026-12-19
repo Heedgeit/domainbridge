@@ -124,9 +124,17 @@ def test_backend_languages_collapse_into_one_recommendation():
     assert set(rec["roles"]) == {"backend_python", "backend_node"}
 
 
-def test_free_text_maps_to_traits():
+def test_free_text_maps_to_traits_and_informal_creative_work_cues():
     t = interpret_text("I love design and making logos, and I enjoy talking to people")
     assert t.get("visual") and t.get("empathy")
+    writing = interpret_text("I enjoy copywriting, content writing, and telling stories")
+    assert writing.get("empathy")
+    creator = interpret_text("I like content creation, video editing, and photography")
+    assert creator.get("visual") and creator.get("interactive")
+    life = interpret_text("I enjoy event planning, tracking results, and helping customers")
+    assert life.get("logic") and life.get("data") and life.get("empathy")
+    everyday = interpret_text("I enjoy gardening, cooking and coaching my football team")
+    assert everyday.get("logic") and everyday.get("empathy")
     assert interpret_text("hello there") == {}
 
 

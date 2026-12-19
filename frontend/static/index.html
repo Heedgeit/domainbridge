@@ -10,30 +10,33 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
-<body>
+<body class="sidebar-collapsed journey-collapsed">
   <div class="app-shell">
-    <aside class="sidebar">
+    <aside class="sidebar" id="workspace-sidebar" aria-label="Workspace navigation">
       <a class="brand" href="/" aria-label="DomainBridge home"><span class="brand-mark">D<span>↗</span></span><span>domainbridge<small>YOUR NEXT CHAPTER</small></span></a>
       <div class="sidebar-label">WORKSPACE</div>
-      <button class="nav-item active" id="nav-chat"><span class="nav-icon">✳</span> Your guide</button>
-      <a class="nav-item" href="#journey"><span class="nav-icon">▤</span> Learning plan</a>
+      <button class="nav-item active" id="nav-chat" type="button" aria-label="Your guide"><span class="nav-icon">✳</span><span class="nav-text">Your guide</span></button>
+      <button class="nav-item" id="nav-journey" type="button" aria-label="Show learning plan"><span class="nav-icon">▤</span><span class="nav-text">Learning plan</span></button>
       <div class="sidebar-spacer"></div>
       <div class="model-card"><span class="live-dot"></span><div><strong id="model-name">Connecting…</strong><small id="model-detail">Checking your AI setup</small></div></div>
       <button class="sidebar-reset" id="reset-button">↺ <span>Start a new conversation</span></button>
       <div class="sidebar-foot"><span class="avatar">DB</span><span><strong>Your private workspace</strong><small>No account needed to explore</small></span></div>
     </aside>
+    <button class="sidebar-scrim" id="sidebar-scrim" type="button" aria-label="Close workspace sidebar"></button>
 
     <main class="main-area">
-      <header class="topbar"><div class="crumb">YOUR GUIDE <span>/</span> <strong id="crumb-goal">Find your direction</strong></div><div class="top-actions"><span class="secure-label"><span>◈</span> Your answers stay private</span><button class="mobile-menu" id="mobile-menu" aria-label="Toggle menu">☰</button></div></header>
+      <header class="topbar"><div class="topbar-leading"><button class="panel-toggle" id="sidebar-toggle" type="button" aria-label="Open workspace sidebar" aria-controls="workspace-sidebar" aria-expanded="false">☰</button><div class="crumb">YOUR GUIDE <span>/</span> <strong id="crumb-goal">Find your direction</strong></div></div><div class="top-actions"><button class="panel-toggle journey-toggle" id="journey-toggle" type="button" aria-controls="journey" aria-expanded="false"><span aria-hidden="true">▤</span><span class="toggle-label">Learning path</span></button><span class="secure-label"><span>◈</span> Your answers stay private</span></div></header>
       <div class="content-grid">
         <section class="conversation-panel">
           <div class="conversation-heading"><div><div class="eyebrow">A LITTLE CLARITY GOES A LONG WAY</div><h1>Find your path<br><em>into tech.</em></h1><p>Let's make a plan that works for your life, not just on paper.</p></div><div class="guide-orb" aria-hidden="true"><span>✳</span></div></div>
+          <nav id="quick-actions" class="quick-actions hidden" aria-label="Plan actions"></nav>
           <div class="chat-card">
-            <div class="chat-top"><span class="assistant-avatar">✳</span><div><strong>Your DomainBridge guide</strong><small><span class="live-dot"></span> Here to help, at your pace</small></div><button class="icon-button" id="voice-toggle" title="Toggle spoken replies" aria-label="Toggle voice replies">◖</button></div>
+            <div class="chat-top"><span class="assistant-avatar">✳</span><div><strong>Your DomainBridge guide</strong><small><span class="live-dot"></span> Here to help, at your pace</small></div><button class="icon-button" id="stop-speaking" type="button" title="Stop spoken reply" aria-label="Stop spoken reply">■</button><button class="icon-button" id="voice-toggle" type="button" title="Toggle spoken replies" aria-label="Toggle voice replies">◖</button></div>
             <div class="messages" id="messages" aria-live="polite"></div>
             <div class="choice-list" id="choices"></div>
-            <form class="composer" id="composer"><textarea id="message-input" rows="1" placeholder="Tell me what you're hoping to do…" aria-label="Your message"></textarea><button class="send-button" type="submit" aria-label="Send message">↑</button></form>
-            <div class="composer-foot"><span>↵ Send your message</span><span id="typing-status">A good plan starts with a conversation</span></div>
+            <div id="attachments" class="attachments"></div>
+            <form class="composer" id="composer"><textarea id="message-input" rows="1" placeholder="Share a goal, story, or what you enjoy…" aria-label="Your message"></textarea><button class="mic-button" id="mic-button" type="button" title="Record an answer" aria-label="Record an answer">🎙</button><button class="send-button" type="submit" aria-label="Send message">↑</button></form>
+            <div class="composer-foot"><span>↵ Send · 🎙 Record a voice answer with Groq</span><span id="typing-status">A good plan starts with a conversation</span></div>
           </div>
           <div class="privacy-note"><span>✦</span> No pressure to have it all figured out. We'll work it out together.</div>
         </section>

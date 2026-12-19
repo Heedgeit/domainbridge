@@ -133,12 +133,13 @@ def test_spelling_and_wording_variations_still_find_the_path(text, role):
     assert s.store.goal_role == role or (s.pending and role in s.pending.get("ids", []))
 
 
-def test_the_model_maps_unfamiliar_wording_and_nothing_is_a_dead_end(tmp_path):
+def test_unfamiliar_interest_wording_starts_a_conversation_not_a_guessed_career(tmp_path):
     provider, _ = chat_provider(tmp_path, {"roles": ["devops_engineer", "not_a_role"]})
     s = goal_candidates("I like keeping servers running and automating deployments", provider)
-    assert s.store.goal_role == "devops_engineer"                                                                   # invented ids are dropped
+    assert s.store.goal_role is None
+    assert s.pending["kind"] == "discover_chat" and s.pending["stage"] == "interest"
     s2 = goal_candidates("something with product management")
-    assert s2.pending["kind"] == "roles" and s2.pending.get("explore") and len(s2.pending["ids"]) >= 8             # shows every path, never a dead end
+    assert s2.pending["kind"] == "discover_chat" and s2.pending["stage"] == "interest"
 
 
 # ------------------------------------------------------------------ the next steps are always reachable
