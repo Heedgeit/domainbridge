@@ -89,10 +89,39 @@ def _pathway(session: Session) -> dict[str, Any] | None:
     }
 
 
+def _progress_view(session: Session) -> dict[str, Any] | None:
+    summary = engine.progress_data(session)
+    if not summary:
+        return None
+    values = session.store.values()
+    levels = {0: "Not assessed", 1: "Starting out", 2: "Comfortable", 3: "Strong"}
+    return {
+        "percent": round(summary["percent"] * 100),
+        "hours_credited": round(summary["hours_credited"], 1),
+        "hours_needed": round(summary["hours_needed"], 1),
+        "week_minutes": summary["week_minutes"],
+        "week_target": summary["week_target"],
+        "streak": summary["streak"],
+        "status": summary["status"],
+        "next_step": summary["next_step"].skill_name if summary["next_step"] else None,
+        "steps": [{
+            "skill_id": item["step"].skill_id,
+            "skill_name": item["step"].skill_name,
+            "percent": round(item["pct"] * 100),
+            "status": item["status"],
+            "level": int(values.get(f"skill:{item['step'].skill_id}", 0)),
+            "level_label": levels.get(int(values.get(f"skill:{item['step'].skill_id}", 0)), "Not assessed"),
+        } for item in summary["steps"]],
+    }
+
+
 def _state(session_id: str, session: Session, reply: Reply | None = None) -> dict[str, Any]:
     role = engine.registry.role(session.store.goal_role) if session.store.goal_role else None
     provider = engine.provider
     router = getattr(provider, "router", None)
+    pathway = _pathway(session)
+    member_key = engine._mk(session)
+    progress = _progress_view(session) if member_key and pathway else None
     return {
         "session_id": session_id,
         "messages": list(reply.messages) if reply else [],
@@ -109,7 +138,9 @@ def _state(session_id: str, session: Session, reply: Reply | None = None) -> dic
             for dim, item in session.store.items.items()
             if (session.lib or engine.base_lib).get(dim)
         ],
-        "pathway": _pathway(session),
+        "pathway": pathway,
+        "progress": progress,
+        "progress_tracking": bool(member_key),
         "voice_replies": session.voice_out,
         "model": {
             "name": provider.name,

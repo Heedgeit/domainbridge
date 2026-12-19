@@ -67,7 +67,7 @@ function appendMessage(text, type='assistant') {
   $('#messages').appendChild(row); $('#messages').scrollTop = $('#messages').scrollHeight;
 }
 const QUICK_ACTIONS = [
-  ['plan', 'Show my plan'], ['progress', 'My progress'], ['sched:start', 'Add to my calendar'],
+  ['plan', 'Show my plan'], ['plan:download', 'Download my plan'], ['progress', 'My progress'], ['sched:start', 'Add to my calendar'],
   ['more', 'More ways to learn'], ['community', 'Community'], ['checkin', 'Weekly check-in'], ['fix', 'Correct something'],
 ];
 function renderQuickActions(hasGoal) {
@@ -76,7 +76,10 @@ function renderQuickActions(hasGoal) {
   QUICK_ACTIONS.forEach(([id, label]) => {
     const button = document.createElement('button'); button.type = 'button'; button.className = 'quick-action';
     button.textContent = label;
-    button.addEventListener('click', () => perform('/api/choice', {choice_id:id}, {userText:label}));
+    button.addEventListener('click', () => {
+      if (id === 'plan' || id === 'progress') setJourneyOpen(true);
+      perform('/api/choice', {choice_id:id}, {userText:label});
+    });
     box.appendChild(button);
   });
 }
@@ -93,9 +96,39 @@ function renderChoices(choices) {
   (choices || []).forEach((choice) => {
     const button = document.createElement('button'); button.type = 'button'; button.className = 'choice-button';
     button.textContent = choice.label;
-    button.addEventListener('click', () => perform('/api/choice', {choice_id: choice.id}, {userText: choice.label}));
+    button.addEventListener('click', () => {
+      if (choice.id === 'progress:test') setJourneyOpen(true);
+      perform('/api/choice', {choice_id: choice.id}, {userText: choice.label});
+    });
     box.appendChild(button);
   });
+}
+function renderProgress(progress, tracking, hasGoal) {
+  const percent = Math.max(0, Math.min(100, Number(progress?.percent || 0)));
+  $('#progress-percent').textContent = `${percent}%`;
+  const track = $('#overall-progress-track'); track.setAttribute('aria-valuenow', String(percent));
+  $('#overall-progress-fill').style.width = `${percent}%`;
+  $('#progress-hours').textContent = progress ? `${progress.hours_credited} / ${progress.hours_needed}` : '0 / 0';
+  $('#progress-week').textContent = progress ? `${progress.week_minutes} / ${progress.week_target}` : '0 / 0';
+  $('#progress-streak').textContent = `${progress?.streak || 0} day${progress?.streak === 1 ? '' : 's'}`;
+  const hint = $('#progress-hint');
+  if (!hasGoal) hint.textContent = 'Choose a direction and build your plan to start tracking.';
+  else if (!tracking) hint.textContent = 'Your plan is ready. Sign in with a nickname and PIN to save activity and see your progress here.';
+  else if (progress) hint.textContent = `${progress.status}${progress.next_step ? ` · Next up: ${progress.next_step}` : ' · All planned steps are complete'}.`;
+  else hint.textContent = 'Progress data will appear as you log study time and complete steps.';
+  const steps = $('#progress-steps'); steps.replaceChildren();
+  (progress?.steps || []).forEach((item) => {
+    const row = document.createElement('div'); row.className = 'progress-step';
+    const head = document.createElement('div'); head.className = 'progress-step-head';
+    const title = document.createElement('strong'); title.textContent = item.skill_name;
+    const badge = document.createElement('span'); badge.textContent = item.level_label;
+    head.append(title, badge);
+    const bar = document.createElement('div'); bar.className = 'progress-track step-progress-track';
+    const fill = document.createElement('span'); fill.style.width = `${Math.max(0, Math.min(100, Number(item.percent || 0)))}%`; bar.appendChild(fill);
+    const status = document.createElement('small'); status.textContent = `${item.status} · ${item.percent}%`;
+    row.append(head, bar, status); steps.appendChild(row);
+  });
+  $('#skill-check-button').disabled = !hasGoal;
 }
 function renderPathway(pathway) {
   const empty = $('#pathway-empty'), content = $('#pathway-content'), status = $('#plan-status');
@@ -144,6 +177,7 @@ function update(stateData, append=true) {
   renderQuickActions(Boolean(state.goal));
   renderAttachments(state.attachments);
   renderPathway(state.pathway);
+  renderProgress(state.progress, Boolean(state.progress_tracking), Boolean(state.goal));
   $('#crumb-goal').textContent = state.goal?.name || 'Find your direction';
   const known = $('#known-items'); known.replaceChildren();
   (state.known || []).forEach((item) => { const chip=document.createElement('span'); chip.className='known-chip'; chip.innerHTML=`${escapeText(item.label)} <b>${escapeText(item.value)}</b>`; known.appendChild(chip); });
@@ -187,6 +221,7 @@ $('#voice-toggle').addEventListener('click', async () => {
   await perform('/api/choice',{choice_id:`voice:${next?'on':'off'}`});
 });
 $('#stop-speaking').addEventListener('click', stopSpeech);
+$('#skill-check-button').addEventListener('click',()=>perform('/api/choice',{choice_id:'progress:test'},{userText:'Check my starting skill levels'}));
 $('#reset-button').addEventListener('click',()=>{localStorage.removeItem(sessionKey);window.location.reload();});
 function setSidebarOpen(open) {
   document.body.classList.toggle('sidebar-expanded', open);

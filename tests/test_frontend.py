@@ -9,6 +9,7 @@ def test_chat_is_primary_with_collapsible_panels_and_audio_controls():
     script = client.get("/static/app.js").text
     assert 'id="sidebar-toggle"' in page and 'id="journey-toggle"' in page
     assert 'id="stop-speaking"' in page and 'id="mic-button"' in page
+    assert 'id="overall-progress-track"' in page and 'id="skill-check-button"' in page
     assert "stopSpeech(); cancelRecording();" in script
     assert "journey-open" in script and "sidebar-expanded" in script
 
