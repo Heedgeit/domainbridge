@@ -13,7 +13,15 @@ function safeUrl(value) {
 }
 function toast(message) {
   const el = $('#toast'); el.textContent = message; el.classList.add('show');
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3300);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 4500);
+}
+function getSavedSession() {
+  try { return localStorage.getItem(sessionKey); }
+  catch { return null; } // Private browsing / strict storage settings must not block chat.
+}
+function saveSession(id) {
+  try { localStorage.setItem(sessionKey, id); }
+  catch { /* Session still works until this tab is closed. */ }
 }
 function appendMessage(text, type='assistant') {
   if (!text) return;
@@ -24,7 +32,9 @@ function renderChoices(choices) {
   const box = $('#choices'); box.replaceChildren();
   (choices || []).forEach((choice) => {
     const button = document.createElement('button'); button.type = 'button'; button.className = 'choice-button';
-    button.textContent = choice.label; button.addEventListener('click', () => perform('/api/choice', {choice_id: choice.id})); box.appendChild(button);
+    button.textContent = choice.label;
+    button.addEventListener('click', () => perform('/api/choice', {choice_id: choice.id}, {userText: choice.label}));
+    box.appendChild(button);
   });
 }
 function renderPathway(pathway) {
@@ -63,7 +73,7 @@ function renderPathway(pathway) {
 }
 function update(stateData, append=true) {
   state = stateData;
-  if (state.session_id) localStorage.setItem(sessionKey, state.session_id);
+  if (state.session_id) saveSession(state.session_id);
   if (append) (state.messages || []).forEach((message) => appendMessage(message));
   if (append && state.voice_replies && state.messages?.length && 'speechSynthesis' in window) {
     window.speechSynthesis.cancel();
@@ -83,15 +93,22 @@ function update(stateData, append=true) {
   $('#typing-status').textContent = model.enabled ? 'Your answers are used to personalize your plan' : 'You can explore without an API key';
   $('#voice-toggle').classList.toggle('on', Boolean(state.voice_replies));
 }
-async function perform(endpoint, payload) {
+async function perform(endpoint, payload, options={}) {
   if (busy || !state?.session_id) return;
   busy = true; document.body.classList.add('loading');
+  if (options.userText) appendMessage(options.userText, 'user');
+  $('#typing-status').textContent = 'Your guide is responding…';
   try {
     const response = await fetch(endpoint, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:state.session_id,...payload})});
     const data = await response.json();
     if (!response.ok) throw new Error(data.detail || 'Something went wrong. Please try again.');
+    if (!Array.isArray(data.messages)) throw new Error('The app returned an unexpected reply. Refresh the page and try again.');
     update(data);
-  } catch (error) { toast(error.message || 'Could not connect to DomainBridge.'); }
+    if (!data.messages.length) toast('Your choice was received, but the guide returned no reply. Please try another choice.');
+  } catch (error) {
+    toast(error.message || 'Could not connect to DomainBridge.');
+    $('#typing-status').textContent = 'There was a problem getting a reply. You can try again.';
+  }
   finally { busy=false; document.body.classList.remove('loading'); $('#message-input').focus(); }
 }
 $('#composer').addEventListener('submit', (event) => {
@@ -111,7 +128,7 @@ $('#mobile-menu').addEventListener('click',()=>document.querySelector('.journey-
 
 (async function start() {
   try {
-    const sid=localStorage.getItem(sessionKey);
+    const sid=getSavedSession();
     const response=await fetch(`/api/session${sid?`?session_id=${encodeURIComponent(sid)}`:''}`);
     const data=await response.json(); update(data);
   } catch { toast('Could not reach the app server. Check that the local server is running.'); }

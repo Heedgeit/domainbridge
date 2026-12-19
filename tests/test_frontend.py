@@ -22,6 +22,30 @@ def test_standard_frontend_serves_and_runs_a_conversation():
     assert "GROQ_API_KEY" not in response.text
 
 
+def test_community_choice_returns_visible_next_step_prompts():
+    client = TestClient(app)
+    state = client.get("/api/session").json()
+    sid = state["session_id"]
+    state = client.post("/api/message", json={
+        "session_id": sid,
+        "text": "I want to become a frontend developer, 8 hours a week, in 6 months, no budget.",
+    }).json()
+    # Answer the planning questions until the pathway exists.
+    for _ in range(20):
+        if state.get("pathway"):
+            break
+        answer = next((c for c in state["choices"] if c["id"].startswith("ans:")), None)
+        assert answer, state["messages"]
+        state = client.post("/api/choice", json={"session_id": sid, "choice_id": answer["id"]}).json()
+
+    state = client.post("/api/choice", json={"session_id": sid, "choice_id": "community"}).json()
+    assert state["messages"] and any(c["id"] == "community:join" for c in state["choices"])
+    state = client.post("/api/choice", json={"session_id": sid, "choice_id": "community:join"}).json()
+    assert "What nickname would you like?" in state["messages"][0]
+    state = client.post("/api/message", json={"session_id": sid, "text": "Learner01"}).json()
+    assert "Choose a PIN" in state["messages"][0]
+
+
 def test_frontend_rejects_expired_sessions_and_long_messages():
     client = TestClient(app)
     response = client.post("/api/message", json={"session_id": "not-a-session", "text": "hello"})
