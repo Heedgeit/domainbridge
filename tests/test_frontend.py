@@ -64,9 +64,48 @@ def test_personal_story_gets_an_open_followup_before_any_discovery_cards():
     assert "Which part" in reply.messages[0]
 
     reply = engine.on_text(session, "I also enjoyed talking with customers and arranging the items.")
+    assert session.recs and session.pending is None
+    assert any(choice.id.startswith("rec:") for choice in reply.choices)
+    assert any("clues" in message for message in reply.messages)
+
+
+def test_unsure_learner_gets_reassurance_then_open_conversation_before_cards():
+    from core.engine import Engine
+    from core.llm import RulesProvider
+    from core.storage import Storage
+
+    engine = Engine(provider=RulesProvider(), storage=Storage(":memory:"))
+    session = engine.open("unsure:test", "web")
+    reply = engine.on_text(session, "My uncle wants me to learn a tech skill, but I don't know what to do. I don't think tech is for me.")
+    assert session.pending == {"kind": "discover_chat", "stage": "permission"}
+    assert "many different kinds" in reply.messages[0]
+    assert {c.id for c in reply.choices} == {"discover:continue", "discover:cards"}
+
+    reply = engine.on_text(session, "continue")
+    assert session.pending == {"kind": "discover_chat", "stage": "interest"}
+    assert "What are some things you enjoy doing" in reply.messages[0]
+    assert not any(c.id.startswith("disc:") for c in reply.choices)
+
+    reply = engine.on_text(session, "I like planning parties and arranging the decorations.")
+    assert session.pending["kind"] == "discover_chat"
+    assert not any(c.id.startswith("disc:") for c in reply.choices)
+    reply = engine.on_text(session, "I also like choosing colours and making the place look good.")
+    assert session.recs and any(c.id.startswith("rec:") for c in reply.choices)
+    assert not any(c.id.startswith("disc:") for c in reply.choices)
+
+
+def test_guided_discovery_cards_are_opt_in():
+    from core.engine import Engine
+    from core.llm import RulesProvider
+    from core.storage import Storage
+
+    engine = Engine(provider=RulesProvider(), storage=Storage(":memory:"))
+    session = engine.open("guided:test", "web")
+    reply = engine.on_choice(session, "explore")
+    assert session.pending["kind"] == "discover_chat"
+    reply = engine.on_choice(session, "discover:cards")
     assert session.pending["kind"] == "disc"
-    assert any(choice.id.startswith("disc:") for choice in reply.choices)
-    assert any("one clue" in message for message in reply.messages)
+    assert any(c.id.startswith("disc:") for c in reply.choices)
 
 
 def test_frontend_calendar_action_returns_a_downloadable_ics():

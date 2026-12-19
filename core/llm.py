@@ -153,6 +153,8 @@ BAD_WORDS = ("reaction", "podcast", "live stream", "livestream", "vlog", "shorts
 STORY_FOLLOWUP = ("Thanks for sharing that — it gives me useful context, but I don't want to guess what it means for you. "
                    "Which part did you enjoy or feel good at: talking with people, choosing or arranging things, "
                    "keeping track of sales, solving practical problems, or something else? Tell me in your own words.")
+DISCOVERY_INVITATION = ("That’s a good place to start. Tech has many different kinds of work, and you don’t need to know the job titles yet. "
+                        "We can explore what might suit you, without assuming anything from your background. If you’re ready, say **continue** and I’ll ask about things you enjoy doing.")
 
 
 def _tokens(text):
@@ -214,9 +216,12 @@ class RulesProvider:
         """Rewrite a question conversationally. Rules mode keeps the hand-written wording."""
         return question
 
-    def interpret_interests(self, text):
+    def interpret_interests(self, text, force_model=False):
         from .discovery import interpret_text
         return interpret_text(text)
+
+    def discovery_invitation(self, text):
+        return DISCOVERY_INVITATION
 
     def story_followup(self, text):
         """Invite one open-ended detail instead of forcing an ambiguous story into a menu."""
@@ -277,6 +282,18 @@ class ChatProvider(RulesProvider):
         out = (out or "").strip()
         return out if 10 < len(out) <= 320 else question
 
+    def discovery_invitation(self, text):
+        prompt = (
+            "You are a warm, non-judgmental tech career guide. The person is unsure and may doubt that tech is for them. "
+            "Acknowledge what they said in one short sentence, explain gently that tech has many kinds of work and they do not need to know job titles yet, "
+            "then invite them to say 'continue' when ready. Do not recommend a career, pressure them, or infer ability from family, income, location, or culture. "
+            "Maximum 60 words."
+        )
+        answer = (self.router.chat(prompt, text, temperature=0.4, max_tokens=150) or "").strip()
+        if 20 <= len(answer) <= 420 and "continue" in answer.lower():
+            return answer
+        return DISCOVERY_INVITATION
+
     def story_followup(self, text):
         prompt = (
             "You are a warm career guide. The learner has shared a personal story, not chosen a career. "
@@ -290,10 +307,10 @@ class ChatProvider(RulesProvider):
             return answer
         return STORY_FOLLOWUP
 
-    def interpret_interests(self, text):
+    def interpret_interests(self, text, force_model=False):
         from .discovery import interpret_text
         got = interpret_text(text)
-        if got or len(text) < 25:
+        if got or (len(text) < 25 and not force_model):
             return got
         from .discovery import TRAITS
         data = self._json("Read what the person says about their interests. Return ONLY JSON mapping any of these traits to a score from 0 to 2: "
