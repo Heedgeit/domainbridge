@@ -26,6 +26,7 @@ from .linkcheck import LinkChecker
 from .llm import RulesProvider, get_provider
 from .pathway import diff_pathways, interaction_effects, plain_text
 from . import progress as progress_mod
+from .knowledge import KnowledgeBase, format_sources
 from .questions import next_question
 
 CONTEXT_BRIDGE = getattr(discovery_mod, "CONTEXT_BRIDGE", None)
@@ -93,6 +94,7 @@ class Engine:
         self.audit = audit or AuditLog()
         self.agents = PlanningAgents(self.provider, yt=yt, link_checker=LinkChecker() if yt else None)
         self.base_lib = Library(None)
+        self.knowledge = KnowledgeBase()
         self.community = community or Community(self.registry, storage)
         self.notifier = None                                # optional: notifier(member_key, Reply) -> bool (Telegram companion)
 
@@ -153,6 +155,8 @@ class Engine:
         if s.pending and s.pending.get("kind") == "discover_chat":
             return self._continue_discovery_chat(s, text, out)
         s.raw_texts.append(text)
+        if s.pending is None and self._is_knowledge_question(text):
+            return self._finish(s, self._answer_knowledge_question(text, out))
         lib = self._lib(s)
         ups = [u for u in self.provider.extract(text, lib) if lib.get(u.dimension)]
         applied, conflicts = s.store.propose(ups)
@@ -218,6 +222,39 @@ class Engine:
             self._advance(s, out)
         return self._finish(s, out)
 
+    @staticmethod
+    def _is_knowledge_question(text):
+        text = text.strip()
+        if re.match(r"^(?:i want|i'd like|i would like|my goal is|help me become|become an? )\b", text, re.I):
+            return False
+        return bool("?" in text or re.match(
+            r"^(?:what (?:is|are|does|do|can)|who (?:is|are|was|were)|when (?:is|was|did|do|does)|where (?:is|are|was|were|can)|why (?:is|are|do|does|can)|how (?:is|are|do|does|can|to)|which (?:is|are|should)|can you (?:explain|tell me)|tell me about|explain|compare|define|describe)\b",
+            text, re.I))
+
+    def _answer_knowledge_question(self, text, out):
+        """Ground answers in approved sources only; show source excerpts if no model is available."""
+        try:
+            hits = self.knowledge.retrieve(text, limit=3)
+        except Exception:
+            logging.getLogger(__name__).exception("Knowledge retrieval failed during Q&A.")
+            hits = []
+        if not hits:
+            out.say("I couldn't find an approved, reviewed source in my knowledge library that answers that yet. I won't guess. You can ask about a supported topic, or a reviewer can add and check a public source first.")
+            return out
+
+        answer = None
+        method = getattr(self.provider, "answer_from_sources", None)
+        if callable(method):
+            try:
+                answer = method(text, hits)
+            except Exception:
+                logging.getLogger(__name__).exception("Grounded answer generation failed; showing retrieved evidence instead.")
+        if answer:
+            out.say(answer + "\n\nSources:\n" + format_sources(hits))
+        else:
+            out.say("I couldn't generate a synthesized answer right now, so here are the relevant excerpts from reviewed sources. Please read them in context:\n\n" + format_sources(hits))
+        return out
+
     def _continue_story(self, s, text, out):
         """Keep personal experience conversational before offering structured discovery cards."""
         s.raw_texts.append(text)
@@ -251,7 +288,9 @@ class Engine:
             return self._finish(s, out)
 
         s.pending = {"kind": "story"}
-        if s.story_turns < 3:
+        if s.story_turns == 2:
+            out.say("One optional question before I suggest directions: if you're comfortable, what was the day-to-day environment like where you grew up, and what did you find yourself doing or helping with regularly? Ordinary things count—organising, repairing, caring, trading, explaining, making, or noticing patterns. Which part did you enjoy or find satisfying? You can keep it broad, skip it, or share only what feels relevant; your background doesn't limit what you can pursue.")
+        elif s.story_turns < 3:
             out.say(self.provider.story_followup(s.story_text))
         else:
             out.say("I still don't want to guess from your background alone. Can you tell me about another activity you enjoy and what part of it feels satisfying? You can also choose guided questions if you prefer.")
@@ -597,6 +636,16 @@ class Engine:
             why = " and ".join(r["reasons"]) if r["reasons"] else "a broad mix of interests"
             lines.append(f"{i}. {r['name']} ({r['fit']:.0%} fit): {r['summary']} I picked it because you seem to enjoy {why}.")
         lines.append("Pick the one that sounds most interesting, or ask me more questions if none feels right yet. You can change your mind later.")
+        # Reviewed public knowledge is supplementary context, never a substitute for the
+        # curated pack or an unqualified claim. Every excerpt carries its source URL/date.
+        query = " ".join([s.story_text or "", *(r["name"] for r in s.recs)])
+        try:
+            evidence = self.knowledge.retrieve(query, limit=2)
+        except Exception:
+            logging.getLogger(__name__).exception("Knowledge retrieval failed; continuing with curated discovery.")
+            evidence = []
+        if evidence:
+            lines.append("Optional background reading from sources reviewed for inclusion (not guaranteed to be complete or free of error):\n" + format_sources(evidence))
         out.say("\n\n".join(lines))
 
     # ------------------------------------------------------------------ planning

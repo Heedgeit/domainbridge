@@ -55,7 +55,7 @@ There are 16 data packs under `data/packs/`:
 
 ## Run locally
 
-Python 3.11 or newer is recommended. From the project root:
+Python 3.12 or newer is required. From the project root:
 
 ### macOS / Linux
 
@@ -64,6 +64,8 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+# Optional, only needed for JavaScript-rendered public pages:
+playwright install chromium
 cp .env.example .env
 uvicorn frontend.server:app --reload --host 0.0.0.0 --port 8000
 ```
@@ -75,6 +77,8 @@ py -3 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+# Optional, only needed for JavaScript-rendered public pages:
+python -m playwright install chromium
 Copy-Item .env.example .env
 python -m uvicorn frontend.server:app --reload --host 127.0.0.1 --port 8000
 ```
@@ -173,14 +177,9 @@ The test suite covers conversation and discovery behavior, pathways and pack val
 
 ## Roadmap: intended, not yet implemented
 
-### Skills- and domain-filtered RAG — planned, not present
+### Retrieval-augmented domain knowledge — early implementation
 
-**RAG is not implemented in this version.** There is no retrieval index, and RAG does not filter skills, roles, domain facts, or resources. At present, structured JSON domain packs are the source of truth for pathway decisions. The planned retrieval work is intended to complement—not replace—those packs:
-
-- Retrieve information from reviewed course pages, syllabi, official documentation, and evidence sources, with citations and clear uncertainty.
-- Filter candidate evidence by the learner’s chosen domain and relevant skill before presenting it.
-- Assess source reliability, recency, duplication, and skill relevance; suggest candidate pack updates for human approval rather than silently changing requirements.
-- Begin with keyword/BM25 retrieval; embeddings may be evaluated later if appropriate.
+A local SQLite knowledge base supports lexical retrieval from human-approved public pages. Learner knowledge questions can be answered from retrieved excerpts with citations through the existing Groq provider; if retrieval has no approved match, the guide declines to guess. The retriever is an early keyword matcher, not semantic/BM25 ranking or a fact checker. Intake is operator-driven and page-by-page; social-platform APIs, broad crawling, domain/skill filtering, embeddings, and automated source-quality scoring remain future work. Curated JSON packs remain the source of truth for pathway decisions. Retrieved material complements, not silently rewrites, those packs.
 
 ### Other planned work
 
@@ -204,6 +203,9 @@ python tools/draft_pack.py "Mobile app development (Flutter)" mobile_flutter
 
 Drafts are written to a draft location and are not loaded as active packs until reviewed and moved into `data/packs/`. Before treating a pack as authoritative, have relevant practitioners review its facts and skills, collect independent and current evidence, check all URLs, and update its review status honestly.
 
+## Public knowledge review
+
+Public-source intake uses BeautifulSoup for static HTML and Playwright for optional JavaScript-rendered pages. Sources are manually submitted, checked against robots.txt, and remain pending until a human reviews and approves them. Learner knowledge questions use retrieved excerpts with citations; if no approved source matches, the guide declines to guess. See [the public knowledge review guide](docs/PUBLIC_KNOWLEDGE_REVIEW.md) for setup, safe intake, and limitations.
 ## Project layout
 
 ```text
