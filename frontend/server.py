@@ -141,6 +141,7 @@ def _state(session_id: str, session: Session, reply: Reply | None = None) -> dic
         "pathway": pathway,
         "progress": progress,
         "progress_tracking": bool(member_key),
+        "storage": {"backend": getattr(engine.storage, "backend", "sqlite")},
         "voice_replies": session.voice_out,
         "model": {
             "name": provider.name,
