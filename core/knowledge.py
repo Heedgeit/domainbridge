@@ -8,6 +8,7 @@ import ipaddress
 import re
 import socket
 import sqlite3
+import threading
 import time
 from html.parser import HTMLParser
 from urllib.error import HTTPError, URLError
@@ -16,13 +17,14 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from urllib.robotparser import RobotFileParser
 
 from . import config
+from .database import PostgresDatabase
 
 try:
     from bs4 import BeautifulSoup
 except ImportError:  # Allows the app to run in an older environment; requirements.txt installs BS4.
     BeautifulSoup = None
 
-DB_PATH = config.ROOT / "runs" / "domain_knowledge.sqlite3"
+DB_PATH = config.DATABASE_URL or (config.ROOT / "runs" / "domain_knowledge.sqlite3")
 MAX_BYTES = 1_000_000
 MAX_TEXT = 40_000
 ROBOTS_MAX_BYTES = 256_000
@@ -253,26 +255,44 @@ def fetch_public(url, timeout=8):
 class KnowledgeBase:
     def __init__(self, path=None):
         self.path = str(path or DB_PATH)
+        self._pg = None
+        self._pg_lock = threading.Lock()
         self._init()
 
     def _connect(self):
+        if self.path.startswith(("postgres://", "postgresql://", "postgresql+psycopg://")):
+            if self._pg is None:
+                with self._pg_lock:
+                    if self._pg is None:
+                        self._pg = PostgresDatabase(self.path, thread_local=True, max_size=4)
+            return self._pg
         db = sqlite3.connect(self.path, timeout=10)
         db.row_factory = sqlite3.Row
         return db
 
     def _init(self):
         with self._connect() as db:
-            db.execute("""CREATE TABLE IF NOT EXISTS documents (
-                id INTEGER PRIMARY KEY, url TEXT NOT NULL UNIQUE, title TEXT NOT NULL,
-                publisher TEXT NOT NULL DEFAULT '', source_type TEXT NOT NULL DEFAULT 'unspecified',
-                published_at TEXT NOT NULL DEFAULT '', fetched_at TEXT NOT NULL, text TEXT NOT NULL,
-                status TEXT NOT NULL DEFAULT 'pending', reviewer_note TEXT NOT NULL DEFAULT '',
-                fetch_method TEXT NOT NULL DEFAULT 'static-text')""")
-            columns = {r[1] for r in db.execute("PRAGMA table_info(documents)")}
-            if "source_type" not in columns:
-                db.execute("ALTER TABLE documents ADD COLUMN source_type TEXT NOT NULL DEFAULT 'unspecified'")
-            if "fetch_method" not in columns:
-                db.execute("ALTER TABLE documents ADD COLUMN fetch_method TEXT NOT NULL DEFAULT 'static-text'")
+            if self.path.startswith(("postgres://", "postgresql://", "postgresql+psycopg://")):
+                db.executescript("""CREATE TABLE IF NOT EXISTS documents (
+                    id BIGSERIAL PRIMARY KEY, url TEXT NOT NULL UNIQUE, title TEXT NOT NULL,
+                    publisher TEXT NOT NULL DEFAULT '', source_type TEXT NOT NULL DEFAULT 'unspecified',
+                    published_at TEXT NOT NULL DEFAULT '', fetched_at TEXT NOT NULL, text TEXT NOT NULL,
+                    status TEXT NOT NULL DEFAULT 'pending', reviewer_note TEXT NOT NULL DEFAULT '',
+                    fetch_method TEXT NOT NULL DEFAULT 'static-text');
+                    ALTER TABLE documents ADD COLUMN IF NOT EXISTS source_type TEXT NOT NULL DEFAULT 'unspecified';
+                    ALTER TABLE documents ADD COLUMN IF NOT EXISTS fetch_method TEXT NOT NULL DEFAULT 'static-text';""")
+            else:
+                db.execute("""CREATE TABLE IF NOT EXISTS documents (
+                    id INTEGER PRIMARY KEY, url TEXT NOT NULL UNIQUE, title TEXT NOT NULL,
+                    publisher TEXT NOT NULL DEFAULT '', source_type TEXT NOT NULL DEFAULT 'unspecified',
+                    published_at TEXT NOT NULL DEFAULT '', fetched_at TEXT NOT NULL, text TEXT NOT NULL,
+                    status TEXT NOT NULL DEFAULT 'pending', reviewer_note TEXT NOT NULL DEFAULT '',
+                    fetch_method TEXT NOT NULL DEFAULT 'static-text')""")
+                columns = {r[1] for r in db.execute("PRAGMA table_info(documents)")}
+                if "source_type" not in columns:
+                    db.execute("ALTER TABLE documents ADD COLUMN source_type TEXT NOT NULL DEFAULT 'unspecified'")
+                if "fetch_method" not in columns:
+                    db.execute("ALTER TABLE documents ADD COLUMN fetch_method TEXT NOT NULL DEFAULT 'static-text'")
 
     def add_url(self, url, title=None, publisher="", published_at="", source_type="unspecified", render=False):
         """Fetch and queue as pending. Never auto-approve external material."""
@@ -284,9 +304,10 @@ class KnowledgeBase:
             cur = db.execute("""INSERT INTO documents(url,title,publisher,source_type,published_at,fetched_at,text,status,fetch_method)
                 VALUES(?,?,?,?,?,?,?, 'pending', ?) ON CONFLICT(url) DO UPDATE SET title=excluded.title,
                 publisher=excluded.publisher,source_type=excluded.source_type,published_at=excluded.published_at,
-                fetched_at=excluded.fetched_at,text=excluded.text,status='pending',reviewer_note='',fetch_method=excluded.fetch_method""",
+                fetched_at=excluded.fetched_at,text=excluded.text,status='pending',reviewer_note='',fetch_method=excluded.fetch_method
+                RETURNING id""",
                 (final_url, title, publisher[:300], source_type, published_at[:80], time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), text, method))
-            return cur.lastrowid or db.execute("SELECT id FROM documents WHERE url=?", (final_url,)).fetchone()[0]
+            return cur.fetchone()["id"]
 
     def set_status(self, doc_id, status, reviewer_note=""):
         if status not in {"approved", "rejected", "pending"}:

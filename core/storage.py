@@ -1,32 +1,59 @@
-"""SQLite storage: sessions, community members and buddy invitations, events. One file, no server, free.
-(On hosts with an ephemeral disk the file is lost on restart; swap this class for a free hosted Postgres later.)"""
+"""Persistence for sessions, learner profiles, community, reminders, and activity.
+
+Local development defaults to SQLite. Set DATABASE_URL to a hosted PostgreSQL URL for
+Neon or Supabase; the same service layer and schema work with either backend.
+"""
 import json
-import sqlite3
+import os
 import time
 from . import config
+from .database import PostgresDatabase, connect_sqlite
+
+
+SQLITE_SCHEMA = """
+CREATE TABLE IF NOT EXISTS sessions(key TEXT PRIMARY KEY, channel TEXT, data TEXT, updated REAL);
+CREATE TABLE IF NOT EXISTS members(key TEXT PRIMARY KEY, alias TEXT, domain_id TEXT, role_id TEXT, family TEXT, tz TEXT, time_of_day TEXT,
+                                   hours REAL, note TEXT, buddy_opt INTEGER, joined REAL, secret TEXT, tg_chat TEXT);
+CREATE TABLE IF NOT EXISTS profiles(member_key TEXT PRIMARY KEY, data TEXT, updated REAL);
+CREATE TABLE IF NOT EXISTS completed(member_key TEXT, skill_id TEXT, ts REAL, PRIMARY KEY(member_key, skill_id));
+CREATE TABLE IF NOT EXISTS link_codes(code TEXT PRIMARY KEY, member_key TEXT, expires REAL);
+CREATE TABLE IF NOT EXISTS reminders(id INTEGER PRIMARY KEY AUTOINCREMENT, member_key TEXT, due REAL, text TEXT, minutes INTEGER,
+                                     status TEXT DEFAULT 'pending', sent_at REAL);
+CREATE INDEX IF NOT EXISTS idx_rem_due ON reminders(status, due);
+CREATE TABLE IF NOT EXISTS invites(id INTEGER PRIMARY KEY AUTOINCREMENT, from_key TEXT, to_key TEXT, status TEXT DEFAULT 'pending', created REAL);
+CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY AUTOINCREMENT, session_key TEXT, ts REAL, kind TEXT, payload TEXT);
+"""
+
+POSTGRES_SCHEMA = """
+CREATE TABLE IF NOT EXISTS sessions(key TEXT PRIMARY KEY, channel TEXT, data TEXT, updated DOUBLE PRECISION);
+CREATE TABLE IF NOT EXISTS members(key TEXT PRIMARY KEY, alias TEXT, domain_id TEXT, role_id TEXT, family TEXT, tz TEXT, time_of_day TEXT,
+                                   hours DOUBLE PRECISION, note TEXT, buddy_opt INTEGER, joined DOUBLE PRECISION, secret TEXT, tg_chat TEXT);
+CREATE TABLE IF NOT EXISTS profiles(member_key TEXT PRIMARY KEY, data TEXT, updated DOUBLE PRECISION);
+CREATE TABLE IF NOT EXISTS completed(member_key TEXT, skill_id TEXT, ts DOUBLE PRECISION, PRIMARY KEY(member_key, skill_id));
+CREATE TABLE IF NOT EXISTS link_codes(code TEXT PRIMARY KEY, member_key TEXT, expires DOUBLE PRECISION);
+CREATE TABLE IF NOT EXISTS reminders(id BIGSERIAL PRIMARY KEY, member_key TEXT, due DOUBLE PRECISION, text TEXT, minutes INTEGER,
+                                     status TEXT DEFAULT 'pending', sent_at DOUBLE PRECISION);
+CREATE INDEX IF NOT EXISTS idx_rem_due ON reminders(status, due);
+CREATE TABLE IF NOT EXISTS invites(id BIGSERIAL PRIMARY KEY, from_key TEXT, to_key TEXT, status TEXT DEFAULT 'pending', created DOUBLE PRECISION);
+CREATE TABLE IF NOT EXISTS events(id BIGSERIAL PRIMARY KEY, session_key TEXT, ts DOUBLE PRECISION, kind TEXT, payload TEXT);
+"""
 
 
 class Storage:
     def __init__(self, path=None):
-        self.path = str(path or config.DB_PATH)
-        if self.path != ":memory:":
-            import os
-            os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
-        self.db = sqlite3.connect(self.path, check_same_thread=False)
-        self.db.row_factory = sqlite3.Row
-        self.db.executescript("""
-        CREATE TABLE IF NOT EXISTS sessions(key TEXT PRIMARY KEY, channel TEXT, data TEXT, updated REAL);
-        CREATE TABLE IF NOT EXISTS members(key TEXT PRIMARY KEY, alias TEXT, domain_id TEXT, role_id TEXT, family TEXT, tz TEXT, time_of_day TEXT,
-                                           hours REAL, note TEXT, buddy_opt INTEGER, joined REAL, secret TEXT, tg_chat TEXT);
-        CREATE TABLE IF NOT EXISTS profiles(member_key TEXT PRIMARY KEY, data TEXT, updated REAL);
-        CREATE TABLE IF NOT EXISTS completed(member_key TEXT, skill_id TEXT, ts REAL, PRIMARY KEY(member_key, skill_id));
-        CREATE TABLE IF NOT EXISTS link_codes(code TEXT PRIMARY KEY, member_key TEXT, expires REAL);
-        CREATE TABLE IF NOT EXISTS reminders(id INTEGER PRIMARY KEY AUTOINCREMENT, member_key TEXT, due REAL, text TEXT, minutes INTEGER,
-                                             status TEXT DEFAULT 'pending', sent_at REAL);
-        CREATE INDEX IF NOT EXISTS idx_rem_due ON reminders(status, due);
-        CREATE TABLE IF NOT EXISTS invites(id INTEGER PRIMARY KEY AUTOINCREMENT, from_key TEXT, to_key TEXT, status TEXT DEFAULT 'pending', created REAL);
-        CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY AUTOINCREMENT, session_key TEXT, ts REAL, kind TEXT, payload TEXT);
-        """)
+        self.path = str(path or config.DATABASE_URL or config.DB_PATH)
+        self.backend = "postgresql" if self.path.startswith(("postgres://", "postgresql://", "postgresql+psycopg://")) else "sqlite"
+        if self.backend == "postgresql":
+            self.db = PostgresDatabase(self.path, thread_local=True)
+            self.db.executescript(POSTGRES_SCHEMA)
+            self.db.commit()
+            self.db.release_current()
+        else:
+            if self.path != ":memory:" and not self.path.startswith("file:"):
+                os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
+            self.db = connect_sqlite(self.path)
+            self.db.executescript(SQLITE_SCHEMA)
+
 
     # -- sessions
     def save_session(self, key, channel, data):
@@ -86,9 +113,10 @@ class Storage:
     def add_invite(self, from_key, to_key):
         if self.db.execute("SELECT 1 FROM invites WHERE from_key=? AND to_key=? AND status='pending'", (from_key, to_key)).fetchone():
             return None
-        cur = self.db.execute("INSERT INTO invites(from_key,to_key,created) VALUES(?,?,?)", (from_key, to_key, time.time()))
+        cur = self.db.execute("INSERT INTO invites(from_key,to_key,created) VALUES(?,?,?) RETURNING id", (from_key, to_key, time.time()))
+        row = cur.fetchone()
         self.db.commit()
-        return cur.lastrowid
+        return row["id"]
 
     def invites_for(self, to_key, status="pending"):
         return [dict(r) for r in self.db.execute("SELECT * FROM invites WHERE to_key=? AND status=?", (to_key, status))]
@@ -178,7 +206,7 @@ class Storage:
         return json.loads(r["data"]) if r else None
 
     def complete_skill(self, key, skill_id):
-        self.db.execute("INSERT OR REPLACE INTO completed(member_key,skill_id,ts) VALUES(?,?,?)", (key, skill_id, time.time()))
+        self.db.execute("INSERT INTO completed(member_key,skill_id,ts) VALUES(?,?,?) ON CONFLICT(member_key,skill_id) DO UPDATE SET ts=excluded.ts", (key, skill_id, time.time()))
         self.db.commit()
 
     def completed_skills(self, key):
