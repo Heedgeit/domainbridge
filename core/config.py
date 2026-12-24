@@ -11,6 +11,8 @@ except Exception:
 
 ROOT = Path(__file__).resolve().parent.parent
 PACKS_DIR = ROOT / "data" / "packs"
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+DB_PATH = os.getenv("DB_PATH", str(ROOT / "runs" / "domainbridge.db"))
 YT_CACHE_PATH = ROOT / "runs" / "youtube_cache.json"
 AUDIT_PATH = ROOT / "runs" / "audit.jsonl"
 
@@ -109,7 +111,6 @@ TTS_FALLBACK_VOICE = "en-US-AriaNeural"
 TTS_MAX_CHARS = 700
 
 # --- Storage and schedule ---
-DB_PATH = os.getenv("DB_PATH", str(ROOT / "runs" / "domainbridge.db"))
 DEFAULT_TZ = os.getenv("DEFAULT_TZ", "Africa/Lagos")
 REMINDER_LEAD_MIN = 5
 SCHEDULE_DAYS_AHEAD = 14

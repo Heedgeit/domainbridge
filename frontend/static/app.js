@@ -184,6 +184,12 @@ function update(stateData, append=true) {
   $('#context-count').textContent = String((state.known || []).length);
   if (!state.known?.length) { const empty=document.createElement('span'); empty.className='muted'; empty.textContent='Your answers will appear here as we chat.'; known.appendChild(empty); }
   const model = state.model || {};
+  const storage = state.storage || {};
+  const hosted = storage.backend === 'postgresql';
+  const dbStatus = $('#db-status');
+  dbStatus.textContent = hosted ? '● Hosted database' : '● Local database';
+  dbStatus.classList.toggle('hosted', hosted);
+  dbStatus.title = hosted ? 'PostgreSQL persistence is configured' : 'SQLite local storage is configured';
   $('#model-name').textContent = model.enabled ? 'Groq key configured' : 'Rule-based guide';
   $('#model-detail').textContent = model.enabled ? `${model.used_today}/${model.daily_budget} model calls today` : 'Set GROQ_API_KEY to enable AI';
   $('#typing-status').textContent = model.enabled ? 'Your answers are used to personalize your plan' : 'You can explore without an API key';

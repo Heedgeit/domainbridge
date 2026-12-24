@@ -2,6 +2,7 @@ streamlit>=1.50          # original Streamlit interface
 fastapi>=0.115            # standard browser frontend API
 uvicorn[standard]>=0.30   # local web server
 python-dotenv>=1.0
+psycopg[binary,pool]>=3.2
 beautifulsoup4>=4.12
 playwright>=1.48        # JS-rendered public pages; install Chromium with `playwright install chromium`
 langgraph>=1.0           # agent graph; the app falls back to a built-in runner if it is missing

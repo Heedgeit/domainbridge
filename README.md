@@ -100,7 +100,8 @@ Settings are read from environment variables and, when available, a `.env` file 
 | `GROQ_API_KEY` | Model-assisted understanding and speech-to-text | Optional. Without it, rule-based understanding is used. Keep the key on the server; never put it in browser code or commit it. |
 | `YOUTUBE_API_KEY` | Live YouTube video discovery | Optional. Without it, curated resources and YouTube search links remain available. API quota is guarded and results are cached. |
 | `TELEGRAM_BOT_TOKEN` | Telegram companion | Optional. Create a bot with Telegram’s BotFather and configure its username as shown in `.env.example`. |
-| `DB_PATH` | SQLite database location | Defaults to `runs/domainbridge.db`. Set this to a durable path when hosting. |
+| `DATABASE_URL` | Hosted PostgreSQL storage | Optional. Set to a Neon or Supabase PostgreSQL connection URL; when present it takes precedence over `DB_PATH`. See [hosted database setup](docs/DATABASE_SETUP.md). |
+| `DB_PATH` | Local SQLite database location | Defaults to `runs/domainbridge.db`; used when `DATABASE_URL` is blank. |
 | `DEFAULT_TZ` | Default timezone | Defaults to `Africa/Lagos`; use an IANA timezone name. |
 | `LLM_DAILY_BUDGET`, `GROQ_DAILY_LIMIT` | Model call limits | Bound model usage; review `.env.example` and `core/config.py` for additional tuning options. |
 
@@ -151,13 +152,13 @@ To run the optional Telegram companion:
    ```
 4. A member can link the bot from the web community. `/stop` disables notifications.
 
-Both processes use the configured SQLite database. Keep the bot token private. WhatsApp integration is not included.
+Both processes use the configured database (SQLite locally, or PostgreSQL when `DATABASE_URL` is set). Keep the bot token private. WhatsApp integration is not included.
 
 ## Data, privacy, and hosting
 
-- SQLite is the current storage implementation. By default the database is `runs/domainbridge.db`; sessions, profiles, study logs, reminders, and community data are stored there.
-- Back up the database regularly and limit access to the server and `.env`. Use test data until you have reviewed privacy, security, consent, moderation, and data-retention practices for your intended audience.
-- **Do not use an ephemeral filesystem for persistent learner data.** Some free web hosts sleep and discard local files; if the SQLite file is lost, saved progress is lost too. Render’s free web services, for example, have ephemeral filesystems and spin down when idle. For a small deployment that keeps the current SQLite storage, use a VM with durable disk and backups. For a managed/serverless platform, first add and test a persistent database backend such as PostgreSQL; the current code does not read `DATABASE_URL` or use hosted PostgreSQL.
+- SQLite remains the local default (`runs/domainbridge.db`). Set `DATABASE_URL` to use hosted PostgreSQL for sessions, profiles, study logs, reminders, and community data; the database schema is initialized at app startup.
+- Back up the database regularly and limit access to the server and `.env`. Use test data until you have reviewed privacy, security, consent, moderation, and data-retention practices for your intended audience. Hosted database setup is documented in [docs/DATABASE_SETUP.md](docs/DATABASE_SETUP.md).
+- **Do not rely on an ephemeral filesystem for persistent learner data.** Use the hosted PostgreSQL option for web services with disposable local disks, and configure provider backups/retention.
 - Keep a single Uvicorn worker with the current in-memory web-session map. Multiple workers or replicas need shared session state and a deployment review first.
 
 Example local production-style command (place a reverse proxy with HTTPS in front when publicly hosting):
@@ -179,7 +180,7 @@ The test suite covers conversation and discovery behavior, pathways and pack val
 
 ### Retrieval-augmented domain knowledge — early implementation
 
-A local SQLite knowledge base supports lexical retrieval from human-approved public pages. Learner knowledge questions can be answered from retrieved excerpts with citations through the existing Groq provider; if retrieval has no approved match, the guide declines to guess. The retriever is an early keyword matcher, not semantic/BM25 ranking or a fact checker. Intake is operator-driven and page-by-page; social-platform APIs, broad crawling, domain/skill filtering, embeddings, and automated source-quality scoring remain future work. Curated JSON packs remain the source of truth for pathway decisions. Retrieved material complements, not silently rewrites, those packs.
+A SQLite knowledge base supports local lexical retrieval from human-approved public pages; when `DATABASE_URL` is configured, that review library also lives in hosted PostgreSQL. Learner knowledge questions can be answered from retrieved excerpts with citations through the configured model provider; if retrieval has no approved match, the guide declines to guess. The retriever is an early keyword matcher, not semantic/BM25 ranking or a fact checker. Intake is operator-driven and page-by-page; social-platform APIs, broad crawling, domain/skill filtering, embeddings, and automated source-quality scoring remain future work. Curated JSON packs remain the source of truth for pathway decisions. Retrieved material complements, not silently rewrites, those packs.
 
 ### Other planned work
 

@@ -379,11 +379,11 @@ class ChatProvider(RulesProvider):
 
     def story_followup(self, text):
         prompt = (
-            "You are a warm career guide. The learner has shared a personal story, not chosen a career. "
-            "Respond with one brief acknowledgment and ONE open-ended follow-up question (maximum 55 words). "
-            "Ask what they personally enjoyed, did often, or found satisfying. Do not assign a career or infer ability, "
-            "intelligence, ambition, or interests from their family, income, location, culture, or background. "
-            "Do not show a multiple-choice menu. Invite them to answer naturally."
+            "You are a warm guide who listens before planning. The learner has shared a personal story, not chosen a career. "
+            "Use one concrete, non-sensitive detail they actually mentioned to show you understood; keep it brief and do not embellish. "
+            "Then ask exactly ONE open-ended follow-up that grows naturally from that detail, about what they enjoyed, did often, or found satisfying. "
+            "Avoid generic repeated questions, career assignments, and multiple-choice menus. Do not infer ability, intelligence, ambition, "
+            "or interests from family, income, location, culture, or background. Keep the reply under 55 words and invite a natural answer."
         )
         answer = (self.router.chat(prompt, text, temperature=0.4, max_tokens=140) or "").strip()
         if 20 <= len(answer) <= 450 and "?" in answer:

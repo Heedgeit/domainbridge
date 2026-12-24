@@ -10,6 +10,7 @@ def test_chat_is_primary_with_collapsible_panels_and_audio_controls():
     assert 'id="sidebar-toggle"' in page and 'id="journey-toggle"' in page
     assert 'id="stop-speaking"' in page and 'id="mic-button"' in page
     assert 'id="overall-progress-track"' in page and 'id="skill-check-button"' in page
+    assert 'id="db-status"' in page and "Hosted database" in script
     assert "stopSpeech(); cancelRecording();" in script
     assert "journey-open" in script and "sidebar-expanded" in script
 
@@ -22,6 +23,7 @@ def test_standard_frontend_serves_and_runs_a_conversation():
 
     opened = client.get("/api/session").json()
     assert opened["session_id"] and opened["messages"] and opened["choices"]
+    assert opened["storage"]["backend"] in {"sqlite", "postgresql"}
     response = client.post("/api/message", json={
         "session_id": opened["session_id"],
         "text": "I want to become a frontend developer, with 8 hours a week, free resources, and an old laptop.",
